@@ -49,19 +49,21 @@ async function homeHtml() {
     'function demoUrl(slug){ var m = {"drexonyx-qr-table-menu-demo":"/demo/qr-menu/","nzm-tlbt-mt-m-wtsb":"/demo/whatsapp-ordering/","drexonyx-barbers-demo":"/demo/barber-booking/"}; return m[slug] || "/demo/qr-menu/"; }'
   );
 
-  // 4b) Portfolio card 2: delivery motorcycles on a Dubai street
-  //     (Pexels 29583040 by aboodi vesakaran, Pexels License,
-  //     https://www.pexels.com/photo/food-delivery-motorbikes-in-dubai-street-scene-29583040/).
+  // 4b) Portfolio card 2: original DREXONYX-branded delivery motorcycle
+  //     in Dubai (generated for DREXONYX 2026-12-24; no competitor logo).
+  //     Served by this Worker from assets/drexonyx-delivery-dubai.jpg.b64.
   html = html.replace(
     /(pf-card flagship live2[\s\S]*?<img src=")data:[^"]+(")/,
-    '$1https://images.pexels.com/photos/29583040/pexels-photo-29583040/free-photo-of-food-delivery-motorbikes-in-dubai-street-scene.jpeg?auto=compress&cs=tinysrgb&w=1400$2'
+    '$1/assets/drexonyx-delivery-dubai.jpg$2'
   );
+  html = html.replace('alt="أهرامات توابل زعفرانية وطينية في سوق شرقي دافئ"',
+    'alt="دراجة توصيل نارية بصندوق DREXONYX الكحلي والذهبي في شارع بدبي"');
   html = html.replace('pfWaAlt:"Saffron and clay spice pyramids in a warm eastern market"',
-    'pfWaAlt:"Food delivery motorcycles on a Dubai street"');
+    'pfWaAlt:"DREXONYX navy-and-gold delivery motorcycle on a Dubai street",pfWaCreditPre:"Original artwork by"');
   html = html.replace('pfWaAlt:"أهرامات توابل زعفرانية وطينية في سوق شرقي دافئ"',
-    'pfWaAlt:"دراجات توصيل طعام نارية في شارع بدبي"');
-  html = html.replace('href="https://images.pexels.com/photos/5504603/pexels-photo-5504603.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600">Pexels</a>',
-    'href="https://www.pexels.com/photo/food-delivery-motorbikes-in-dubai-street-scene-29583040/">Pexels</a>');
+    'pfWaAlt:"دراجة توصيل نارية بصندوق DREXONYX الكحلي والذهبي في شارع بدبي",pfWaCreditPre:"عمل بصري أصلي من"');
+  html = html.replace('<span data-i18n="pfCreditPre">الصورة مرخّصة من</span> <a href="https://images.pexels.com/photos/5504603/pexels-photo-5504603.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600">Pexels</a>',
+    '<span data-i18n="pfWaCreditPre">عمل بصري أصلي من</span> <a href="/assets/drexonyx-delivery-dubai.jpg">DREXONYX</a>');
 
   // 5) Full-bleed hero fix. Every rule is inside min-width:1024px,
   //    so the approved mobile layout is literally untouched.
@@ -146,7 +148,7 @@ async function homeHtml() {
 @media (min-width:861px) and (max-width:1240px){.hero-visual{padding-top:152px}.logo-object{width:min(182px,44%)}}
 @media (min-width:1081px){.hero-visual{padding-top:168px}.logo-object{width:min(205px,46%);top:-24px}}
 @media (min-width:1241px){.hero-visual{padding-top:182px}.logo-object{width:min(222px,48%)}}
-.pf-card.flagship.live2 .pf-photo img{object-position:center 62%}
+.pf-card.flagship.live2 .pf-photo img{object-position:center 46%}
 .pf-card.flagship.live3 .open{color:#eecfe9;border-color:rgba(238,207,233,.55)}
 .pf-card.flagship.live3 .open:hover{background:#3b1d3a;border-color:#eecfe9;color:#f7eeda}
 </style>`;
@@ -211,6 +213,26 @@ async function filmResponse(req) {
   });
 }
 
+async function deliveryImageResponse() {
+  const cache = caches.default;
+  const cacheKey = new Request('https://drexonyx.com/assets/drexonyx-delivery-dubai.jpg');
+  let res = await cache.match(cacheKey);
+  if (!res) {
+    const b64 = await fetchText('assets/drexonyx-delivery-dubai.jpg.b64');
+    const bin = atob(b64.replace(/\s/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    res = new Response(bytes, {
+      headers: {
+        'content-type': 'image/jpeg',
+        'cache-control': 'public, max-age=31536000, immutable'
+      }
+    });
+    await cache.put(cacheKey, res.clone());
+  }
+  return res;
+}
+
 export default {
   async fetch(req) {
     const u = new URL(req.url);
@@ -225,6 +247,7 @@ export default {
         });
       }
       if (u.pathname === '/intro-film.mp4') return filmResponse(req);
+      if (u.pathname === '/assets/drexonyx-delivery-dubai.jpg') return deliveryImageResponse();
       const demoPath = DEMOS[u.pathname] || DEMOS[u.pathname + '/'];
       if (demoPath) {
         if (!u.pathname.endsWith('/')) return Response.redirect(u.origin + u.pathname + '/' + u.search, 301);
