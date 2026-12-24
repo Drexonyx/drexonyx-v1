@@ -4,7 +4,8 @@ const DEMOS = {
   '/demo/whatsapp-ordering/': 'demo/whatsapp-ordering/index.html',
   '/demo/barber-booking/': 'demo/barber-booking/index.html',
   '/demo/landing-bio-link/': 'demo/landing-bio-link/index.html',
-  '/demo/campaign-content/': 'demo/campaign-content/index.html'
+  '/demo/campaign-content/': 'demo/campaign-content/index.html',
+  '/demo/logo-identity/': 'demo/logo-identity/index.html'
 };
 
 async function fetchText(path) {
@@ -70,7 +71,7 @@ async function homeHtml() {
   );
   html = html.replace(
     /function demoUrl\(slug\)\{[\s\S]*?return "\/space\/" \+ slug \+ "\/";\s*\}/,
-    'function demoUrl(slug){ var m = {"drexonyx-qr-table-menu-demo":"/demo/qr-menu/","nzm-tlbt-mt-m-wtsb":"/demo/whatsapp-ordering/","drexonyx-barbers-demo":"/demo/barber-booking/","drexonyx-landing-bio-link-demo":"/demo/landing-bio-link/","drexonyx-campaign-content-demo":"/demo/campaign-content/"}; return m[slug] || "/demo/qr-menu/"; }'
+    'function demoUrl(slug){ var m = {"drexonyx-qr-table-menu-demo":"/demo/qr-menu/","nzm-tlbt-mt-m-wtsb":"/demo/whatsapp-ordering/","drexonyx-barbers-demo":"/demo/barber-booking/","drexonyx-landing-bio-link-demo":"/demo/landing-bio-link/","drexonyx-campaign-content-demo":"/demo/campaign-content/","drexonyx-logo-identity-demo":"/demo/logo-identity/"}; return m[slug] || "/demo/qr-menu/"; }'
   );
 
   // 4b) Portfolio card 2: original DREXONYX-branded delivery motorcycle
@@ -148,6 +149,39 @@ async function homeHtml() {
           </div>
         </article>`;
   html = html.replace(/(<article class="pf-card flagship live4[\s\S]*?<\/article>)/, '$1\n        ' + card6);
+
+  // 4e) Product 5 live (2026-12-25): Logo & Visual Identity.
+  //     Runs after 4d on purpose: card6 already sits after card4, so
+  //     injecting card5 directly after card4 lands it between cards
+  //     4 and 6, keeping the portfolio in number order 1-6.
+  //     Update the portfolio lead from five to six live systems and
+  //     enrich the parked pr5 i18n strings. Slot 7-10 stay parked.
+  //     No prices.
+  html = html.replace('pfLead:"خمسة أنظمة حيّة بديمو كامل: منيو QR للطاولات، والطلب عبر واتساب، وحجوزات الصالون والحلاقة، وصفحة هبوط ورابط بايو، وحملة إعلانية وباقة محتوى — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."',
+    'pfLead:"ستة أنظمة حيّة بديمو كامل: منيو QR للطاولات، والطلب عبر واتساب، وحجوزات الصالون والحلاقة، وصفحة هبوط ورابط بايو، وشعار وهوية بصرية، وحملة إعلانية وباقة محتوى — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."');
+  html = html.replace('pfLead:"Five live systems with full demos: the QR table menu, WhatsApp ordering, salon & barber booking, a landing page & bio link, and a campaign & content package — open any system and try it yourself, exactly as your customer will see it."',
+    'pfLead:"Six live systems with full demos: the QR table menu, WhatsApp ordering, salon & barber booking, a landing page & bio link, logo & visual identity, and a campaign & content package — open any system and try it yourself, exactly as your customer will see it."');
+  html = html.replace('pr5D:"ستشاهد اتجاهات شعار وهوية كاملة تُبنى لعلامتك."',
+    'pr5D:"هوية بصرية كاملة تُبنى لعلامتك: اتجاهات شعار تختار منها، وألوان وخطوط وتطبيقات على منتجاتك — شاهد نموذجًا حيًّا كاملًا كما ستستلمه.",pr5Tag:"هوية بصرية",pr5F1:"ثلاثة اتجاهات شعار تختار منها اتجاهك",pr5F2:"ألوان وخطوط عربية ولاتينية متكاملة",pr5F3:"تطبيقات الهوية على التغليف والسوشيال والمطبوعات",pfAskCta5:"اطلب شعار وهوية عملك على واتساب"');
+  html = html.replace('pr5D:"You will see logo directions and a complete identity built for your brand."',
+    'pr5D:"A complete visual identity built for your brand: logo directions to choose from, colours, typography and applications on your products — watch a full live sample exactly as you will receive it.",pr5Tag:"Visual Identity",pr5F1:"Three logo directions to choose your route",pr5F2:"A full colour palette with Arabic & Latin typography",pr5F3:"Identity applications on packaging, social and print",pfAskCta5:"Order your logo & identity on WhatsApp"');
+  const card5 = `<article class="pf-card flagship live5 reveal">
+          <div class="pf-media-link">
+            <span class="pf-media pf-photo img-shell" data-img-shell><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=80" data-i18n-alt="pf5Alt" loading="lazy" alt="زجاجة عطر فاخرة بإضاءة دافئة وظلال أنيقة" width="500" height="750" /><span class="img-fallback" data-i18n="imgFallback">تعذّر تحميل الصورة — لكن الشعار والعنوان أعلاه يقولان كل شيء.</span></span>
+          </div>
+          <div class="pf-body">
+            <span class="c-meta"><span class="d-no">5</span><span class="tag flagship-tag" data-i18n="pr5Tag">هوية بصرية</span></span>
+            <h3 data-i18n="pr5T">شعار وهوية بصرية</h3>
+            <p data-i18n="pr5D">هوية بصرية كاملة تُبنى لعلامتك: اتجاهات شعار تختار منها، وألوان وخطوط وتطبيقات على منتجاتك — شاهد نموذجًا حيًّا كاملًا كما ستستلمه.</p>
+            <ul><li data-i18n="pr5F1">ثلاثة اتجاهات شعار تختار منها اتجاهك</li><li data-i18n="pr5F2">ألوان وخطوط عربية ولاتينية متكاملة</li><li data-i18n="pr5F3">تطبيقات الهوية على التغليف والسوشيال والمطبوعات</li></ul>
+            <span class="pf-actions">
+              <button type="button" class="open" data-demo-open="drexonyx-logo-identity-demo" data-demo-title="Logo &amp; Visual Identity" data-demo-title-ar="شعار وهوية بصرية" data-demo-title-en="Logo &amp; Visual Identity"><span data-i18n="demoTry">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%B9%D8%A7%D8%B1%20%D9%88%D9%87%D9%88%D9%8A%D8%A9%20%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9%20%D9%84%D8%B9%D9%85%D9%84%D9%8A."><span data-i18n="pfAskCta5">اطلب شعار وهوية عملك على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </span>
+            <span class="pf-credit pf-credit-solo"><span data-i18n="pfCreditPre">الصورة مرخّصة من</span> <a href="https://unsplash.com">Unsplash</a></span>
+          </div>
+        </article>`;
+  html = html.replace(/(<article class="pf-card flagship live4[\s\S]*?<\/article>)/, '$1\n        ' + card5);
 
   // 5) Full-bleed hero fix. Every rule is inside min-width:1024px,
   //    so the approved mobile layout is literally untouched.
@@ -239,6 +273,8 @@ async function homeHtml() {
 .pf-card.flagship.live4 .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
 .pf-card.flagship.live6 .open{color:#0a2148;border-color:rgba(198,161,91,.65)}
 .pf-card.flagship.live6 .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
+.pf-card.flagship.live5 .open{color:#0a2148;border-color:rgba(198,161,91,.65)}
+.pf-card.flagship.live5 .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
 </style>`;
   html = html.replace('</head>', desktopCss + '</head>');
 
