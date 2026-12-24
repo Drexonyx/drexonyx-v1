@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Onyx Barbers — Demo Booking | DREXONYX</title>
 <meta name="description" content="DREXONYX salon and barber booking demo. نسخة تجريبية لحجز صالون وحلاقة.">
+<!-- Photos: Unsplash (Unsplash License, free to use) via images.unsplash.com, verified HTTP 200 on 2026-12-24.
+     Hero/interior photo-1585747860715-2ba37e788b70 · classic photo-1622286342621-4bd786c2447c
+     fade photo-1593702275687-f8b402bf1fb5 · beard photo-1599351431202-1e0f0137899a
+     shave photo-1503951914875-452162b0f3f1 · combo photo-1622287162716-f311baa1a2b8
+     kids/chair photo-1512690459411-b9245aed614b · tools photo-1621605815971-fbc98d665033
+     barbers photo-1567894340315-735d7c361db0, photo-1605497788044-5a32c7078486, photo-1517832606299-7ae9b720a186
+     Source pages: https://unsplash.com (search the photo ID). Replace with the salon's own photos at sale. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --plum:#2b1233;
@@ -28,14 +38,14 @@
   html{scroll-behavior:smooth}
   html,body{overflow-x:hidden}
   body{
-    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;
     background:var(--porcelain);
     color:var(--ink);
     line-height:1.55;
     padding-bottom:150px;
     -webkit-text-size-adjust:100%;
   }
-  h1,h2,.serif{font-family:Georgia,"Times New Roman",serif}
+  h1,h2,.serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
   button{font-family:inherit;cursor:pointer}
   button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--champagne);outline-offset:2px}
 
@@ -51,7 +61,7 @@
   }
   .brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
   .brand-name{
-    font-family:Georgia,"Times New Roman",serif;
+    font-family:"Playfair Display",Georgia,serif;
     font-size:17px;font-weight:700;letter-spacing:2px;color:#fff;white-space:nowrap;
   }
   .brand-name .x{color:var(--champagne)}
@@ -70,14 +80,18 @@
 
   /* ---------- Hero ---------- */
   .hero{
-    position:relative;overflow:hidden;
-    background:
-      radial-gradient(560px 300px at 88% -40px, rgba(166,120,216,.55), transparent 62%),
-      radial-gradient(420px 260px at 4% 115%, rgba(201,168,106,.38), transparent 60%),
-      linear-gradient(150deg,var(--plum) 0%,var(--plum-2) 55%,#55256b 100%);
+    position:relative;overflow:hidden;isolation:isolate;
     color:#fff;text-align:center;
-    padding:38px 18px 34px;
+    padding:52px 18px 40px;
   }
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:-2}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(43,18,51,.72) 0%,rgba(43,18,51,.58) 45%,rgba(43,18,51,.88) 100%),
+               radial-gradient(560px 300px at 88% -40px, rgba(124,58,237,.45), transparent 62%)}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;position:relative}
+  .hero-chip{background:rgba(255,255,255,.12);border:1px solid rgba(201,168,106,.65);color:#fff;
+    border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;backdrop-filter:blur(4px);white-space:nowrap}
+  .hero-chip b{color:var(--champagne)}
   .hero .rings{position:absolute;inset-inline-end:-70px;top:-70px;opacity:.35;pointer-events:none}
   .hero .rings2{position:absolute;inset-inline-start:-90px;bottom:-110px;opacity:.22;pointer-events:none}
   .hero-mark{
@@ -87,7 +101,7 @@
     background:rgba(255,255,255,.06);position:relative;
   }
   .hero h1{
-    font-size:clamp(30px,8.5vw,46px);
+    font-size:clamp(34px,9vw,54px);text-shadow:0 3px 24px rgba(0,0,0,.45);
     font-weight:700;letter-spacing:.5px;line-height:1.2;
     overflow-wrap:break-word;position:relative;
   }
@@ -108,7 +122,7 @@
     width:34px;height:34px;flex-shrink:0;border-radius:50%;
     background:var(--plum);color:var(--champagne);
     display:flex;align-items:center;justify-content:center;
-    font-family:Georgia,serif;font-weight:700;font-size:16px;
+    font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:16px;
   }
   .step-head h2{font-size:21px;font-weight:700;line-height:1.3}
   .step-head .hint{color:var(--muted);font-size:13.5px}
@@ -150,7 +164,7 @@
   .avatar{
     width:52px;height:52px;border-radius:50%;flex-shrink:0;
     display:flex;align-items:center;justify-content:center;
-    font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff;
+    font-family:"Playfair Display",Georgia,serif;font-size:20px;font-weight:700;color:#fff;
     background:linear-gradient(140deg,var(--violet),var(--plum-2));
     border:2px solid var(--champagne);
   }
@@ -158,7 +172,7 @@
 
   .day-btn{padding:12px 4px;gap:2px}
   .day-btn .dow{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
-  .day-btn .dnum{font-family:Georgia,serif;font-size:22px;font-weight:700;line-height:1.2}
+  .day-btn .dnum{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:700;line-height:1.2}
   .day-btn .dmon{font-size:12.5px;color:var(--muted);white-space:nowrap}
   .day-btn.selected .dow,.day-btn.selected .dmon{color:var(--plum-2)}
   .today-tag{font-size:11px;font-weight:800;color:var(--violet);white-space:nowrap}
@@ -234,8 +248,51 @@
     text-align:center;color:var(--muted);font-size:13.5px;
     padding:6px 18px 26px;line-height:1.8;
   }
-  footer .fbrand{font-family:Georgia,serif;letter-spacing:3px;color:var(--plum);font-weight:700}
+  footer .fbrand{font-family:"Playfair Display",Georgia,serif;letter-spacing:3px;color:var(--plum);font-weight:700}
   footer .fbrand .x{color:var(--champagne)}
+
+
+  /* ---------- Gallery strip ---------- */
+  .gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
+    max-width:880px;margin:16px auto 0;padding:2px 16px 6px;scrollbar-width:none}
+  .gallery::-webkit-scrollbar{display:none}
+  .gallery img{flex:0 0 62%;max-width:300px;height:150px;object-fit:cover;border-radius:16px;
+    scroll-snap-align:start;border:1px solid var(--line);box-shadow:var(--shadow)}
+  @media (min-width:640px){.gallery img{flex-basis:31%}}
+
+  /* ---------- Service rows with real photos ---------- */
+  .grid-services{grid-template-columns:minmax(0,1fr)}
+  @media (min-width:640px){.grid-services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .service-row{flex-direction:row;align-items:stretch;text-align:start;padding:10px;gap:14px;position:relative;overflow:hidden}
+  .service-row .thumb{width:92px;height:92px;flex-shrink:0;border-radius:13px;object-fit:cover;display:block}
+  .service-row .svc-body{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;flex:1;padding-inline-end:26px}
+  .service-row .name{font-size:16.5px}
+  .service-row .desc{color:var(--muted);font-size:13px;line-height:1.45;overflow-wrap:break-word}
+  .service-row .duration{align-self:flex-start;margin-top:3px}
+  .service-row .check{position:absolute;top:10px;inset-inline-end:10px;width:24px;height:24px;border-radius:50%;
+    border:1.5px solid var(--line);background:#fff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+  .service-row.selected{border-color:var(--violet);box-shadow:0 8px 22px rgba(124,58,237,.20)}
+  .service-row.selected .check{background:var(--violet);border-color:var(--violet)}
+
+  /* ---------- Barber photo cards ---------- */
+  .barber-card{padding:0;overflow:hidden;gap:0;align-items:stretch;text-align:center}
+  .barber-card .bphoto{width:100%;height:112px;object-fit:cover;object-position:center 30%;display:block}
+  .barber-card .bbody{padding:12px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .barber-card.selected{box-shadow:0 8px 22px rgba(124,58,237,.20)}
+
+  /* ---------- Owner dashboard (locked) ---------- */
+  .owner-card{position:relative;overflow:hidden;background:linear-gradient(155deg,var(--plum),var(--plum-2));
+    border:1.5px solid var(--champagne);border-radius:20px;padding:24px 18px;text-align:center;color:#fff;box-shadow:var(--shadow)}
+  .owner-lock{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;border:1.5px solid var(--champagne);
+    background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:var(--champagne)}
+  .owner-card h3{font-family:"Playfair Display",Georgia,serif;font-size:20px;margin-bottom:6px;overflow-wrap:break-word}
+  .owner-card p{color:#e9ddf2;font-size:14px;max-width:440px;margin:0 auto 14px}
+  .owner-pins{display:flex;gap:9px;justify-content:center;margin-bottom:14px}
+  .owner-pins span{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--champagne)}
+  .owner-btn{min-height:48px;border:1.5px solid var(--champagne);background:transparent;color:var(--champagne-soft);
+    border-radius:999px;padding:11px 22px;font-size:15px;font-weight:800}
+  .owner-note{display:none;margin-top:12px;color:var(--champagne-soft);font-size:13.5px;font-weight:600}
+  .owner-note.show{display:block}
 
   /* ---------- Sticky summary bar: two clean lines, never clipped ---------- */
   .summary-bar{
@@ -272,8 +329,7 @@
 </header>
 
 <section class="hero">
-  <svg class="rings" width="220" height="220" viewBox="0 0 220 220" aria-hidden="true"><g fill="none" stroke="#c9a86a" stroke-width="1"><circle cx="110" cy="110" r="108"/><circle cx="110" cy="110" r="82"/><circle cx="110" cy="110" r="56"/></g></svg>
-  <svg class="rings2" width="240" height="240" viewBox="0 0 240 240" aria-hidden="true"><g fill="none" stroke="#a678d8" stroke-width="1"><circle cx="120" cy="120" r="118"/><circle cx="120" cy="120" r="90"/><circle cx="120" cy="120" r="62"/></g></svg>
+  <img class="hero-bg" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1600&auto=format&fit=crop" alt="" fetchpriority="high">
   <div class="hero-mark" aria-hidden="true">
     <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/></svg>
   </div>
@@ -282,7 +338,19 @@
   <div class="rule"></div>
   <p id="heroText">احجز موعدك في أقل من دقيقة: اختر الخدمة والحلاق واليوم والوقت، وسنؤكد حجزك فورًا.</p>
   <span class="demo-note" id="heroDemoNote">هذه نسخة تجريبية من نظام حجز DREXONYX — الحجز هنا للتجربة فقط</span>
+  <div class="hero-chips">
+    <span class="hero-chip"><b>★ 4.9</b> <span id="chipRating">تقييم العملاء</span></span>
+    <span class="hero-chip" id="chipHours">يوميًا 10 صباحًا – 9 مساءً</span>
+    <span class="hero-chip" id="chipWalk">حجز فوري بدون انتظار</span>
+  </div>
 </section>
+
+<div class="gallery" aria-hidden="true">
+  <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=700&auto=format&fit=crop" alt="" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=700&auto=format&fit=crop" alt="" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?q=80&w=700&auto=format&fit=crop" alt="" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=700&auto=format&fit=crop" alt="" loading="lazy">
+</div>
 
 <main class="wrap">
 
@@ -322,6 +390,19 @@
     </div>
   </section>
 
+  <section class="step" id="stepOwner">
+    <div class="owner-card">
+      <div class="owner-lock" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/></svg>
+      </div>
+      <h3 id="ownerTitle">لوحة تحكم المالك — مقفلة</h3>
+      <p id="ownerText">مواعيد اليوم، الحجوزات القادمة، وإدارة الحلاقين والأوقات — متاحة لصاحب الصالون فقط برقم سري.</p>
+      <div class="owner-pins" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <button type="button" class="owner-btn" id="ownerBtn">دخول المالك</button>
+      <div class="owner-note" id="ownerNote" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section class="confirm-panel" id="confirmPanel" aria-live="polite">
     <div class="confirm-check" aria-hidden="true">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
@@ -355,19 +436,20 @@
 (function(){
   "use strict";
 
+  var IMG = function(id,w){ return "https://images.unsplash.com/"+id+"?q=80&w="+(w||700)+"&auto=format&fit=crop"; };
   var SERVICES = [
-    {id:"classic", min:30, ar:"قص شعر كلاسيك",        en:"Classic Haircut"},
-    {id:"fade",    min:45, ar:"فيد متدرج",             en:"Skin Fade"},
-    {id:"beard",   min:30, ar:"تشذيب وتحديد اللحية",   en:"Beard Trim & Shape"},
-    {id:"shave",   min:40, ar:"حلاقة بالمنشفة الساخنة",en:"Hot Towel Shave"},
-    {id:"combo",   min:60, ar:"قص شعر + لحية",         en:"Hair + Beard Combo"},
-    {id:"kids",    min:30, ar:"قص أطفال (تحت 12 سنة)", en:"Kids Cut (under 12)"}
+    {id:"classic", min:30, img:"photo-1622286342621-4bd786c2447c", ar:"قص شعر كلاسيك",        en:"Classic Haircut",       dAr:"قص وتصفيف وغسيل خفيف",            dEn:"Cut, style & light wash"},
+    {id:"fade",    min:45, img:"photo-1593702275687-f8b402bf1fb5", ar:"فيد متدرج",             en:"Skin Fade",             dAr:"تدرج نظيف من الصفر مع تحديد",     dEn:"Clean zero fade with sharp lines"},
+    {id:"beard",   min:30, img:"photo-1599351431202-1e0f0137899a", ar:"تشذيب وتحديد اللحية",   en:"Beard Trim & Shape",    dAr:"تشكيل بالماكينة والموس وزيت لحية",dEn:"Machine & razor shaping, beard oil"},
+    {id:"shave",   min:40, img:"photo-1503951914875-452162b0f3f1", ar:"حلاقة بالمنشفة الساخنة",en:"Hot Towel Shave",       dAr:"منشفة ساخنة وحلاقة تقليدية هادئة",dEn:"Hot towel, traditional calm shave"},
+    {id:"combo",   min:60, img:"photo-1622287162716-f311baa1a2b8", ar:"قص شعر + لحية",         en:"Hair + Beard Combo",    dAr:"الخدمة الكاملة: شعر ولحية وتصفيف",dEn:"The full service: hair, beard, style"},
+    {id:"kids",    min:30, img:"photo-1512690459411-b9245aed614b", ar:"قص أطفال (تحت 12 سنة)", en:"Kids Cut (under 12)",   dAr:"قص لطيف وسريع بكرسي مريح",        dEn:"Gentle, quick cut in a comfy chair"}
   ];
   var BARBERS = [
-    {id:"any",   ar:"أي حلاق متاح", en:"Any Available", subAr:"أسرع موعد متاح",     subEn:"Fastest available", initial:"✂"},
-    {id:"omar",  ar:"عمر",          en:"Omar",          subAr:"حلاق رئيسي",         subEn:"Master Barber",     initial:"O"},
-    {id:"karim", ar:"كريم",         en:"Karim",         subAr:"متخصص فيد",          subEn:"Fade Specialist",   initial:"K"},
-    {id:"yusuf", ar:"يوسف",         en:"Yusuf",         subAr:"لحية وحلاقة تقليدية",subEn:"Beard & Shave",     initial:"Y"}
+    {id:"any",   img:"photo-1585747860715-2ba37e788b70", ar:"أي حلاق متاح", en:"Any Available", subAr:"أسرع موعد متاح",     subEn:"Fastest available"},
+    {id:"omar",  img:"photo-1622287162716-f311baa1a2b8", ar:"عمر",          en:"Omar",          subAr:"حلاق رئيسي",         subEn:"Master Barber"},
+    {id:"karim", img:"photo-1567894340315-735d7c361db0", ar:"كريم",         en:"Karim",         subAr:"متخصص فيد",          subEn:"Fade Specialist"},
+    {id:"yusuf", img:"photo-1605497788044-5a32c7078486", ar:"يوسف",         en:"Yusuf",         subAr:"لحية وحلاقة تقليدية",subEn:"Beard & Shave"}
   ];
   var ICONS = {
     classic:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/></svg>',
@@ -407,6 +489,11 @@
       confirmNote:"هذا حجز تجريبي لعرض نظام DREXONYX، وليس حجزًا حقيقيًا في صالون.",
       againBtn:"حجز موعد آخر",
       footerText:"نظام حجز للصالونات والحلاقين — نسخة تجريبية",
+      chipRating:"تقييم العملاء", chipHours:"يوميًا 10 صباحًا – 9 مساءً", chipWalk:"حجز فوري بدون انتظار",
+      ownerTitle:"لوحة تحكم المالك — مقفلة",
+      ownerText:"مواعيد اليوم، الحجوزات القادمة، وإدارة الحلاقين والأوقات — متاحة لصاحب الصالون فقط برقم سري.",
+      ownerBtn:"دخول المالك",
+      ownerLockedNote:"هذه اللوحة مقفلة في النسخة التجريبية — تُفعَّل لصاحب الصالون عند الشراء.",
       dService:"الخدمة", dBarber:"الحلاق", dDay:"اليوم", dTime:"الوقت", dName:"الاسم", dPhone:"الهاتف",
       waHello:"مرحبًا، هذا حجز تجريبي (Demo) من نظام DREXONYX لصالون Onyx Barbers:",
       waRef:"رقم الحجز"
@@ -439,6 +526,11 @@
       confirmNote:"This is a demo booking showcasing the DREXONYX system, not a real salon reservation.",
       againBtn:"Book another appointment",
       footerText:"Booking system for salons & barbers — demo version",
+      chipRating:"client rating", chipHours:"Daily 10 AM – 9 PM", chipWalk:"Instant booking, no waiting",
+      ownerTitle:"Owner dashboard — locked",
+      ownerText:"Today's appointments, upcoming bookings, and barber & slot management — for the salon owner only, protected by a PIN.",
+      ownerBtn:"Owner sign-in",
+      ownerLockedNote:"This dashboard is locked in the demo — it is activated for the salon owner on purchase.",
       dService:"Service", dBarber:"Barber", dDay:"Day", dTime:"Time", dName:"Name", dPhone:"Phone",
       waHello:"Hello, this is a demo booking from the DREXONYX system for Onyx Barbers:",
       waRef:"Booking ref"
@@ -518,11 +610,13 @@
     SERVICES.forEach(function(s){
       var b=document.createElement("button");
       b.type="button";
-      b.className="pick"+(state.service===s.id?" selected":"");
+      b.className="pick service-row"+(state.service===s.id?" selected":"");
       b.setAttribute("aria-pressed", state.service===s.id ? "true":"false");
-      b.innerHTML='<span class="icon">'+ICONS[s.id]+'</span>'+
-        '<span class="name">'+s[lang]+'</span>'+
-        '<span class="duration">'+s.min+' '+T[lang].minutes+'</span>';
+      b.innerHTML='<img class="thumb" src="'+IMG(s.img,400)+'" alt="" loading="lazy">'+
+        '<span class="svc-body"><span class="name">'+s[lang]+'</span>'+
+        '<span class="desc">'+(lang==="ar"?s.dAr:s.dEn)+'</span>'+
+        '<span class="duration">'+s.min+' '+T[lang].minutes+'</span></span>'+
+        '<span class="check" aria-hidden="true">'+(state.service===s.id?"✓":"")+'</span>';
       b.addEventListener("click",function(){
         state.service=s.id; renderServices(); updateSummary();
       });
@@ -534,11 +628,11 @@
     BARBERS.forEach(function(bb){
       var b=document.createElement("button");
       b.type="button";
-      b.className="pick"+(state.barber===bb.id?" selected":"");
+      b.className="pick barber-card"+(state.barber===bb.id?" selected":"");
       b.setAttribute("aria-pressed", state.barber===bb.id ? "true":"false");
-      b.innerHTML='<span class="avatar'+(bb.id==="any"?" any":"")+'">'+bb.initial+'</span>'+
-        '<span class="name">'+bb[lang]+'</span>'+
-        '<span class="sub">'+(lang==="ar"?bb.subAr:bb.subEn)+'</span>';
+      b.innerHTML='<img class="bphoto" src="'+IMG(bb.img,500)+'" alt="" loading="lazy">'+
+        '<span class="bbody"><span class="name">'+bb[lang]+'</span>'+
+        '<span class="sub">'+(lang==="ar"?bb.subAr:bb.subEn)+'</span></span>';
       b.addEventListener("click",function(){
         state.barber=bb.id;
         // If the chosen time is taken for this barber, clear it.
@@ -663,6 +757,9 @@
     $("confirmNote").textContent=t.confirmNote;
     $("againBtn").textContent=t.againBtn;
     $("footerText").textContent=t.footerText;
+    $("chipRating").textContent=t.chipRating; $("chipHours").textContent=t.chipHours; $("chipWalk").textContent=t.chipWalk;
+    $("ownerTitle").textContent=t.ownerTitle; $("ownerText").textContent=t.ownerText; $("ownerBtn").textContent=t.ownerBtn;
+    $("ownerNote").textContent=t.ownerLockedNote;
     renderServices(); renderBarbers(); renderDays(); renderTimes(); updateSummary();
   }
   $("langBtn").addEventListener("click",function(){
@@ -743,6 +840,11 @@
     $("confirmPanel").classList.remove("show");
     renderServices(); renderBarbers(); renderDays(); renderTimes(); updateSummary();
     $("stepService").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  $("ownerBtn").addEventListener("click",function(){
+    $("ownerNote").textContent=T[lang].ownerLockedNote;
+    $("ownerNote").classList.add("show");
   });
 
   applyLang();

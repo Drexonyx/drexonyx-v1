@@ -1,6 +1,45 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<!--
+  DREXONYX WhatsApp Ordering Demo — Product 2 (approved design restored)
+  Food photography: Unsplash (https://unsplash.com/license — free to use, no attribution required).
+  Served from images.unsplash.com; every URL below verified HTTP 200 on 2026-12-24.
+  Hero chat avatar (restaurant interior): photo-1517248135467-4c7edcad34c4
+  Menu items 1-32 photo IDs:
+    1: photo-1568901346375-23c9450c58cd
+    2: photo-1553979459-d2229ba7433b
+    3: photo-1606755962773-d324e0a13086
+    4: photo-1551782450-a2132b4ba21d
+    5: photo-1550547660-d9450f859349
+    6: photo-1520072959219-c595dc870360
+    7: photo-1574071318508-1cdbab80d002
+    8: photo-1628840042765-356cda07504e
+    9: photo-1593560708920-61dd98c46a4e
+    10: photo-1604382354936-07c5d9983bd3
+    11: photo-1565299624946-b28f40a0ae38
+    12: photo-1511689660979-10d2b1aada49
+    13: photo-1626700051175-6818013e1d4f
+    14: photo-1529006557810-274b9b2fc783
+    15: photo-1561651823-34feb02250e4
+    16: photo-1615870216519-2f9fa575fa5c
+    17: photo-1550507992-eb63ffee0847
+    18: photo-1562967914-608f82629710
+    19: photo-1594221708779-94832f4320d1
+    20: photo-1527477396000-e27163b481c2
+    21: photo-1608039755401-742074f0548d
+    22: photo-1562967916-eb82221dfb92
+    23: photo-1585109649139-366815a0d713
+    24: photo-1573080496219-bb080dd4f877
+    25: photo-1546793665-c74683f339c1
+    26: photo-1540420773420-3366772f4999
+    27: photo-1639024471283-03518883512d
+    28: photo-1581636625402-29b2a704ef13
+    29: photo-1613478223719-2ab802602423
+    30: photo-1553530666-ba11a7da3888
+    31: photo-1533134242443-d4fd215305ad
+    32: photo-1564355808539-22fda35bed7e
+-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DREXONYX — نظام طلبات واتساب | Demo تجريبي</title>
@@ -25,10 +64,13 @@ header{position:sticky;top:0;z-index:60;background:rgba(242,247,245,.96);backdro
 .brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 auto}
 .mark{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,var(--petrol),var(--teal));color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:var(--shadow)}
 .mark span{color:var(--coral2)}
-.brand-name{font-weight:900;letter-spacing:.14em;font-size:15px;color:var(--petrol);white-space:nowrap}
+.brand-name{font-weight:900;letter-spacing:.12em;font-size:15px;color:var(--petrol);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .demo-badge{flex:0 0 auto;background:var(--coral);color:#fff;font-weight:800;font-size:12px;padding:6px 10px;border-radius:8px;white-space:nowrap}
-.lang-btn{flex:0 0 auto;min-width:64px;min-height:44px;border:2px solid var(--petrol);background:#fff;color:var(--petrol);border-radius:10px;font-weight:800;padding:0 12px}
+.lang-btn{flex:0 0 auto;min-width:60px;min-height:44px;border:2px solid var(--petrol);background:#fff;color:var(--petrol);border-radius:10px;font-weight:800;padding:0 11px}
+.owner-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:44px;border:2px solid var(--line);background:#fff;color:var(--petrol);border-radius:10px;font-weight:800;font-size:13px;padding:0 11px;white-space:nowrap}
+.owner-btn svg{width:15px;height:15px;flex:0 0 auto}
+.owner-btn:active{transform:scale(.97)}
 .lang-btn:active{transform:scale(.97)}
 /* HERO */
 .hero{background:radial-gradient(700px 380px at 85% -10%,rgba(185,240,220,.9),transparent 60%),radial-gradient(560px 340px at 0% 110%,rgba(255,90,60,.22),transparent 55%),linear-gradient(160deg,var(--petrol) 0%,var(--petrol2) 58%,var(--teal) 100%);color:#fff;overflow:hidden}
@@ -46,7 +88,7 @@ h1 .hl{color:var(--mint)} h1 .coral{color:#ffb59f}
 /* WhatsApp chat mock */
 .chat{background:#fff;border-radius:24px;box-shadow:0 26px 60px rgba(0,0,0,.35);overflow:hidden;color:var(--ink);max-width:420px;width:100%;margin:0 auto;transform:rotate(-1deg)}
 .chat-head{background:var(--petrol);color:#fff;display:flex;align-items:center;gap:10px;padding:13px 15px}
-.chat-ava{width:42px;height:42px;flex:0 0 auto;border-radius:50%;background:linear-gradient(145deg,var(--coral),#ffb59f);display:grid;place-items:center;font-size:20px}
+.chat-ava{width:44px;height:44px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.55);background:var(--mint2)}
 .chat-head b{display:block;font-size:15px;line-height:1.25}
 .chat-head small{color:var(--mint);font-size:12px}
 .chat-head .dots{margin-inline-start:auto;letter-spacing:2px;opacity:.8}
@@ -76,7 +118,7 @@ h2{font-size:clamp(23px,4.5vw,34px);font-weight:900;color:var(--petrol);line-hei
 .search-row input{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:12px 48px 12px 16px;font-size:16px;color:var(--ink);outline:none}
 [dir="ltr"] .search-row input{padding:12px 16px 12px 48px}
 .search-row input:focus{border-color:var(--teal);box-shadow:0 0 0 4px var(--mint2)}
-.search-ico{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:15px;font-size:19px;pointer-events:none}
+.search-ico{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:15px;width:21px;height:21px;color:var(--teal);pointer-events:none}
 .chips{display:flex;gap:9px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;min-height:48px;padding:11px 18px;border-radius:10px;border:2px solid var(--petrol);background:#fff;color:var(--petrol);font-weight:900;font-size:14.5px;white-space:nowrap}
@@ -87,27 +129,29 @@ h2{font-size:clamp(23px,4.5vw,34px);font-weight:900;color:var(--petrol);line-hei
 .cat-title .rule{flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--mint),transparent)}
 [dir="rtl"] .cat-title .rule{background:linear-gradient(-90deg,var(--mint),transparent)}
 .cat-title .count{font-size:12.5px;font-weight:800;color:var(--teal);background:var(--mint2);border-radius:8px;padding:4px 9px;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(7,59,58,.06)}
-.tile{height:104px;display:grid;place-items:center;position:relative;overflow:hidden}
-.tile svg{width:64px;height:64px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.22))}
-.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(180px 90px at 80% 0%,rgba(255,255,255,.45),transparent 60%)}
-.card-body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
-.card-body h4{font-size:15.5px;font-weight:900;color:var(--ink);line-height:1.35}
-.card-body p{font-size:12.5px;color:var(--muted);flex:1}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tile{position:relative;overflow:hidden;background:var(--mint2);aspect-ratio:4/3}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .price-chip{position:absolute;bottom:10px;inset-inline-start:10px;background:rgba(255,255,255,.96);color:var(--petrol);font-weight:900;font-size:15px;border-radius:9px;padding:5px 11px;box-shadow:0 6px 16px rgba(7,59,58,.28);white-space:nowrap}
+.tile .price-chip small{font-size:11px;color:var(--muted);font-weight:800}
+.card-body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card-body h4{font-size:16.5px;font-weight:900;color:var(--ink);line-height:1.35}
+.card-body p{font-size:13px;color:var(--muted);flex:1}
+.card-foot{display:flex;align-items:center;gap:8px;margin-top:11px}
 .price{font-weight:900;color:var(--petrol);font-size:16px;white-space:nowrap}
 .price small{font-size:11px;color:var(--muted);font-weight:700}
-.add-btn{min-height:44px;min-width:74px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff;font-weight:900;padding:10px 14px;font-size:14px}
+.add-btn{flex:1;min-height:47px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--coral),var(--coral2));color:#fff;font-weight:900;padding:10px 14px;font-size:14px}
 .add-btn:active{transform:scale(.96)}
-.qty-ctrl{display:flex;align-items:center;gap:4px;background:var(--mint2);border-radius:11px;padding:3px}
+.qty-ctrl{flex:1;display:flex;align-items:center;justify-content:space-between;gap:4px;background:var(--mint2);border-radius:11px;padding:3px}
 .qty-ctrl button{width:44px;height:44px;border:0;border-radius:9px;background:#fff;color:var(--petrol);font-size:20px;font-weight:900;line-height:1}
 .qty-ctrl b{min-width:26px;text-align:center;font-size:16px;color:var(--petrol)}
 .empty{display:none;text-align:center;padding:44px 16px;color:var(--muted);font-weight:700}
-.empty .big{font-size:40px;display:block;margin-bottom:8px}
+.empty .big{width:44px;height:44px;display:block;margin:0 auto 10px;color:var(--teal)}
 /* OWNER NOTE */
 .owner{margin:0 0 34px;background:linear-gradient(150deg,var(--petrol),var(--petrol2));color:#fff;border-radius:22px;padding:26px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-.owner .lock{width:54px;height:54px;flex:0 0 auto;border-radius:15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:26px}
+.owner .lock{width:54px;height:54px;flex:0 0 auto;border-radius:15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:var(--mint)}
+.owner .lock svg{width:27px;height:27px}
 .owner h3{font-size:20px;font-weight:900;margin-bottom:5px}
 .owner p{color:#cfe9df;font-size:14.5px;max-width:52em}
 .owner .tag{display:inline-block;margin-top:11px;background:var(--coral);color:#fff;font-weight:800;font-size:12.5px;border-radius:8px;padding:5px 11px}
@@ -127,11 +171,11 @@ footer b{color:var(--petrol);letter-spacing:.12em}
 .drawer-head h3{font-size:21px;font-weight:900;color:var(--petrol);flex:1}
 .close-btn{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:18px;font-weight:900;color:var(--petrol)}
 .line-item{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px}
-.line-item .thumb{width:46px;height:46px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center}
-.line-item .thumb svg{width:30px;height:30px}
+.line-item .thumb{width:54px;height:54px;flex:0 0 auto;border-radius:12px;object-fit:cover;background:var(--mint2)}
 .line-item .info{flex:1;min-width:0}
 .line-item .info b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .line-item .info small{color:var(--muted);font-size:12.5px}
+.line-item .qty-ctrl{flex:0 0 auto;justify-content:center}
 .line-item .lt{font-weight:900;color:var(--petrol);white-space:nowrap;font-size:14.5px}
 .toggle{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 6px}
 .toggle button{min-height:52px;border-radius:13px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:15px;color:var(--muted);padding:10px 6px}
@@ -157,14 +201,18 @@ form .err{border-color:var(--coral)!important}
 @media(max-width:760px){
   .hero-in{grid-template-columns:1fr;padding:30px 16px 36px;gap:26px}
   .steps{grid-template-columns:1fr}
+  .header-in{gap:6px;padding:10px 12px}
+  .mark{width:38px;height:38px;font-size:18px;border-radius:11px}
+  .brand{gap:7px}
   .brand-sub{display:none}
-  .brand-name{font-size:14px}
-  .demo-badge{font-size:11.5px;padding:5px 8px}
-  .lang-btn{min-width:58px;padding:0 9px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .tile{height:88px}
-  .card-body{padding:11px 12px 13px}
-  .add-btn{min-width:64px;padding:10px 10px}
+  .brand-name{font-size:13px;letter-spacing:.08em}
+  .demo-badge{font-size:11px;padding:5px 7px}
+  .owner-btn{font-size:12.5px;padding:0 9px}
+  .lang-btn{min-width:52px;padding:0 8px;font-size:14px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card-body{padding:12px 12px 14px}
+  .card-body h4{font-size:15.5px}
+  .tile .price-chip{font-size:14px;bottom:8px;inset-inline-start:8px;padding:4px 9px}
   .qty-ctrl button{width:40px;height:44px}
   .qty-ctrl b{min-width:20px}
   html{scroll-padding-top:122px}
@@ -185,6 +233,7 @@ form .err{border-color:var(--coral)!important}
         <div class="brand-sub" data-i18n="brandSub">نظام طلبات واتساب للمطاعم</div>
       </div>
     </div>
+    <button class="owner-btn" id="ownerBtn" type="button" aria-label="Owner dashboard (locked in demo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg><span data-i18n="ownerBtn">المالك</span></button>
     <span class="demo-badge" data-i18n="demoBadge">تجريبي · Demo</span>
     <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
   </div>
@@ -193,7 +242,7 @@ form .err{border-color:var(--coral)!important}
 <section class="hero">
   <div class="hero-in">
     <div>
-      <span class="eyebrow" data-i18n="eyebrow">🍔 اطلب من البيت… مثل الكبار</span>
+      <span class="eyebrow" data-i18n="eyebrow">اطلب من البيت… مثل الكبار</span>
       <h1 data-i18n-html="h1">طلبك يصل <span class="hl">كاملاً</span> إلى <span class="coral">واتساب المطعم</span></h1>
       <p class="lead" data-i18n="lead">نفس تجربة الطلب أونلاين من ماكدونالدز وبيتزا هت — يختار الزبون من القائمة، يعبّي بياناته، ويضغط زراً واحداً… فيصل الطلب مرتباً وكاملاً إلى واتساب مطعمك. بدون تطبيق، وبدون عمولة منصات.</p>
       <div class="hero-cta">
@@ -209,7 +258,7 @@ form .err{border-color:var(--coral)!important}
     </div>
     <div class="chat" aria-label="WhatsApp chat preview">
       <div class="chat-head">
-        <div class="chat-ava" aria-hidden="true">🍽️</div>
+        <img class="chat-ava" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=160&q=80" alt="" loading="lazy" onerror="this.style.display='none'">
         <div>
           <b data-i18n="chatName">مطعمك — الطلبات</b>
           <small data-i18n="chatOnline">متصل الآن</small>
@@ -241,25 +290,25 @@ form .err{border-color:var(--coral)!important}
 
 <main class="menu-sec" id="menu">
   <div class="wrap">
-    <h2 data-i18n="menuTitle">القائمة التجريبية 🧾</h2>
+    <h2 data-i18n="menuTitle">القائمة التجريبية</h2>
     <p class="sub" data-i18n="menuSub">هذه قائمة مثال لتوضيح التجربة — في نظام مطعمك تكون أصنافك وأسعارك أنت. اختر، أضف للسلة، وأكمل الطلب لترى رسالة الواتساب بنفسك.</p>
     <div class="search-row">
-      <span class="search-ico" aria-hidden="true">🔍</span>
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.5 5.5"/></svg>
       <input id="search" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="ابحث عن صنف… برجر، بيتزا، شاورما">
     </div>
     <nav class="chips" id="chips" aria-label="Categories"></nav>
     <div id="menuList"></div>
-    <div class="empty" id="empty"><span class="big">🔍</span><span data-i18n="noResults">لا توجد نتائج مطابقة — جرّب كلمة أخرى</span></div>
+    <div class="empty" id="empty"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.5 5.5"/></svg><span data-i18n="noResults">لا توجد نتائج مطابقة — جرّب كلمة أخرى</span></div>
   </div>
 </main>
 
 <div class="wrap">
-  <section class="owner">
-    <div class="lock" aria-hidden="true">🔒</div>
+  <section class="owner" id="ownerSec">
+    <div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg></div>
     <div style="flex:1;min-width:min(280px,100%)">
       <h3 data-i18n="ownerTitle">لوحة تحكّم صاحب المطعم</h3>
       <p data-i18n="ownerText">في النظام الكامل توجد لوحة خاصة لصاحب المطعم: تعديل الأصناف والأسعار، فتح وإغلاق الطلبات، رسوم التوصيل والحد الأدنى، وسجلّ الطلبات. هذه النسخة تجريبية للعرض فقط، لذلك اللوحة مقفلة هنا ولا يوجد تسجيل دخول.</p>
-      <span class="tag" data-i18n="ownerTag">🔒 مقفل في النسخة التجريبية</span>
+      <span class="tag" data-i18n="ownerTag">مقفل في النسخة التجريبية</span>
     </div>
   </section>
 </div>
@@ -282,14 +331,14 @@ form .err{border-color:var(--coral)!important}
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Cart">
   <div class="grab"></div>
   <div class="drawer-head">
-    <h3 data-i18n="cartTitle">🛒 سلة الطلب</h3>
+    <h3 data-i18n="cartTitle">سلة الطلب</h3>
     <button class="close-btn" id="closeDrawer" type="button" aria-label="Close">✕</button>
   </div>
   <div id="cartItems"></div>
 
   <div class="toggle" role="group" aria-label="Delivery or pickup">
-    <button type="button" id="btnDelivery" class="active"><span data-i18n="delivery">🛵 توصيل</span><small data-i18n="deliveryInfo">رسوم 10 درهم · حد أدنى 30 درهم</small></button>
-    <button type="button" id="btnPickup"><span data-i18n="pickup">🏪 استلام من المطعم</span><small data-i18n="pickupInfo">بدون رسوم · بدون حد أدنى</small></button>
+    <button type="button" id="btnDelivery" class="active"><span data-i18n="delivery">توصيل</span><small data-i18n="deliveryInfo">رسوم 10 درهم · حد أدنى 30 درهم</small></button>
+    <button type="button" id="btnPickup"><span data-i18n="pickup">استلام من المطعم</span><small data-i18n="pickupInfo">بدون رسوم · بدون حد أدنى</small></button>
   </div>
   <div class="warn" id="minWarn"></div>
 
@@ -310,7 +359,7 @@ form .err{border-color:var(--coral)!important}
     <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
     <span data-i18n="checkout">إرسال الطلب عبر واتساب</span>
   </button>
-  <p class="demo-note" data-i18n="demoNote">🧪 نسخة تجريبية: سيُفتح واتساب برسالة طلب جاهزة مكتوب فيها أنها تجريبية — راجعها قبل الإرسال.</p>
+  <p class="demo-note" data-i18n="demoNote">نسخة تجريبية: سيُفتح واتساب برسالة طلب جاهزة مكتوب فيها أنها تجريبية — راجعها قبل الإرسال.</p>
 </aside>
 
 <div class="toast" id="toast" role="status"></div>
@@ -319,62 +368,53 @@ form .err{border-color:var(--coral)!important}
 "use strict";
 /* ---------- Data: 6 categories, 32 items ---------- */
 var CATS=[
- {id:"burgers",ar:"🍔 البرجر",en:"🍔 Burgers"},
- {id:"pizza",ar:"🍕 البيتزا",en:"🍕 Pizza"},
- {id:"wraps",ar:"🌯 شاورما ولفائف",en:"🌯 Shawarma & Wraps"},
- {id:"chicken",ar:"🍗 الدجاج",en:"🍗 Chicken"},
- {id:"sides",ar:"🍟 المقبلات والجوانب",en:"🍟 Sides & Starters"},
- {id:"drinks",ar:"🥤 المشروبات والحلو",en:"🥤 Drinks & Desserts"}
+ {id:"burgers",ar:"البرجر",en:"Burgers"},
+ {id:"pizza",ar:"البيتزا",en:"Pizza"},
+ {id:"wraps",ar:"شاورما ولفائف",en:"Shawarma & Wraps"},
+ {id:"chicken",ar:"الدجاج",en:"Chicken"},
+ {id:"sides",ar:"المقبلات والجوانب",en:"Sides & Starters"},
+ {id:"drinks",ar:"المشروبات والحلو",en:"Drinks & Desserts"}
 ];
-/* icon key + gradient per item; names/descriptions bilingual */
+/* img = Unsplash photo id (real licensed food photo, see sources comment in <head>); names/descriptions bilingual */
 var ITEMS=[
- {id:1,cat:"burgers",price:32,icon:"burger",g:["#ffb59f","#ff5a3c"],ar:"برجر لحم كلاسيك",en:"Classic Beef Burger",dar:"لحم بقري مشوي، جبن شيدر، خس وطماطم وصوص خاص",den:"Grilled beef, cheddar, lettuce, tomato, house sauce"},
- {id:2,cat:"burgers",price:38,icon:"burger",g:["#ffd29f","#f07f13"],ar:"برجر دبل سماش",en:"Double Smash Burger",dar:"قطعتان لحم مضغوطتان، جبن مضاعف ومخلل",den:"Two smashed patties, double cheese, pickles"},
- {id:3,cat:"burgers",price:29,icon:"burger",g:["#b9f0dc","#0e7a72"],ar:"برجر دجاج مقرمش",en:"Crispy Chicken Burger",dar:"صدر دجاج مقرمش، صوص ثوم وخس",den:"Crispy chicken breast, garlic sauce, lettuce"},
- {id:4,cat:"burgers",price:36,icon:"burger",g:["#e3c8ff","#7b4bb7"],ar:"برجر مشروم سويس",en:"Mushroom Swiss Burger",dar:"لحم بقري، مشروم سوتيه وجبن سويسري",den:"Beef, sauteed mushrooms, Swiss cheese"},
- {id:5,cat:"burgers",price:34,icon:"burger",g:["#ffc4b2","#d63a1f"],ar:"برجر حار بالهالبينو",en:"Spicy Jalapeno Burger",dar:"لحم بقري، هالبينو، جبن بيبر جاك وصوص حار",den:"Beef, jalapenos, pepper jack, spicy sauce"},
- {id:6,cat:"burgers",price:27,icon:"burger",g:["#cdeac0","#4d908e"],ar:"برجر نباتي",en:"Veggie Burger",dar:"قرص خضار، أفوكادو وخضار طازجة",den:"Veggie patty, avocado, fresh vegetables"},
- {id:7,cat:"pizza",price:42,icon:"pizza",g:["#ffe3a3","#e8a013"],ar:"بيتزا مارغريتا",en:"Margherita Pizza",dar:"صلصة طماطم، موزاريلا وريحان طازج",den:"Tomato sauce, mozzarella, fresh basil"},
- {id:8,cat:"pizza",price:49,icon:"pizza",g:["#ffb59f","#c93b22"],ar:"بيتزا بيبروني",en:"Pepperoni Pizza",dar:"بيبروني بقري وموزاريلا مضاعفة",den:"Beef pepperoni, double mozzarella"},
- {id:9,cat:"pizza",price:47,icon:"pizza",g:["#b9f0dc","#128c7e"],ar:"بيتزا خضار",en:"Veggie Pizza",dar:"فلفل، مشروم، زيتون، بصل وذرة",den:"Peppers, mushrooms, olives, onion, corn"},
- {id:10,cat:"pizza",price:52,icon:"pizza",g:["#ffd29f","#b35c12"],ar:"بيتزا باربكيو دجاج",en:"BBQ Chicken Pizza",dar:"دجاج مشوي، صوص باربكيو وبصل أحمر",den:"Grilled chicken, BBQ sauce, red onion"},
- {id:11,cat:"pizza",price:55,icon:"pizza",g:["#f6d8b8","#8a5a2b"],ar:"بيتزا أربعة أجبان",en:"Four Cheese Pizza",dar:"موزاريلا، بارميزان، غودا وجبن أزرق",den:"Mozzarella, parmesan, gouda, blue cheese"},
- {id:12,cat:"pizza",price:50,icon:"pizza",g:["#ffc9c9","#a4133c"],ar:"بيتزا لحم مفروم حارة",en:"Spicy Minced Meat Pizza",dar:"لحم مفروم متبّل، فلفل حار وموزاريلا",den:"Seasoned minced meat, chilli, mozzarella"},
- {id:13,cat:"wraps",price:18,icon:"wrap",g:["#ffe3a3","#d97706"],ar:"شاورما دجاج",en:"Chicken Shawarma",dar:"دجاج متبّل، ثومية، مخلل وبطاطس",den:"Marinated chicken, garlic sauce, pickles, fries"},
- {id:14,cat:"wraps",price:22,icon:"wrap",g:["#f6c8a0","#9a3412"],ar:"شاورما لحم",en:"Beef Shawarma",dar:"لحم بقري، طحينة، بقدونس وبصل",den:"Beef, tahini, parsley, onion"},
- {id:15,cat:"wraps",price:24,icon:"wrap",g:["#b9f0dc","#0a5552"],ar:"لفافة دجاج مشوي",en:"Grilled Chicken Wrap",dar:"دجاج مشوي، خس، طماطم وصوص رانش",den:"Grilled chicken, lettuce, tomato, ranch"},
- {id:16,cat:"wraps",price:16,icon:"wrap",g:["#cdeac0","#52796f"],ar:"لفافة فلافل",en:"Falafel Wrap",dar:"فلافل مقرمشة، طحينة وخضار",den:"Crispy falafel, tahini, vegetables"},
- {id:17,cat:"wraps",price:26,icon:"wrap",g:["#ffc4b2","#e4572e"],ar:"زنجر راب حار",en:"Spicy Zinger Wrap",dar:"دجاج زنجر حار، جبن وصوص خاص",den:"Spicy zinger chicken, cheese, house sauce"},
- {id:18,cat:"chicken",price:39,icon:"chicken",g:["#ffd29f","#c2610f"],ar:"دجاج مقلي مقرمش — ٤ قطع",en:"Crispy Fried Chicken — 4 pcs",dar:"تتبيلة خاصة وقرمشة ذهبية مع بطاطس",den:"House marinade, golden crunch, with fries"},
- {id:19,cat:"chicken",price:44,icon:"chicken",g:["#ffb59f","#b3401e"],ar:"دجاج مشوي على الفحم",en:"Charcoal Grilled Chicken",dar:"نصف دجاجة متبّلة، خبز وثومية",den:"Half marinated chicken, bread, garlic sauce"},
- {id:20,cat:"chicken",price:33,icon:"chicken",g:["#f6d8b8","#a16207"],ar:"أجنحة دجاج باربكيو",en:"BBQ Chicken Wings",dar:"٨ أجنحة بصوص باربكيو مدخّن",den:"8 wings in smoky BBQ sauce"},
- {id:21,cat:"chicken",price:31,icon:"chicken",g:["#ffc9c9","#be123c"],ar:"أجنحة حارة بافلو",en:"Buffalo Hot Wings",dar:"٨ أجنحة بصوص بافلو حار ورانش",den:"8 wings, buffalo sauce, ranch dip"},
- {id:22,cat:"chicken",price:35,icon:"chicken",g:["#e9d5ff","#6d28d9"],ar:"ستربس دجاج — ٦ قطع",en:"Chicken Strips — 6 pcs",dar:"شرائح صدر مقرمشة مع صوصين",den:"Crispy breast strips with two dips"},
- {id:23,cat:"sides",price:14,icon:"fries",g:["#ffe9a8","#eab308"],ar:"بطاطس مقلية",en:"French Fries",dar:"بطاطس ذهبية بملح البحر",den:"Golden fries with sea salt"},
- {id:24,cat:"sides",price:19,icon:"fries",g:["#ffd29f","#ea580c"],ar:"بطاطس بالجبن",en:"Cheesy Fries",dar:"صوص جبن ذائب وهالبينو",den:"Melted cheese sauce, jalapenos"},
- {id:25,cat:"sides",price:21,icon:"salad",g:["#cdeac0","#3f7d44"],ar:"سلطة سيزر دجاج",en:"Chicken Caesar Salad",dar:"خس روماني، دجاج مشوي وبارميزان",den:"Romaine, grilled chicken, parmesan"},
- {id:26,cat:"sides",price:17,icon:"salad",g:["#b9f0dc","#0e7a72"],ar:"سلطة فتوش",en:"Fattoush Salad",dar:"خضار طازجة، خبز محمّص وسماق",den:"Fresh vegetables, toasted bread, sumac"},
- {id:27,cat:"sides",price:15,icon:"fries",g:["#f6c8a0","#92400e"],ar:"حلقات بصل مقرمشة",en:"Crispy Onion Rings",dar:"حلقات بصل ذهبية مع صوص",den:"Golden onion rings with dip"},
- {id:28,cat:"drinks",price:8,icon:"drink",g:["#a5e8ff","#0284c7"],ar:"مشروب غازي",en:"Soft Drink",dar:"علبة ٣٣٠ مل — اختر النكهة في الملاحظات",den:"330ml can — note your flavour"},
- {id:29,cat:"drinks",price:16,icon:"drink",g:["#ffd6a5","#f59e0b"],ar:"عصير برتقال طازج",en:"Fresh Orange Juice",dar:"يُعصر طازجاً عند الطلب",den:"Freshly squeezed to order"},
- {id:30,cat:"drinks",price:18,icon:"drink",g:["#ffc9e3","#db2777"],ar:"ميلك شيك فراولة",en:"Strawberry Milkshake",dar:"فراولة حقيقية وآيس كريم فانيليا",den:"Real strawberries, vanilla ice cream"},
- {id:31,cat:"drinks",price:20,icon:"cake",g:["#e7c6a5","#7c4a21"],ar:"تشيز كيك",en:"Cheesecake",dar:"قاعدة بسكويت وصوص توت",den:"Biscuit base, berry sauce"},
- {id:32,cat:"drinks",price:14,icon:"cake",g:["#d8b4a0","#5b3a29"],ar:"براوني الشوكولاتة",en:"Chocolate Brownie",dar:"براوني دافئ بصوص الشوكولاتة",den:"Warm brownie, chocolate sauce"}
+ {id:1,cat:"burgers",price:32,img:"1568901346375-23c9450c58cd",ar:"برجر لحم كلاسيك",en:"Classic Beef Burger",dar:"لحم بقري مشوي، جبن شيدر، خس وطماطم وصوص خاص",den:"Grilled beef, cheddar, lettuce, tomato, house sauce"},
+ {id:2,cat:"burgers",price:38,img:"1553979459-d2229ba7433b",ar:"برجر دبل سماش",en:"Double Smash Burger",dar:"قطعتان لحم مضغوطتان، جبن مضاعف ومخلل",den:"Two smashed patties, double cheese, pickles"},
+ {id:3,cat:"burgers",price:29,img:"1606755962773-d324e0a13086",ar:"برجر دجاج مقرمش",en:"Crispy Chicken Burger",dar:"صدر دجاج مقرمش، صوص ثوم وخس",den:"Crispy chicken breast, garlic sauce, lettuce"},
+ {id:4,cat:"burgers",price:36,img:"1551782450-a2132b4ba21d",ar:"برجر مشروم سويس",en:"Mushroom Swiss Burger",dar:"لحم بقري، مشروم سوتيه وجبن سويسري",den:"Beef, sauteed mushrooms, Swiss cheese"},
+ {id:5,cat:"burgers",price:34,img:"1550547660-d9450f859349",ar:"برجر حار بالهالبينو",en:"Spicy Jalapeno Burger",dar:"لحم بقري، هالبينو، جبن بيبر جاك وصوص حار",den:"Beef, jalapenos, pepper jack, spicy sauce"},
+ {id:6,cat:"burgers",price:27,img:"1520072959219-c595dc870360",ar:"برجر نباتي",en:"Veggie Burger",dar:"قرص خضار، أفوكادو وخضار طازجة",den:"Veggie patty, avocado, fresh vegetables"},
+ {id:7,cat:"pizza",price:42,img:"1574071318508-1cdbab80d002",ar:"بيتزا مارغريتا",en:"Margherita Pizza",dar:"صلصة طماطم، موزاريلا وريحان طازج",den:"Tomato sauce, mozzarella, fresh basil"},
+ {id:8,cat:"pizza",price:49,img:"1628840042765-356cda07504e",ar:"بيتزا بيبروني",en:"Pepperoni Pizza",dar:"بيبروني بقري وموزاريلا مضاعفة",den:"Beef pepperoni, double mozzarella"},
+ {id:9,cat:"pizza",price:47,img:"1593560708920-61dd98c46a4e",ar:"بيتزا خضار",en:"Veggie Pizza",dar:"فلفل، مشروم، زيتون، بصل وذرة",den:"Peppers, mushrooms, olives, onion, corn"},
+ {id:10,cat:"pizza",price:52,img:"1604382354936-07c5d9983bd3",ar:"بيتزا باربكيو دجاج",en:"BBQ Chicken Pizza",dar:"دجاج مشوي، صوص باربكيو وبصل أحمر",den:"Grilled chicken, BBQ sauce, red onion"},
+ {id:11,cat:"pizza",price:55,img:"1565299624946-b28f40a0ae38",ar:"بيتزا أربعة أجبان",en:"Four Cheese Pizza",dar:"موزاريلا، بارميزان، غودا وجبن أزرق",den:"Mozzarella, parmesan, gouda, blue cheese"},
+ {id:12,cat:"pizza",price:50,img:"1511689660979-10d2b1aada49",ar:"بيتزا لحم مفروم حارة",en:"Spicy Minced Meat Pizza",dar:"لحم مفروم متبّل، فلفل حار وموزاريلا",den:"Seasoned minced meat, chilli, mozzarella"},
+ {id:13,cat:"wraps",price:18,img:"1626700051175-6818013e1d4f",ar:"شاورما دجاج",en:"Chicken Shawarma",dar:"دجاج متبّل، ثومية، مخلل وبطاطس",den:"Marinated chicken, garlic sauce, pickles, fries"},
+ {id:14,cat:"wraps",price:22,img:"1529006557810-274b9b2fc783",ar:"شاورما لحم",en:"Beef Shawarma",dar:"لحم بقري، طحينة، بقدونس وبصل",den:"Beef, tahini, parsley, onion"},
+ {id:15,cat:"wraps",price:24,img:"1561651823-34feb02250e4",ar:"لفافة دجاج مشوي",en:"Grilled Chicken Wrap",dar:"دجاج مشوي، خس، طماطم وصوص رانش",den:"Grilled chicken, lettuce, tomato, ranch"},
+ {id:16,cat:"wraps",price:16,img:"1615870216519-2f9fa575fa5c",ar:"لفافة فلافل",en:"Falafel Wrap",dar:"فلافل مقرمشة، طحينة وخضار",den:"Crispy falafel, tahini, vegetables"},
+ {id:17,cat:"wraps",price:26,img:"1550507992-eb63ffee0847",ar:"زنجر راب حار",en:"Spicy Zinger Wrap",dar:"دجاج زنجر حار، جبن وصوص خاص",den:"Spicy zinger chicken, cheese, house sauce"},
+ {id:18,cat:"chicken",price:39,img:"1562967914-608f82629710",ar:"دجاج مقلي مقرمش — ٤ قطع",en:"Crispy Fried Chicken — 4 pcs",dar:"تتبيلة خاصة وقرمشة ذهبية مع بطاطس",den:"House marinade, golden crunch, with fries"},
+ {id:19,cat:"chicken",price:44,img:"1594221708779-94832f4320d1",ar:"دجاج مشوي على الفحم",en:"Charcoal Grilled Chicken",dar:"نصف دجاجة متبّلة، خبز وثومية",den:"Half marinated chicken, bread, garlic sauce"},
+ {id:20,cat:"chicken",price:33,img:"1527477396000-e27163b481c2",ar:"أجنحة دجاج باربكيو",en:"BBQ Chicken Wings",dar:"٨ أجنحة بصوص باربكيو مدخّن",den:"8 wings in smoky BBQ sauce"},
+ {id:21,cat:"chicken",price:31,img:"1608039755401-742074f0548d",ar:"أجنحة حارة بافلو",en:"Buffalo Hot Wings",dar:"٨ أجنحة بصوص بافلو حار ورانش",den:"8 wings, buffalo sauce, ranch dip"},
+ {id:22,cat:"chicken",price:35,img:"1562967916-eb82221dfb92",ar:"ستربس دجاج — ٦ قطع",en:"Chicken Strips — 6 pcs",dar:"شرائح صدر مقرمشة مع صوصين",den:"Crispy breast strips with two dips"},
+ {id:23,cat:"sides",price:14,img:"1585109649139-366815a0d713",ar:"بطاطس مقلية",en:"French Fries",dar:"بطاطس ذهبية بملح البحر",den:"Golden fries with sea salt"},
+ {id:24,cat:"sides",price:19,img:"1573080496219-bb080dd4f877",ar:"بطاطس بالجبن",en:"Cheesy Fries",dar:"صوص جبن ذائب وهالبينو",den:"Melted cheese sauce, jalapenos"},
+ {id:25,cat:"sides",price:21,img:"1546793665-c74683f339c1",ar:"سلطة سيزر دجاج",en:"Chicken Caesar Salad",dar:"خس روماني، دجاج مشوي وبارميزان",den:"Romaine, grilled chicken, parmesan"},
+ {id:26,cat:"sides",price:17,img:"1540420773420-3366772f4999",ar:"سلطة فتوش",en:"Fattoush Salad",dar:"خضار طازجة، خبز محمّص وسماق",den:"Fresh vegetables, toasted bread, sumac"},
+ {id:27,cat:"sides",price:15,img:"1639024471283-03518883512d",ar:"حلقات بصل مقرمشة",en:"Crispy Onion Rings",dar:"حلقات بصل ذهبية مع صوص",den:"Golden onion rings with dip"},
+ {id:28,cat:"drinks",price:8,img:"1581636625402-29b2a704ef13",ar:"مشروب غازي",en:"Soft Drink",dar:"علبة ٣٣٠ مل — اختر النكهة في الملاحظات",den:"330ml can — note your flavour"},
+ {id:29,cat:"drinks",price:16,img:"1613478223719-2ab802602423",ar:"عصير برتقال طازج",en:"Fresh Orange Juice",dar:"يُعصر طازجاً عند الطلب",den:"Freshly squeezed to order"},
+ {id:30,cat:"drinks",price:18,img:"1553530666-ba11a7da3888",ar:"ميلك شيك فراولة",en:"Strawberry Milkshake",dar:"فراولة حقيقية وآيس كريم فانيليا",den:"Real strawberries, vanilla ice cream"},
+ {id:31,cat:"drinks",price:20,img:"1533134242443-d4fd215305ad",ar:"تشيز كيك",en:"Cheesecake",dar:"قاعدة بسكويت وصوص توت",den:"Biscuit base, berry sauce"},
+ {id:32,cat:"drinks",price:14,img:"1564355808539-22fda35bed7e",ar:"براوني الشوكولاتة",en:"Chocolate Brownie",dar:"براوني دافئ بصوص الشوكولاتة",den:"Warm brownie, chocolate sauce"}
 ];
-/* ---------- SVG food icons (no external assets) ---------- */
-var ICONS={
- burger:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 26a22 13 0 0 1 44 0Z" fill="#f4a950"/><circle cx="24" cy="19" r="1.8" fill="#fff3d6"/><circle cx="33" cy="16" r="1.8" fill="#fff3d6"/><circle cx="41" cy="20" r="1.8" fill="#fff3d6"/><path d="M8 31q6-5 12 0t12 0 12 0 12 0v4H8Z" fill="#7bc950"/><rect x="9" y="37" width="46" height="7" rx="3.5" fill="#8a4b2a"/><path d="M10 47h44a4 4 0 0 1-4 6H14a4 4 0 0 1-4-6Z" fill="#f4a950"/></svg>',
- pizza:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 12h48L32 56Z" fill="#ffd166"/><path d="M8 12h48l-3 7H11Z" fill="#e08a3c"/><circle cx="25" cy="24" r="5" fill="#c93b22"/><circle cx="39" cy="27" r="5" fill="#c93b22"/><circle cx="32" cy="38" r="4.5" fill="#c93b22"/><circle cx="20" cy="33" r="2.4" fill="#3f7d44"/><circle cx="43" cy="19" r="2.4" fill="#3f7d44"/></svg>',
- wrap:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="8" width="32" height="48" rx="15" fill="#f6d8a8" transform="rotate(18 32 32)"/><path d="M24 14q10 8 4 18t6 18" stroke="#d9a55b" stroke-width="4" fill="none" stroke-linecap="round" transform="rotate(18 32 32)"/><circle cx="30" cy="15" r="4" fill="#7bc950"/><circle cx="38" cy="19" r="3.4" fill="#e4572e"/></svg>',
- chicken:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M40 8a17 17 0 1 1-16 24l-9 12" stroke="#b3401e" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M40 8a17 17 0 1 1-16 24" stroke="#e07b39" stroke-width="13" fill="none" stroke-linecap="round" stroke-dasharray="0 999"/><circle cx="13" cy="50" r="5" fill="#fff3d6"/><circle cx="20" cy="55" r="5" fill="#fff3d6"/></svg>',
- fries:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="7" height="30" rx="3" fill="#ffd166"/><rect x="28" y="3" width="7" height="33" rx="3" fill="#ffcf4d"/><rect x="38" y="7" width="7" height="29" rx="3" fill="#ffd166"/><path d="M13 28h38l-4 28a4 4 0 0 1-4 3H21a4 4 0 0 1-4-3Z" fill="#e4572e"/><path d="M13 28h38l-1.2 8H14.2Z" fill="#c93b22"/></svg>',
- salad:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30h48a24 20 0 0 1-48 0Z" fill="#0e7a72"/><path d="M8 30h48l-2 5H10Z" fill="#0a5552"/><circle cx="22" cy="24" r="8" fill="#7bc950"/><circle cx="34" cy="19" r="9" fill="#95d46a"/><circle cx="45" cy="25" r="7" fill="#7bc950"/><circle cx="28" cy="22" r="3.4" fill="#e4572e"/><circle cx="41" cy="20" r="3" fill="#e4572e"/></svg>',
- drink:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 16h28l-3.4 38a4 4 0 0 1-4 3.6h-13a4 4 0 0 1-4-3.6Z" fill="#e0f4ff"/><path d="M19.6 28h24.8l-2 26a4 4 0 0 1-4 3.6h-13a4 4 0 0 1-4-3.6Z" fill="#ff8fab"/><path d="M36 4 30 18" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="40" r="3" fill="#fff" opacity=".65"/><circle cx="36" cy="47" r="2.4" fill="#fff" opacity=".65"/></svg>',
- cake:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 26h40v24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4Z" fill="#8a4b2a"/><path d="M12 26h40v8H12Z" fill="#5b3a29"/><path d="M12 26q5 7 10 0t10 0 10 0 10 0v-4H12Z" fill="#ffb59f"/><circle cx="32" cy="16" r="6" fill="#c9184a"/><path d="M32 10q2-5 7-5" stroke="#3f7d44" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'
-};
+/* ---------- Real food photos (Unsplash, verified 200) ---------- */
+function imgURL(it,w){return "https://images.unsplash.com/photo-"+it.img+"?auto=format&fit=crop&w="+(w||640)+"&q=80";}
 /* ---------- i18n ---------- */
 var T={
- ar:{brandSub:"نظام طلبات واتساب للمطاعم",demoBadge:"تجريبي · Demo",eyebrow:"🍔 اطلب من البيت… مثل الكبار",
+ ar:{ownerBtn:"المالك",ownerLocked:"لوحة المالك مقفلة في النسخة التجريبية",brandSub:"نظام طلبات واتساب للمطاعم",demoBadge:"تجريبي · Demo",eyebrow:"اطلب من البيت… مثل الكبار",
   h1:'طلبك يصل <span class="hl">كاملاً</span> إلى <span class="coral">واتساب المطعم</span>',
   lead:"نفس تجربة الطلب أونلاين من ماكدونالدز وبيتزا هت — يختار الزبون من القائمة، يعبّي بياناته، ويضغط زراً واحداً… فيصل الطلب مرتباً وكاملاً إلى واتساب مطعمك. بدون تطبيق، وبدون عمولة منصات.",
   ctaTry:"جرّب الطلب الآن ↓",ctaHow:"كيف يعمل؟",p1:"✓ بدون تطبيق",p2:"✓ بدون عمولة منصات",p3:"✓ عربي + English",p4:"✓ توصيل أو استلام",
@@ -383,23 +423,23 @@ var T={
   s1t:"الزبون يطلب من رابط واحد",s1p:"يفتح صفحة القائمة من هاتفه، يبحث ويختار الأصناف والكميات، ويحدد توصيلاً أو استلاماً — بدون تحميل أي تطبيق.",
   s2t:"الطلب يصل واتساب المطعم كاملاً",s2p:"رسالة واحدة مرتبة: الأصناف، الكميات، المجموع، الاسم، الهاتف، العنوان والملاحظات. لا مكالمات، لا أخطاء، لا إعادة كتابة.",
   s3t:"المطعم يؤكّد ويجهّز",s3p:"ترد على نفس المحادثة بالتأكيد ووقت التجهيز. الزبون يبقى زبونك أنت — لا عمولة منصة تقتطع من كل طلب.",
-  menuTitle:"القائمة التجريبية 🧾",menuSub:"هذه قائمة مثال لتوضيح التجربة — في نظام مطعمك تكون أصنافك وأسعارك أنت. اختر، أضف للسلة، وأكمل الطلب لترى رسالة الواتساب بنفسك.",
+  menuTitle:"القائمة التجريبية",menuSub:"هذه قائمة مثال لتوضيح التجربة — في نظام مطعمك تكون أصنافك وأسعارك أنت. اختر، أضف للسلة، وأكمل الطلب لترى رسالة الواتساب بنفسك.",
   searchPh:"ابحث عن صنف… برجر، بيتزا، شاورما",noResults:"لا توجد نتائج مطابقة — جرّب كلمة أخرى",
   ownerTitle:"لوحة تحكّم صاحب المطعم",ownerText:"في النظام الكامل توجد لوحة خاصة لصاحب المطعم: تعديل الأصناف والأسعار، فتح وإغلاق الطلبات، رسوم التوصيل والحد الأدنى، وسجلّ الطلبات. هذه النسخة تجريبية للعرض فقط، لذلك اللوحة مقفلة هنا ولا يوجد تسجيل دخول.",
-  ownerTag:"🔒 مقفل في النسخة التجريبية",
+  ownerTag:"مقفل في النسخة التجريبية",
   footer:"صفحة تجريبية (Demo) لعرض نظام طلبات الواتساب — الأصناف والأسعار في الأعلى للتوضيح فقط.",
-  viewCart:"عرض السلة وإتمام الطلب",cartTitle:"🛒 سلة الطلب",delivery:"🛵 توصيل",deliveryInfo:"رسوم 10 درهم · حد أدنى 30 درهم",
-  pickup:"🏪 استلام من المطعم",pickupInfo:"بدون رسوم · بدون حد أدنى",subtotal:"المجموع الفرعي",fee:"رسوم التوصيل",grand:"الإجمالي",
+  viewCart:"عرض السلة وإتمام الطلب",cartTitle:"سلة الطلب",delivery:"توصيل",deliveryInfo:"رسوم 10 درهم · حد أدنى 30 درهم",
+  pickup:"استلام من المطعم",pickupInfo:"بدون رسوم · بدون حد أدنى",subtotal:"المجموع الفرعي",fee:"رسوم التوصيل",grand:"الإجمالي",
   fName:"الاسم *",fNamePh:"مثال: محمد أحمد",fPhone:"رقم الهاتف (واتساب) *",fAddr:"عنوان التوصيل *",fAddrPh:"المنطقة، الشارع، البناية، الشقة",
   fNotes:"ملاحظات (اختياري)",fNotesPh:"مثال: بدون بصل، حار زيادة، الاتصال عند الوصول…",
-  checkout:"إرسال الطلب عبر واتساب",demoNote:"🧪 نسخة تجريبية: سيُفتح واتساب برسالة طلب جاهزة مكتوب فيها أنها تجريبية — راجعها قبل الإرسال.",
-  add:"أضف +",aed:"درهم",itemsWord:"صنف",emptyCart:"السلة فارغة — أضف أصنافاً من القائمة أولاً 🍔",
+  checkout:"إرسال الطلب عبر واتساب",demoNote:"نسخة تجريبية: سيُفتح واتساب برسالة طلب جاهزة مكتوب فيها أنها تجريبية — راجعها قبل الإرسال.",
+  add:"أضف +",aed:"درهم",itemsWord:"صنف",emptyCart:"السلة فارغة — أضف أصنافاً من القائمة أولاً",
   added:"أُضيف إلى السلة ✓",fillReq:"من فضلك عبّئ الاسم ورقم الهاتف",fillAddr:"من فضلك عبّئ عنوان التوصيل",
-  minWarn:function(m,r){return "⚠️ الحد الأدنى لطلب التوصيل "+m+" درهم — أضف أصنافاً بقيمة "+r+" درهم إضافية على الأقل أو اختر الاستلام.";},
+  minWarn:function(m,r){return "الحد الأدنى لطلب التوصيل "+m+" درهم — أضف أصنافاً بقيمة "+r+" درهم إضافية على الأقل أو اختر الاستلام.";},
   chat1:"مرحباً 👋 أهلاً بك في مطعمنا\nاطلب من القائمة وسيصلنا طلبك هنا مباشرة.",
   chat2:"🧪 طلب تجريبي — DREXONYX Demo\n————————\n🍔 برجر لحم كلاسيك ×2 = 64 درهم\n🍟 بطاطس بالجبن ×1 = 19 درهم\n🥤 عصير برتقال طازج ×2 = 32 درهم\n————————\nالمجموع الفرعي: 115 درهم\nرسوم التوصيل: 10 درهم\n*الإجمالي: 125 درهم*\n🛵 توصيل\n👤 الاسم: محمد أحمد\n📱 الهاتف: +9715xxxxxxxx\n📍 العنوان: الجميرا، شارع…، بناية…، شقة…\n📝 ملاحظات: بدون بصل",
   chat3:"تم استلام طلبك ✅\nسنجهّزه الآن ويصلك خلال ٣٥ دقيقة تقريباً. شكراً لك! 🙏"},
- en:{brandSub:"WhatsApp ordering for restaurants",demoBadge:"Demo · تجريبي",eyebrow:"🍔 Order from home… like the big chains",
+ en:{ownerBtn:"Owner",ownerLocked:"Owner dashboard is locked in this demo",brandSub:"WhatsApp ordering for restaurants",demoBadge:"Demo · تجريبي",eyebrow:"Order from home… like the big chains",
   h1:'Your order arrives <span class="hl">complete</span> on the restaurant\'s <span class="coral">WhatsApp</span>',
   lead:"The same online ordering experience as McDonald's and Pizza Hut — the customer picks from the menu, fills in their details, taps one button… and the full, tidy order lands on your restaurant's WhatsApp. No app, no platform commission.",
   ctaTry:"Try ordering now ↓",ctaHow:"How it works",p1:"✓ No app needed",p2:"✓ No platform commission",p3:"✓ Arabic + English",p4:"✓ Delivery or pickup",
@@ -408,25 +448,32 @@ var T={
   s1t:"Customer orders from one link",s1p:"They open the menu page on their phone, search, pick items and quantities, choose delivery or pickup — no app download.",
   s2t:"The full order lands on WhatsApp",s2p:"One tidy message: items, quantities, total, name, phone, address and notes. No phone calls, no mistakes, no re-typing.",
   s3t:"Restaurant confirms & prepares",s3p:"You reply in the same chat with confirmation and prep time. The customer stays your customer — no platform taking a cut of every order.",
-  menuTitle:"Demo Menu 🧾",menuSub:"This is a sample menu to show the experience — your system would carry your own items and prices. Pick, add to cart, and check out to see the WhatsApp message yourself.",
+  menuTitle:"Demo Menu",menuSub:"This is a sample menu to show the experience — your system would carry your own items and prices. Pick, add to cart, and check out to see the WhatsApp message yourself.",
   searchPh:"Search items… burger, pizza, shawarma",noResults:"No matching items — try another word",
   ownerTitle:"Restaurant owner dashboard",ownerText:"The full system includes a private owner dashboard: edit items and prices, open/close ordering, delivery fee and minimum, and order history. This is a demo for display only, so the dashboard is locked here and there is no login.",
-  ownerTag:"🔒 Locked in this demo",
+  ownerTag:"Locked in this demo",
   footer:"Demo page showcasing the WhatsApp ordering system — items and prices above are for illustration only.",
-  viewCart:"View cart & checkout",cartTitle:"🛒 Your Order",delivery:"🛵 Delivery",deliveryInfo:"Fee AED 10 · Minimum AED 30",
-  pickup:"🏪 Pickup",pickupInfo:"No fee · No minimum",subtotal:"Subtotal",fee:"Delivery fee",grand:"Total",
+  viewCart:"View cart & checkout",cartTitle:"Your Order",delivery:"Delivery",deliveryInfo:"Fee AED 10 · Minimum AED 30",
+  pickup:"Pickup",pickupInfo:"No fee · No minimum",subtotal:"Subtotal",fee:"Delivery fee",grand:"Total",
   fName:"Name *",fNamePh:"e.g. Mohammed Ahmed",fPhone:"Phone (WhatsApp) *",fAddr:"Delivery address *",fAddrPh:"Area, street, building, flat",
   fNotes:"Notes (optional)",fNotesPh:"e.g. no onion, extra spicy, call on arrival…",
-  checkout:"Send order via WhatsApp",demoNote:"🧪 Demo: WhatsApp will open with a ready-made order message clearly labelled as a demo — review it before sending.",
-  add:"Add +",aed:"AED",itemsWord:"items",emptyCart:"Your cart is empty — add items from the menu first 🍔",
+  checkout:"Send order via WhatsApp",demoNote:"Demo: WhatsApp will open with a ready-made order message clearly labelled as a demo — review it before sending.",
+  add:"Add +",aed:"AED",itemsWord:"items",emptyCart:"Your cart is empty — add items from the menu first",
   added:"Added to cart ✓",fillReq:"Please fill in your name and phone number",fillAddr:"Please fill in the delivery address",
-  minWarn:function(m,r){return "⚠️ Minimum delivery order is AED "+m+" — add AED "+r+" more or choose pickup.";},
+  minWarn:function(m,r){return "Minimum delivery order is AED "+m+" — add AED "+r+" more or choose pickup.";},
   chat1:"Hello 👋 Welcome to our restaurant\nOrder from the menu and your order arrives right here.",
   chat2:"🧪 Demo Order — DREXONYX Demo\n————————\n🍔 Classic Beef Burger ×2 = AED 64\n🍟 Cheesy Fries ×1 = AED 19\n🥤 Fresh Orange Juice ×2 = AED 32\n————————\nSubtotal: AED 115\nDelivery fee: AED 10\n*Total: AED 125*\n🛵 Delivery\n👤 Name: Mohammed Ahmed\n📱 Phone: +9715xxxxxxxx\n📍 Address: Jumeirah, Street…, Building…, Flat…\n📝 Notes: No onion",
   chat3:"Order received ✅\nWe are preparing it now — delivery in about 35 minutes. Thank you! 🙏"}
 };
 /* ---------- State ---------- */
 var lang="ar", cart={}, mode="delivery";
+var STORE_KEY="drexonyx-wa-ordering-demo-v1";
+function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify({cart:cart,mode:mode,lang:lang}));}catch(e){}}
+function loadState(){try{var d=JSON.parse(localStorage.getItem(STORE_KEY)||"null");if(!d)return;
+  if(d.lang==="en"||d.lang==="ar")lang=d.lang;
+  if(d.mode==="pickup"||d.mode==="delivery")mode=d.mode;
+  if(d.cart&&typeof d.cart==="object"){for(var k in d.cart){var q=parseInt(d.cart[k],10);
+    if(itemById(+k)&&q>0)cart[k]=Math.min(q,99);}}}catch(e){}}
 var DELIVERY_FEE=10, DELIVERY_MIN=30;
 var $=function(s){return document.querySelector(s);};
 function t(k){return T[lang][k];}
@@ -460,9 +507,10 @@ function cardHTML(it){
     ? '<button type="button" class="add-btn" data-add="'+it.id+'">'+t("add")+'</button>'
     : '<div class="qty-ctrl"><button type="button" data-dec="'+it.id+'" aria-label="-">−</button><b>'+q+'</b><button type="button" data-inc="'+it.id+'" aria-label="+">+</button></div>';
   return '<article class="card" data-search="'+(it.ar+" "+it.en+" "+it.dar+" "+it.den).toLowerCase()+'">'
-    +'<div class="tile" style="background:linear-gradient(145deg,'+it.g[0]+','+it.g[1]+')">'+ICONS[it.icon]+'</div>'
+    +'<div class="tile"><img src="'+imgURL(it,640)+'" alt="'+it[lang]+'" loading="lazy" onerror="this.style.display=\'none\'">'
+    +'<span class="price-chip">'+it.price+' <small>'+t("aed")+'</small></span></div>'
     +'<div class="card-body"><h4>'+it[lang]+'</h4><p>'+(lang==="ar"?it.dar:it.den)+'</p>'
-    +'<div class="card-foot"><span class="price">'+it.price+' <small>'+t("aed")+'</small></span>'+ctrl+'</div></div></article>';
+    +'<div class="card-foot">'+ctrl+'</div></div></article>';
 }
 function renderMenu(){
   var q=($("#search").value||"").trim().toLowerCase(), any=false, html="";
@@ -488,7 +536,7 @@ function bindMenuButtons(){
 }
 function setQty(id,q){
   if(q<=0)delete cart[id];else cart[id]=q;
-  renderMenu();renderCart();
+  saveState();renderMenu();renderCart();
 }
 function renderCart(){
   var n=cartCount(), sub=subtotal();
@@ -502,7 +550,7 @@ function renderCart(){
   }else{
     $("#cartItems").innerHTML=ids.map(function(k){
       var it=itemById(+k),q=cart[k];
-      return '<div class="line-item"><div class="thumb" style="background:linear-gradient(145deg,'+it.g[0]+','+it.g[1]+')">'+ICONS[it.icon]+'</div>'
+      return '<div class="line-item"><img class="thumb" src="'+imgURL(it,200)+'" alt="'+it[lang]+'" loading="lazy" onerror="this.style.display=\'none\'">'
         +'<div class="info"><b>'+it[lang]+'</b><small>'+money(it.price)+'</small></div>'
         +'<div class="qty-ctrl"><button type="button" data-cdec="'+it.id+'" aria-label="-">−</button><b>'+q+'</b><button type="button" data-cinc="'+it.id+'" aria-label="+">+</button></div>'
         +'<span class="lt">'+money(it.price*q)+'</span></div>';
@@ -533,7 +581,8 @@ function applyLang(){
   document.querySelectorAll("[data-i18n-ph]").forEach(function(el){el.placeholder=t(el.getAttribute("data-i18n-ph"));});
   renderChat();renderChips();renderMenu();renderCart();
 }
-$("#langBtn").addEventListener("click",function(){lang=(lang==="ar")?"en":"ar";applyLang();});
+$("#langBtn").addEventListener("click",function(){lang=(lang==="ar")?"en":"ar";saveState();applyLang();});
+$("#ownerBtn").addEventListener("click",function(){var el=document.getElementById("ownerSec");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});showToast(t("ownerLocked"));});
 /* ---------- Search / drawer / mode ---------- */
 $("#search").addEventListener("input",renderMenu);
 function openDrawer(){$("#drawer").classList.add("open");$("#overlay").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
@@ -542,8 +591,8 @@ $("#cartBar").addEventListener("click",openDrawer);
 $("#closeDrawer").addEventListener("click",closeDrawer);
 $("#overlay").addEventListener("click",closeDrawer);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer();});
-$("#btnDelivery").addEventListener("click",function(){mode="delivery";renderCart();});
-$("#btnPickup").addEventListener("click",function(){mode="pickup";renderCart();});
+$("#btnDelivery").addEventListener("click",function(){mode="delivery";saveState();renderCart();});
+$("#btnPickup").addEventListener("click",function(){mode="pickup";saveState();renderCart();});
 var toastTimer=null;
 function showToast(msg){
   var el=$("#toast");el.textContent=msg;el.classList.add("show");
@@ -595,6 +644,7 @@ $("#checkoutBtn").addEventListener("click",function(){
   window.open(url,"_blank");
 });
 /* ---------- Init ---------- */
+loadState();
 applyLang();
 </script>
 </body>
