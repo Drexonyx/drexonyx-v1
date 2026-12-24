@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison Lumière — Landing & Bio-Link Demo | DREXONYX</title>
+<meta name="description" content="DREXONYX landing page and bio-link demo — one page with every link, services, booking and WhatsApp. Arabic / English.">
+<!-- Photos: Unsplash (Unsplash License, free to use) via images.unsplash.com.
+     Cover photo-1560066984-138dadb4c035 · gallery photo-1522337660859-02fbefca4702 · photo-1487412947147-5cebf100ffc2 · nails photo-1604654894610-df63bc536371
+     Source pages: https://unsplash.com (search the photo ID). Replace with the business's own photos at sale. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a2148; --navy-2:#061633; --ivory:#f7f2e7; --ivory-2:#efe7d6;
+    --gold:#c6a15b; --gold-light:#e6c98c; --ink:#14213d; --muted:#6f6a5e;
+    --card:#fffdf8; --line:#e3d9c4; --ok:#1d7a4f;
+    --radius:20px; --shadow:0 14px 40px rgba(10,33,72,.13);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden}
+  body{font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6;padding-bottom:110px;-webkit-text-size-adjust:100%}
+  h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif}
+  button{font-family:inherit;cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .topbar{background:var(--navy-2);color:var(--ivory);padding:10px 16px;font-size:13px}
+  .topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .topbar .brand{letter-spacing:.22em;font-weight:700;color:var(--gold-light)}
+  .lang-btn{background:transparent;border:1px solid rgba(230,201,140,.6);color:var(--ivory);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;min-height:36px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  .cover{height:230px;border-radius:0 0 28px 28px;overflow:hidden;position:relative;max-width:900px;margin:0 auto}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,51,.05),rgba(6,22,51,.35))}
+  .profile{margin-top:-52px;text-align:center;position:relative;z-index:2;padding:0 16px}
+  .medallion{width:104px;height:104px;margin:0 auto;border-radius:50%;background:var(--navy);color:var(--gold-light);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:700;border:3px solid var(--gold);box-shadow:var(--shadow)}
+  .profile h1{font-size:40px;margin-top:12px;color:var(--navy)}
+  .profile .tag{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+  html[lang="ar"] .profile .tag{letter-spacing:0}
+  .profile p{color:var(--muted);max-width:520px;margin:8px auto 0;font-size:15.5px}
+  .cta-row{display:flex;gap:10px;justify-content:center;margin:20px auto 4px;max-width:520px}
+  .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;font-size:16px;font-weight:800;text-decoration:none;border:1px solid var(--navy);padding:10px 18px}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-wa{background:#1faa59;border-color:#1faa59;color:#fff}
+  section{margin-top:34px}
+  h2{font-size:28px;color:var(--navy);text-align:center}
+  .rule{width:64px;height:2px;background:var(--gold);margin:8px auto 18px}
+  .links{display:grid;gap:12px}
+  .link-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;text-decoration:none;box-shadow:0 4px 16px rgba(10,33,72,.05);transition:transform .2s,border-color .2s}
+  .link-card:hover{transform:translateY(-2px);border-color:var(--gold)}
+  .link-ic{width:46px;height:46px;flex:none;border-radius:50%;background:var(--ivory-2);display:grid;place-items:center;font-size:21px}
+  .link-card b{font-size:16.5px;display:block}
+  .link-card small{color:var(--muted);font-size:13.5px}
+  .link-card .arr{margin-inline-start:auto;color:var(--gold);font-size:20px}
+  .services{display:grid;gap:12px}
+  .svc{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+  .svc img{width:74px;height:74px;border-radius:14px;object-fit:cover;flex:none}
+  .svc b{font-size:16.5px}
+  .svc small{color:var(--muted);display:block;font-size:13.5px}
+  .svc .dur{margin-inline-start:auto;flex:none;background:var(--ivory-2);color:var(--navy);font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px;white-space:nowrap}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gallery img{width:100%;height:190px;object-fit:cover;border-radius:var(--radius);display:block}
+  .about{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted);font-size:15.5px}
+  .visit{text-align:center;color:var(--muted);font-size:15px}
+  .visit b{color:var(--navy)}
+  form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;gap:12px;box-shadow:var(--shadow)}
+  label{font-weight:700;font-size:14px;color:var(--navy)}
+  input,select,textarea{width:100%;margin-top:5px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+  .submit{background:var(--navy);color:#fff;border:0;border-radius:999px;min-height:52px;font-size:16px;font-weight:800}
+  .confirm{display:none;background:#e8f6ee;border:1px solid #bfe6cf;color:var(--ok);border-radius:var(--radius);padding:18px;text-align:center;font-weight:700;margin-top:12px}
+  .owner{margin-top:34px;background:var(--navy-2);color:var(--ivory);border-radius:var(--radius);padding:22px;text-align:center}
+  .owner h2{color:var(--gold-light)}
+  .owner p{color:#cfd6e4;font-size:14.5px;max-width:480px;margin:6px auto 14px}
+  .owner button{background:transparent;color:var(--gold-light);border:1px solid rgba(230,201,140,.6);border-radius:999px;padding:10px 22px;font-weight:700;min-height:44px}
+  .owner .msg{display:none;margin-top:12px;color:var(--gold-light);font-weight:700}
+  footer{margin-top:36px;text-align:center;color:var(--muted);font-size:13px}
+  footer b{color:var(--navy);letter-spacing:.18em}
+  .wa-float{position:fixed;bottom:20px;inset-inline-end:20px;width:58px;height:58px;border-radius:50%;background:#1faa59;color:#fff;display:grid;place-items:center;font-size:27px;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.25);z-index:50}
+  @media(max-width:560px){.cover{height:190px}.profile h1{font-size:34px}.gallery img{height:150px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <span class="brand">DREXONYX</span>
+  <span data-i18n="demoTag">Live demo — Landing Page &amp; Bio Link</span>
+  <button type="button" class="lang-btn" id="langBtn" aria-label="Language">عربي</button>
+</div></div>
+
+<div class="cover"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=80" alt="Maison Lumière salon interior"></div>
+
+<div class="profile">
+  <div class="medallion" aria-hidden="true">L</div>
+  <h1>Maison Lumière</h1>
+  <div class="tag" data-i18n="bizTag">Ladies Salon · JLT, Dubai</div>
+  <p data-i18n="bizDesc">One page for everything: book a visit, chat on WhatsApp, see our services and find us — no app, no searching.</p>
+  <div class="cta-row">
+    <a class="btn btn-navy" href="#book" data-i18n="bookBtn">Book now</a>
+    <a class="btn btn-wa" href="https://wa.me/971521770988?text=Hello%20Maison%20Lumi%C3%A8re%2C%20I%20would%20like%20to%20book." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <section aria-label="Links">
+    <h2 class="serif" data-i18n="linksT">Everything in one place</h2><div class="rule"></div>
+    <div class="links">
+      <a class="link-card" href="https://wa.me/971521770988" target="_blank" rel="noopener"><span class="link-ic">💬</span><span><b>WhatsApp</b><small data-i18n="lWa">Chat with us now</small></span><span class="arr">›</span></a>
+      <a class="link-card" href="#book"><span class="link-ic">📅</span><span><b data-i18n="lBookT">Book an appointment</b><small data-i18n="lBook">Pick a service and time</small></span><span class="arr">›</span></a>
+      <a class="link-card" href="tel:+971500000000"><span class="link-ic">📞</span><span><b data-i18n="lCallT">Call the salon</b><small>+971 50 000 0000</small></span><span class="arr">›</span></a>
+      <a class="link-card" href="https://www.instagram.com" target="_blank" rel="noopener"><span class="link-ic">📸</span><span><b>Instagram</b><small data-i18n="lIg">Daily work and offers</small></span><span class="arr">›</span></a>
+      <a class="link-card" href="#services"><span class="link-ic">✨</span><span><b data-i18n="lSvcT">Services &amp; durations</b><small data-i18n="lSvc">See what we offer</small></span><span class="arr">›</span></a>
+      <a class="link-card" href="https://www.google.com/maps/search/?api=1&amp;query=JLT+Dubai" target="_blank" rel="noopener"><span class="link-ic">📍</span><span><b data-i18n="lDirT">Directions</b><small>Jumeirah Lake Towers, Dubai</small></span><span class="arr">›</span></a>
+    </div>
+  </section>
+
+  <section id="services" aria-label="Services">
+    <h2 class="serif" data-i18n="svcT">Services</h2><div class="rule"></div>
+    <div class="services" id="svcList"></div>
+  </section>
+
+  <section aria-label="Gallery">
+    <h2 class="serif" data-i18n="galT">Inside the salon</h2><div class="rule"></div>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80" alt="Salon styling in progress" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80" alt="Beauty treatment close-up" loading="lazy">
+    </div>
+  </section>
+
+  <section aria-label="About">
+    <h2 class="serif" data-i18n="aboutT">About us</h2><div class="rule"></div>
+    <div class="about" data-i18n="aboutD">Maison Lumière is a calm, elegant ladies' salon in JLT. This page is our whole front door: links, services, booking and directions — always up to date, in Arabic and English.</div>
+  </section>
+
+  <section id="book" aria-label="Booking">
+    <h2 class="serif" data-i18n="bookT">Book an appointment</h2><div class="rule"></div>
+    <form id="bookForm" novalidate>
+      <div><label><span data-i18n="fName">Your name</span><input required name="name" autocomplete="name"></label></div>
+      <div><label><span data-i18n="fPhone">Phone / WhatsApp</span><input required name="phone" inputmode="tel" autocomplete="tel"></label></div>
+      <div><label><span data-i18n="fSvc">Service</span><select required name="service" id="svcSelect"></select></label></div>
+      <div><label><span data-i18n="fWhen">Preferred day &amp; time</span><input required name="when" type="datetime-local"></label></div>
+      <div><label><span data-i18n="fNotes">Notes (optional)</span><textarea name="notes" rows="2"></textarea></label></div>
+      <button type="submit" class="submit" data-i18n="fSend">Send booking request</button>
+    </form>
+    <div class="confirm" id="confirmBox" role="status"></div>
+  </section>
+
+  <section aria-label="Visit">
+    <h2 class="serif" data-i18n="visitT">Visit us</h2><div class="rule"></div>
+    <p class="visit"><b>Maison Lumière</b> · Jumeirah Lake Towers, Dubai<br><span data-i18n="hours">Open daily 10:00 – 21:00</span> · +971 50 000 0000</p>
+  </section>
+
+  <div class="owner">
+    <h2 class="serif" data-i18n="ownT">Owner dashboard — locked</h2>
+    <p data-i18n="ownD">In the full system the owner signs in to edit every link, service and photo, and to read booking requests. This public demo is display-only.</p>
+    <button type="button" id="ownerBtn" data-i18n="ownBtn">Owner sign-in</button>
+    <div class="msg" id="ownerMsg" data-i18n="ownMsg">Locked in the public demo — the owner uses the private system.</div>
+  </div>
+
+  <footer><span data-i18n="foot">Demo by</span> <b>DREXONYX</b> · drexonyx.com</footer>
+</div>
+
+<a class="wa-float" href="https://wa.me/971521770988" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script>
+var I = {
+  en: {
+    demoTag:"Live demo — Landing Page & Bio Link", bizTag:"Ladies Salon · JLT, Dubai",
+    bizDesc:"One page for everything: book a visit, chat on WhatsApp, see our services and find us — no app, no searching.",
+    bookBtn:"Book now", linksT:"Everything in one place",
+    lWa:"Chat with us now", lBookT:"Book an appointment", lBook:"Pick a service and time",
+    lCallT:"Call the salon", lIg:"Daily work and offers", lSvcT:"Services & durations", lSvc:"See what we offer", lDirT:"Directions",
+    svcT:"Services", galT:"Inside the salon", aboutT:"About us",
+    aboutD:"Maison Lumière is a calm, elegant ladies' salon in JLT. This page is our whole front door: links, services, booking and directions — always up to date, in Arabic and English.",
+    bookT:"Book an appointment", fName:"Your name", fPhone:"Phone / WhatsApp", fSvc:"Service", fWhen:"Preferred day & time", fNotes:"Notes (optional)", fSend:"Send booking request",
+    visitT:"Visit us", hours:"Open daily 10:00 – 21:00",
+    ownT:"Owner dashboard — locked", ownD:"In the full system the owner signs in to edit every link, service and photo, and to read booking requests. This public demo is display-only.",
+    ownBtn:"Owner sign-in", ownMsg:"Locked in the public demo — the owner uses the private system.", foot:"Demo by",
+    choose:"Choose a service…", sent:"Request received — we will confirm on WhatsApp shortly. Thank you!",
+    services:[
+      {n:"Signature Haircut & Style", d:"Wash, cut and finish by senior stylists", dur:"60 min", img:"https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=300&q=70"},
+      {n:"Colour & Balayage", d:"Full colour, roots or balayage with treatment", dur:"120 min", img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=300&q=70"},
+      {n:"Manicure & Pedicure", d:"Classic or gel, with hand and foot care", dur:"45 min", img:"https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=300&q=70"},
+      {n:"Facial & Glow Treatment", d:"Deep cleanse and glow for all skin types", dur:"75 min", img:"https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=300&q=70"}
+    ]
+  },
+  ar: {
+    demoTag:"ديمو حي — صفحة هبوط ورابط بايو", bizTag:"صالون سيدات · أبراج بحيرات جميرا، دبي",
+    bizDesc:"صفحة واحدة لكل شيء: احجزي زيارتك، تحدثي واتساب، شاهدي خدماتنا واعرفي موقعنا — بلا تطبيق وبلا بحث.",
+    bookBtn:"احجزي الآن", linksT:"كل شيء في مكان واحد",
+    lWa:"تحدثي معنا الآن", lBookT:"احجزي موعدًا", lBook:"اختاري الخدمة والوقت",
+    lCallT:"اتصلي بالصالون", lIg:"أعمال يومية وعروض", lSvcT:"الخدمات والمدد", lSvc:"شاهدي ما نقدمه", lDirT:"الاتجاهات",
+    svcT:"الخدمات", galT:"داخل الصالون", aboutT:"من نحن",
+    aboutD:"ميزون لوميير صالون سيدات هادئ وأنيق في أبراج بحيرات جميرا. هذه الصفحة هي بابنا الكامل: روابط وخدمات وحجز واتجاهات — محدثة دائمًا، بالعربية والإنجليزية.",
+    bookT:"احجزي موعدًا", fName:"اسمك", fPhone:"الهاتف / واتساب", fSvc:"الخدمة", fWhen:"اليوم والوقت المفضل", fNotes:"ملاحظات (اختياري)", fSend:"أرسلي طلب الحجز",
+    visitT:"زورينا", hours:"مفتوح يوميًا 10:00 – 21:00",
+    ownT:"لوحة المالك — مقفلة", ownD:"في النظام الكامل يسجل المالك دخوله ليعدل كل رابط وخدمة وصورة ويقرأ طلبات الحجز. هذا الديمو العام للعرض فقط.",
+    ownBtn:"دخول المالك", ownMsg:"مقفلة في الديمو العام — المالك يستخدم النظام الخاص.", foot:"ديمو من",
+    choose:"اختاري خدمة…", sent:"وصل طلبك — سنؤكد عبر واتساب قريبًا. شكرًا لك!",
+    services:[
+      {n:"قص وتسريح مميز", d:"غسيل وقص وتشطيب بأيدي خبيرات", dur:"60 دقيقة", img:"https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=300&q=70"},
+      {n:"صبغة وبالياج", d:"صبغة كاملة أو جذور أو بالياج مع علاج", dur:"120 دقيقة", img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=300&q=70"},
+      {n:"مانيكير وباديكير", d:"كلاسيك أو جل مع عناية باليدين والقدمين", dur:"45 دقيقة", img:"https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=300&q=70"},
+      {n:"تنظيف بشرة ونضارة", d:"تنظيف عميق ونضارة لكل أنواع البشرة", dur:"75 دقيقة", img:"https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=300&q=70"}
+    ]
+  }
+};
+var lang = "en";
+try {
+  var q = new URLSearchParams(location.search).get("lang");
+  var saved = localStorage.getItem("drexonyx-demo4-lang");
+  if (q === "ar" || q === "en") lang = q; else if (saved === "ar" || saved === "en") lang = saved;
+} catch (e) {}
+function render() {
+  var t = I[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    var k = el.getAttribute("data-i18n");
+    if (t[k]) el.innerHTML = t[k];
+  });
+  document.getElementById("langBtn").textContent = lang === "ar" ? "EN" : "عربي";
+  var list = document.getElementById("svcList"), sel = document.getElementById("svcSelect");
+  list.innerHTML = ""; sel.innerHTML = "";
+  var o = document.createElement("option"); o.value = ""; o.textContent = t.choose; sel.appendChild(o);
+  t.services.forEach(function (s) {
+    var d = document.createElement("div"); d.className = "svc";
+    d.innerHTML = '<img src="' + s.img + '" alt="" loading="lazy"><span><b></b><small></small></span><span class="dur"></span>';
+    d.querySelector("b").textContent = s.n; d.querySelector("small").textContent = s.d; d.querySelector(".dur").textContent = s.dur;
+    list.appendChild(d);
+    var op = document.createElement("option"); op.value = s.n; op.textContent = s.n + " · " + s.dur; sel.appendChild(op);
+  });
+}
+document.getElementById("langBtn").addEventListener("click", function () {
+  lang = lang === "ar" ? "en" : "ar";
+  try { localStorage.setItem("drexonyx-demo4-lang", lang); } catch (e) {}
+  render();
+});
+document.getElementById("bookForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = e.target;
+  if (!f.name.value.trim() || !f.phone.value.trim() || !f.service.value || !f.when.value) { f.reportValidity(); return; }
+  var box = document.getElementById("confirmBox");
+  box.textContent = I[lang].sent; box.style.display = "block";
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+  f.reset();
+});
+document.getElementById("ownerBtn").addEventListener("click", function () {
+  document.getElementById("ownerMsg").style.display = "block";
+});
+render();
+</script>
+</body>
+</html>

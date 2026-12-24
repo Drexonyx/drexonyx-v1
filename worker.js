@@ -2,7 +2,8 @@ const RAW = 'https://raw.githubusercontent.com/Drexonyx/drexonyx-v1/launch-live-
 const DEMOS = {
   '/demo/qr-menu/': 'demo/qr-menu/index.html',
   '/demo/whatsapp-ordering/': 'demo/whatsapp-ordering/index.html',
-  '/demo/barber-booking/': 'demo/barber-booking/index.html'
+  '/demo/barber-booking/': 'demo/barber-booking/index.html',
+  '/demo/landing-bio-link/': 'demo/landing-bio-link/index.html'
 };
 
 async function fetchText(path) {
@@ -68,7 +69,7 @@ async function homeHtml() {
   );
   html = html.replace(
     /function demoUrl\(slug\)\{[\s\S]*?return "\/space\/" \+ slug \+ "\/";\s*\}/,
-    'function demoUrl(slug){ var m = {"drexonyx-qr-table-menu-demo":"/demo/qr-menu/","nzm-tlbt-mt-m-wtsb":"/demo/whatsapp-ordering/","drexonyx-barbers-demo":"/demo/barber-booking/"}; return m[slug] || "/demo/qr-menu/"; }'
+    'function demoUrl(slug){ var m = {"drexonyx-qr-table-menu-demo":"/demo/qr-menu/","nzm-tlbt-mt-m-wtsb":"/demo/whatsapp-ordering/","drexonyx-barbers-demo":"/demo/barber-booking/","drexonyx-landing-bio-link-demo":"/demo/landing-bio-link/"}; return m[slug] || "/demo/qr-menu/"; }'
   );
 
   // 4b) Portfolio card 2: original DREXONYX-branded delivery motorcycle
@@ -84,6 +85,36 @@ async function homeHtml() {
     'pfWaAlt:"DREXONYX navy-and-gold delivery motorcycle on a Dubai street",pfWaCreditPre:"Original artwork by"');
   html = html.replace('pfWaAlt:"أهرامات توابل زعفرانية وطينية في سوق شرقي دافئ"',
     'pfWaAlt:"دراجة توصيل نارية بصندوق DREXONYX الكحلي والذهبي في شارع بدبي",pfWaCreditPre:"عمل بصري أصلي من"');
+
+  // 4c) Product 4 live (2026-12-25): Landing Page & Bio Link.
+  //     Update the portfolio lead from three to four live systems,
+  //     enrich the parked pr4 i18n strings, and inject a live flagship
+  //     card after card 3. Slots 5-10 stay parked. No prices.
+  html = html.replace('pfLead:"ثلاثة أنظمة حيّة بديمو كامل: منيو QR للطاولات، والطلب عبر واتساب، وحجوزات الصالون والحلاقة — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."',
+    'pfLead:"أربعة أنظمة حيّة بديمو كامل: منيو QR للطاولات، والطلب عبر واتساب، وحجوزات الصالون والحلاقة، وصفحة هبوط ورابط بايو — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."');
+  html = html.replace('pfLead:"Three live systems with full demos: the QR table menu, WhatsApp ordering, and salon & barber booking — open any system and try it yourself, exactly as your customer will see it."',
+    'pfLead:"Four live systems with full demos: the QR table menu, WhatsApp ordering, salon & barber booking, and a landing page & bio link — open any system and try it yourself, exactly as your customer will see it."');
+  html = html.replace('pr4D:"ستجرّب صفحة واحدة تجمع روابطك وتقود الزائر إلى واتساب."',
+    'pr4D:"صفحة واحدة فاخرة تجمع كل روابطك وخدماتك وحجزك وواتساب في رابط واحد تكتبه في بايو إنستغرام — جرّبها كما سيراها عميلك.",pr4Tag:"صفحة وروابط",pr4F1:"كل روابطك وحجزك وواتساب في صفحة واحدة",pr4F2:"خدماتك بمددها ومعرض صورك",pr4F3:"عربي / إنجليزي وتُخصَّص باسم عملك وصورك",pfAskCta4:"اطلب صفحة هبوط عملك على واتساب"');
+  html = html.replace('pr4D:"You will try one page that gathers your links and leads visitors to WhatsApp."',
+    'pr4D:"One elegant page that gathers all your links, services, booking and WhatsApp in a single link for your Instagram bio — try it exactly as your customer will see it.",pr4Tag:"Landing & Links",pr4F1:"All your links, booking and WhatsApp on one page",pr4F2:"Your services with durations and your photo gallery",pr4F3:"Arabic / English, customised with your business name and photos",pfAskCta4:"Order your landing page on WhatsApp"');
+  const card4 = `<article class="pf-card flagship live4 reveal">
+          <div class="pf-media-link">
+            <span class="pf-media pf-photo img-shell" data-img-shell><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80" data-i18n-alt="pf4Alt" loading="lazy" alt="صالون أنيق بإضاءة دافئة" width="500" height="750" /><span class="img-fallback" data-i18n="imgFallback">تعذّر تحميل الصورة — لكن الشعار والعنوان أعلاه يقولان كل شيء.</span></span>
+          </div>
+          <div class="pf-body">
+            <span class="c-meta"><span class="d-no">4</span><span class="tag flagship-tag" data-i18n="pr4Tag">صفحة وروابط</span></span>
+            <h3 data-i18n="pr4T">صفحة هبوط ورابط بايو</h3>
+            <p data-i18n="pr4D">صفحة واحدة فاخرة تجمع كل روابطك وخدماتك وحجزك وواتساب في رابط واحد تكتبه في بايو إنستغرام — جرّبها كما سيراها عميلك.</p>
+            <ul><li data-i18n="pr4F1">كل روابطك وحجزك وواتساب في صفحة واحدة</li><li data-i18n="pr4F2">خدماتك بمددها ومعرض صورك</li><li data-i18n="pr4F3">عربي / إنجليزي وتُخصَّص باسم عملك وصورك</li></ul>
+            <span class="pf-actions">
+              <button type="button" class="open" data-demo-open="drexonyx-landing-bio-link-demo" data-demo-title="Landing Page &amp; Bio Link" data-demo-title-ar="صفحة هبوط ورابط بايو" data-demo-title-en="Landing Page &amp; Bio Link"><span data-i18n="demoTry">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7%20%D9%88%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%A8%D8%A7%D9%8A%D9%88%20%D9%84%D8%B9%D9%85%D9%84%D9%8A."><span data-i18n="pfAskCta4">اطلب صفحة هبوط عملك على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </span>
+            <span class="pf-credit pf-credit-solo"><span data-i18n="pfCreditPre">الصورة مرخّصة من</span> <a href="https://unsplash.com">Unsplash</a></span>
+          </div>
+        </article>`;
+  html = html.replace(/(<article class="pf-card flagship live3[\s\S]*?<\/article>)/, '$1\n        ' + card4);
   html = html.replace('<span data-i18n="pfCreditPre">الصورة مرخّصة من</span> <a href="https://images.pexels.com/photos/5504603/pexels-photo-5504603.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600">Pexels</a>',
     '<span data-i18n="pfWaCreditPre">عمل بصري أصلي من</span> <a href="/assets/drexonyx-delivery-dubai.jpg">DREXONYX</a>');
 
@@ -173,6 +204,8 @@ async function homeHtml() {
 .pf-card.flagship.live2 .pf-photo img{object-position:center 46%}
 .pf-card.flagship.live3 .open{color:#eecfe9;border-color:rgba(238,207,233,.55)}
 .pf-card.flagship.live3 .open:hover{background:#3b1d3a;border-color:#eecfe9;color:#f7eeda}
+.pf-card.flagship.live4 .open{color:#0a2148;border-color:rgba(198,161,91,.65)}
+.pf-card.flagship.live4 .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
 </style>`;
   html = html.replace('</head>', desktopCss + '</head>');
 
