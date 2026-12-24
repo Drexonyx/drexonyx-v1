@@ -49,18 +49,19 @@ async function homeHtml() {
     'function demoUrl(slug){ var m = {"drexonyx-qr-table-menu-demo":"/demo/qr-menu/","nzm-tlbt-mt-m-wtsb":"/demo/whatsapp-ordering/","drexonyx-barbers-demo":"/demo/barber-booking/"}; return m[slug] || "/demo/qr-menu/"; }'
   );
 
-  // 4b) Portfolio card 2: spice pyramids replaced with a home food-delivery
-  //     rider (Unsplash photo-1526367790999-0150786686a2, Unsplash Licence).
+  // 4b) Portfolio card 2: delivery motorcycles on a Dubai street
+  //     (Pexels 29583040 by aboodi vesakaran, Pexels License,
+  //     https://www.pexels.com/photo/food-delivery-motorbikes-in-dubai-street-scene-29583040/).
   html = html.replace(
     /(pf-card flagship live2[\s\S]*?<img src=")data:[^"]+(")/,
-    '$1https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=1400&q=80$2'
+    '$1https://images.pexels.com/photos/29583040/pexels-photo-29583040/free-photo-of-food-delivery-motorbikes-in-dubai-street-scene.jpeg?auto=compress&cs=tinysrgb&w=1400$2'
   );
   html = html.replace('pfWaAlt:"Saffron and clay spice pyramids in a warm eastern market"',
-    'pfWaAlt:"A food delivery rider bringing an order to a customer at home"');
+    'pfWaAlt:"Food delivery motorcycles on a Dubai street"');
   html = html.replace('pfWaAlt:"أهرامات توابل زعفرانية وطينية في سوق شرقي دافئ"',
-    'pfWaAlt:"عامل توصيل طعام يوصل طلبًا إلى عميل في بيته"');
+    'pfWaAlt:"دراجات توصيل طعام نارية في شارع بدبي"');
   html = html.replace('href="https://images.pexels.com/photos/5504603/pexels-photo-5504603.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600">Pexels</a>',
-    'href="https://unsplash.com/license">Unsplash</a>');
+    'href="https://www.pexels.com/photo/food-delivery-motorbikes-in-dubai-street-scene-29583040/">Pexels</a>');
 
   // 5) Full-bleed hero fix. Every rule is inside min-width:1024px,
   //    so the approved mobile layout is literally untouched.
@@ -138,12 +139,31 @@ async function homeHtml() {
  .logo-object{width:min(220px,58%)}
 }
 @media (min-width:1600px){.hero-in{width:min(1560px,100% - 120px)}.hero-copy h1{font-size:104px}}
+/* 2026-12-24 owner round 3: smaller luxurious floating logo */
+.hero-visual{padding-top:150px}
+.logo-object{width:min(168px,46%);top:-18px}
+@media (max-width:680px){.hero-visual{padding-top:118px}.logo-object{width:min(148px,44%)}}
+@media (min-width:861px) and (max-width:1240px){.hero-visual{padding-top:152px}.logo-object{width:min(182px,44%)}}
+@media (min-width:1081px){.hero-visual{padding-top:168px}.logo-object{width:min(205px,46%);top:-24px}}
+@media (min-width:1241px){.hero-visual{padding-top:182px}.logo-object{width:min(222px,48%)}}
+.pf-card.flagship.live2 .pf-photo img{object-position:center 62%}
+.pf-card.flagship.live3 .open{color:#eecfe9;border-color:rgba(238,207,233,.55)}
+.pf-card.flagship.live3 .open:hover{background:#3b1d3a;border-color:#eecfe9;color:#f7eeda}
 </style>`;
   html = html.replace('</head>', desktopCss + '</head>');
 
   // 6) Belt and braces: keep nudging the muted film to play until it is
   //    actually running (covers slow decode / visibility timing).
-  const nudge = `<script>(function(){var v=document.getElementById('filmVideo');if(!v)return;v.muted=true;v.loop=true;function go(){if(v.paused&&!v.ended){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}}go();v.addEventListener('canplay',go);document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});var n=0;var t=setInterval(function(){n++;if(!v.paused||n>15){clearInterval(t);return;}go();},1000);})();</script>`;
+  const nudge = `<script>(function(){var v=document.getElementById('filmVideo');if(!v)return;v.loop=true;
+  function mutedPlay(){v.muted=true;v.defaultMuted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  function trySound(){v.muted=false;v.defaultMuted=false;var p=v.play();if(p&&p.catch)p.catch(function(){mutedPlay();});}
+  trySound();
+  function unlock(e){if(e.target&&e.target.closest&&e.target.closest('.film-player'))return;
+    document.removeEventListener('pointerdown',unlock,true);document.removeEventListener('keydown',unlock,true);
+    if(v.muted){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+  document.addEventListener('pointerdown',unlock,true);document.addEventListener('keydown',unlock,true);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&v.paused&&!v.ended)mutedPlay();});
+  var n=0;var t=setInterval(function(){n++;if(!v.paused||n>15){clearInterval(t);return;}mutedPlay();},1000);})();</script>`;
   html = html.replace('</body>', nudge + '</body>');
 
   return html;

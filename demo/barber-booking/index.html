@@ -9,7 +9,7 @@
      Hero/interior photo-1585747860715-2ba37e788b70 · classic photo-1622286342621-4bd786c2447c
      fade photo-1593702275687-f8b402bf1fb5 · beard photo-1599351431202-1e0f0137899a
      shave photo-1503951914875-452162b0f3f1 · combo photo-1622287162716-f311baa1a2b8
-     kids/chair photo-1512690459411-b9245aed614b · tools photo-1621605815971-fbc98d665033
+     kids Pexels 7697358 by RDNE Stock project (Pexels License) https://www.pexels.com/photo/boy-getting-a-haircut-7697358/ · chair photo-1512690459411-b9245aed614b · tools photo-1621605815971-fbc98d665033
      barbers photo-1567894340315-735d7c361db0, photo-1605497788044-5a32c7078486, photo-1517832606299-7ae9b720a186
      Source pages: https://unsplash.com (search the photo ID). Replace with the salon's own photos at sale. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -436,14 +436,14 @@
 (function(){
   "use strict";
 
-  var IMG = function(id,w){ return "https://images.unsplash.com/"+id+"?q=80&w="+(w||700)+"&auto=format&fit=crop"; };
+  var IMG = function(id,w){ if(id.indexOf("http")===0) return id; return "https://images.unsplash.com/"+id+"?q=80&w="+(w||700)+"&auto=format&fit=crop"; };
   var SERVICES = [
     {id:"classic", min:30, img:"photo-1622286342621-4bd786c2447c", ar:"قص شعر كلاسيك",        en:"Classic Haircut",       dAr:"قص وتصفيف وغسيل خفيف",            dEn:"Cut, style & light wash"},
     {id:"fade",    min:45, img:"photo-1593702275687-f8b402bf1fb5", ar:"فيد متدرج",             en:"Skin Fade",             dAr:"تدرج نظيف من الصفر مع تحديد",     dEn:"Clean zero fade with sharp lines"},
     {id:"beard",   min:30, img:"photo-1599351431202-1e0f0137899a", ar:"تشذيب وتحديد اللحية",   en:"Beard Trim & Shape",    dAr:"تشكيل بالماكينة والموس وزيت لحية",dEn:"Machine & razor shaping, beard oil"},
     {id:"shave",   min:40, img:"photo-1503951914875-452162b0f3f1", ar:"حلاقة بالمنشفة الساخنة",en:"Hot Towel Shave",       dAr:"منشفة ساخنة وحلاقة تقليدية هادئة",dEn:"Hot towel, traditional calm shave"},
     {id:"combo",   min:60, img:"photo-1622287162716-f311baa1a2b8", ar:"قص شعر + لحية",         en:"Hair + Beard Combo",    dAr:"الخدمة الكاملة: شعر ولحية وتصفيف",dEn:"The full service: hair, beard, style"},
-    {id:"kids",    min:30, img:"photo-1512690459411-b9245aed614b", ar:"قص أطفال (تحت 12 سنة)", en:"Kids Cut (under 12)",   dAr:"قص لطيف وسريع بكرسي مريح",        dEn:"Gentle, quick cut in a comfy chair"}
+    {id:"kids",    min:30, img:"https://images.pexels.com/photos/7697358/pexels-photo-7697358.jpeg?auto=compress&cs=tinysrgb&w=700", ar:"قص أطفال (تحت 12 سنة)", en:"Kids Cut (under 12)",   dAr:"قص لطيف وسريع بكرسي مريح",        dEn:"Gentle, quick cut in a comfy chair"}
   ];
   var BARBERS = [
     {id:"any",   img:"photo-1585747860715-2ba37e788b70", ar:"أي حلاق متاح", en:"Any Available", subAr:"أسرع موعد متاح",     subEn:"Fastest available"},
