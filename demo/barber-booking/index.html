@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Onyx Barbers — Demo Booking | DREXONYX</title>
+<meta name="description" content="DREXONYX salon and barber booking demo. نسخة تجريبية لحجز صالون وحلاقة.">
+<style>
+  :root{
+    --plum:#2b1233;
+    --plum-2:#3d1a4a;
+    --violet:#7c3aed;
+    --violet-soft:#ede4f7;
+    --violet-mid:#a678d8;
+    --champagne:#c9a86a;
+    --champagne-soft:#f3e8d2;
+    --porcelain:#faf7f1;
+    --card:#ffffff;
+    --ink:#2b1233;
+    --muted:#7a6a80;
+    --line:#e7dcee;
+    --ok:#1d7a4f;
+    --err:#b4233a;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(43,18,51,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden}
+  body{
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    background:var(--porcelain);
+    color:var(--ink);
+    line-height:1.55;
+    padding-bottom:150px;
+    -webkit-text-size-adjust:100%;
+  }
+  h1,h2,.serif{font-family:Georgia,"Times New Roman",serif}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--champagne);outline-offset:2px}
+
+  /* ---------- Header ---------- */
+  .topbar{
+    background:var(--plum);
+    color:#fff;
+    padding:12px 16px;
+  }
+  .topbar-inner{
+    max-width:880px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+  .brand-name{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:17px;font-weight:700;letter-spacing:2px;color:#fff;white-space:nowrap;
+  }
+  .brand-name .x{color:var(--champagne)}
+  .demo-badge{
+    background:var(--champagne);color:var(--plum);
+    font-size:11.5px;font-weight:800;letter-spacing:.3px;
+    padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.4;
+  }
+  .lang-btn{
+    min-height:44px;min-width:44px;flex-shrink:0;
+    background:transparent;color:#fff;
+    border:1.5px solid rgba(255,255,255,.55);border-radius:999px;
+    padding:8px 14px;font-size:14.5px;font-weight:700;
+  }
+  .lang-btn:active{background:rgba(255,255,255,.14)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(560px 300px at 88% -40px, rgba(166,120,216,.55), transparent 62%),
+      radial-gradient(420px 260px at 4% 115%, rgba(201,168,106,.38), transparent 60%),
+      linear-gradient(150deg,var(--plum) 0%,var(--plum-2) 55%,#55256b 100%);
+    color:#fff;text-align:center;
+    padding:38px 18px 34px;
+  }
+  .hero .rings{position:absolute;inset-inline-end:-70px;top:-70px;opacity:.35;pointer-events:none}
+  .hero .rings2{position:absolute;inset-inline-start:-90px;bottom:-110px;opacity:.22;pointer-events:none}
+  .hero-mark{
+    width:64px;height:64px;margin:0 auto 14px;border-radius:50%;
+    border:1.5px solid var(--champagne);
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.06);position:relative;
+  }
+  .hero h1{
+    font-size:clamp(30px,8.5vw,46px);
+    font-weight:700;letter-spacing:.5px;line-height:1.2;
+    overflow-wrap:break-word;position:relative;
+  }
+  .hero .salon-ar{font-size:clamp(17px,4.6vw,21px);color:var(--champagne-soft);margin-top:4px;position:relative}
+  .hero .rule{width:72px;height:2px;background:var(--champagne);margin:16px auto;border-radius:2px;position:relative}
+  .hero p{max-width:520px;margin:0 auto;color:#e9ddf2;font-size:15.5px;position:relative}
+  .hero .demo-note{
+    display:inline-block;margin-top:16px;position:relative;
+    border:1px dashed rgba(201,168,106,.8);color:var(--champagne-soft);
+    border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:600;
+  }
+
+  /* ---------- Layout / steps ---------- */
+  .wrap{max-width:880px;margin:0 auto;padding:22px 16px 8px}
+  .step{margin-bottom:28px;scroll-margin-top:16px}
+  .step-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .step-num{
+    width:34px;height:34px;flex-shrink:0;border-radius:50%;
+    background:var(--plum);color:var(--champagne);
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;font-weight:700;font-size:16px;
+  }
+  .step-head h2{font-size:21px;font-weight:700;line-height:1.3}
+  .step-head .hint{color:var(--muted);font-size:13.5px}
+
+  .grid-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grid-barbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grid-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .grid-times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  @media (min-width:640px){
+    .grid-services{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-barbers{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .grid-days{grid-template-columns:repeat(7,minmax(0,1fr))}
+    .grid-times{grid-template-columns:repeat(6,minmax(0,1fr))}
+  }
+
+  .pick{
+    background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:16px 12px;min-height:44px;text-align:center;color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;gap:7px;
+    transition:border-color .15s,background .15s,box-shadow .15s;
+    width:100%;
+  }
+  .pick:active{transform:scale(.985)}
+  .pick.selected{
+    border-color:var(--violet);background:var(--violet-soft);
+    box-shadow:0 6px 18px rgba(124,58,237,.18);
+  }
+  .pick .icon{color:var(--violet);display:flex}
+  .pick.selected .icon{color:var(--plum)}
+  .pick .name{font-weight:700;font-size:15.5px;line-height:1.35;overflow-wrap:break-word;max-width:100%}
+  .duration{
+    display:inline-block;white-space:nowrap;
+    background:var(--champagne-soft);color:#7a5c22;
+    font-size:13px;font-weight:700;line-height:1.35;
+    padding:3px 12px;border-radius:999px;
+  }
+  .pick.selected .duration{background:var(--champagne);color:var(--plum)}
+  .pick .sub{color:var(--muted);font-size:13px;line-height:1.4;overflow-wrap:break-word;max-width:100%}
+  .avatar{
+    width:52px;height:52px;border-radius:50%;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff;
+    background:linear-gradient(140deg,var(--violet),var(--plum-2));
+    border:2px solid var(--champagne);
+  }
+  .avatar.any{background:linear-gradient(140deg,var(--champagne),#a8823f);color:var(--plum)}
+
+  .day-btn{padding:12px 4px;gap:2px}
+  .day-btn .dow{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+  .day-btn .dnum{font-family:Georgia,serif;font-size:22px;font-weight:700;line-height:1.2}
+  .day-btn .dmon{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .day-btn.selected .dow,.day-btn.selected .dmon{color:var(--plum-2)}
+  .today-tag{font-size:11px;font-weight:800;color:var(--violet);white-space:nowrap}
+
+  .time-btn{padding:12px 2px;min-height:48px;justify-content:center;gap:1px}
+  .time-btn .t{font-weight:700;font-size:14.5px;white-space:nowrap}
+  .time-btn .taken-tag{font-size:11px;color:var(--muted);white-space:nowrap}
+  .time-btn:disabled{
+    background:#f1eaf4;border-color:#e2d5ea;color:#b3a2ba;cursor:not-allowed;
+  }
+  .time-btn:disabled .t{text-decoration:line-through}
+  .times-empty{
+    grid-column:1/-1;text-align:center;color:var(--muted);
+    background:var(--card);border:1.5px dashed var(--line);border-radius:var(--radius);
+    padding:20px 14px;font-size:14.5px;
+  }
+
+  /* ---------- Form ---------- */
+  .form-card{
+    background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px;box-shadow:var(--shadow);
+    display:grid;gap:14px;
+  }
+  @media (min-width:640px){.form-card{grid-template-columns:1fr 1fr}}
+  .field label{display:block;font-weight:700;font-size:14.5px;margin-bottom:7px}
+  .field input{
+    width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:12px;
+    padding:12px 14px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff;
+  }
+  .field input:focus{border-color:var(--violet);outline:none;box-shadow:0 0 0 3px var(--violet-soft)}
+  .field input.invalid{border-color:var(--err)}
+  .field .err{display:none;color:var(--err);font-size:13px;margin-top:6px;font-weight:600}
+  .field.show-err .err{display:block}
+  [dir="rtl"] .phone-input{direction:ltr;text-align:right}
+  [dir="ltr"] .phone-input{direction:ltr;text-align:left}
+
+  /* ---------- Confirmation ---------- */
+  .confirm-panel{
+    display:none;margin-bottom:28px;scroll-margin-top:16px;
+    background:linear-gradient(160deg,#fff, var(--violet-soft));
+    border:2px solid var(--champagne);border-radius:22px;
+    padding:26px 20px;text-align:center;box-shadow:var(--shadow);
+  }
+  .confirm-panel.show{display:block}
+  .confirm-check{
+    width:62px;height:62px;margin:0 auto 12px;border-radius:50%;
+    background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;
+  }
+  .confirm-panel h2{font-size:24px;margin-bottom:6px}
+  .confirm-panel .ref{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .confirm-panel .ref b{color:var(--plum);letter-spacing:1px}
+  .confirm-details{
+    text-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;margin:0 auto 18px;max-width:460px;display:grid;gap:8px;font-size:15px;
+  }
+  .confirm-details div{display:flex;justify-content:space-between;gap:14px}
+  .confirm-details dt{color:var(--muted);flex-shrink:0}
+  .confirm-details dd{font-weight:700;text-align:end;overflow-wrap:break-word}
+  .wa-btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:54px;max-width:460px;margin:0 auto;
+    background:#1faa55;color:#fff;text-decoration:none;
+    font-size:16.5px;font-weight:800;border-radius:14px;padding:14px 18px;
+  }
+  .wa-btn:active{background:#178a44}
+  .again-btn{
+    margin-top:14px;min-height:48px;background:transparent;border:none;
+    color:var(--violet);font-size:15px;font-weight:700;text-decoration:underline;padding:10px 16px;
+  }
+  .confirm-note{color:var(--muted);font-size:13px;margin-top:10px}
+
+  footer{
+    text-align:center;color:var(--muted);font-size:13.5px;
+    padding:6px 18px 26px;line-height:1.8;
+  }
+  footer .fbrand{font-family:Georgia,serif;letter-spacing:3px;color:var(--plum);font-weight:700}
+  footer .fbrand .x{color:var(--champagne)}
+
+  /* ---------- Sticky summary bar: two clean lines, never clipped ---------- */
+  .summary-bar{
+    position:fixed;inset-inline:0;bottom:0;z-index:50;
+    background:rgba(43,18,51,.97);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    box-shadow:0 -8px 28px rgba(43,18,51,.30);
+  }
+  .summary-inner{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+  .summary-text{
+    color:#f0e6f7;font-size:14.5px;line-height:1.55;text-align:center;
+    overflow-wrap:break-word;white-space:normal;
+  }
+  .summary-text b{color:var(--champagne)}
+  .confirm-btn{
+    width:100%;min-height:54px;border:none;border-radius:14px;
+    background:linear-gradient(140deg,var(--champagne),#b18d45);
+    color:var(--plum);font-size:17px;font-weight:800;padding:14px 18px;
+    line-height:1.35;white-space:normal;
+  }
+  .confirm-btn:disabled{background:#5a4470;color:#c9b8d6;cursor:not-allowed}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-name">DREXONY<span class="x">X</span></span>
+      <span class="demo-badge" id="demoBadge">تجريبي · Demo</span>
+    </div>
+    <button type="button" class="lang-btn" id="langBtn" aria-label="Switch language">English</button>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="rings" width="220" height="220" viewBox="0 0 220 220" aria-hidden="true"><g fill="none" stroke="#c9a86a" stroke-width="1"><circle cx="110" cy="110" r="108"/><circle cx="110" cy="110" r="82"/><circle cx="110" cy="110" r="56"/></g></svg>
+  <svg class="rings2" width="240" height="240" viewBox="0 0 240 240" aria-hidden="true"><g fill="none" stroke="#a678d8" stroke-width="1"><circle cx="120" cy="120" r="118"/><circle cx="120" cy="120" r="90"/><circle cx="120" cy="120" r="62"/></g></svg>
+  <div class="hero-mark" aria-hidden="true">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/></svg>
+  </div>
+  <h1>Onyx Barbers</h1>
+  <div class="salon-ar" id="salonSub">صالون أونيكس للحلاقة</div>
+  <div class="rule"></div>
+  <p id="heroText">احجز موعدك في أقل من دقيقة: اختر الخدمة والحلاق واليوم والوقت، وسنؤكد حجزك فورًا.</p>
+  <span class="demo-note" id="heroDemoNote">هذه نسخة تجريبية من نظام حجز DREXONYX — الحجز هنا للتجربة فقط</span>
+</section>
+
+<main class="wrap">
+
+  <section class="step" id="stepService">
+    <div class="step-head"><span class="step-num">1</span><div><h2 id="hService">اختر الخدمة</h2><div class="hint" id="hintService">كل خدمة مع مدتها</div></div></div>
+    <div class="grid-services" id="servicesGrid"></div>
+  </section>
+
+  <section class="step" id="stepBarber">
+    <div class="step-head"><span class="step-num">2</span><div><h2 id="hBarber">اختر الحلاق</h2><div class="hint" id="hintBarber">أو اتركها لأي حلاق متاح</div></div></div>
+    <div class="grid-barbers" id="barbersGrid"></div>
+  </section>
+
+  <section class="step" id="stepDay">
+    <div class="step-head"><span class="step-num">3</span><div><h2 id="hDay">اختر اليوم</h2><div class="hint" id="hintDay">الأيام السبعة القادمة</div></div></div>
+    <div class="grid-days" id="daysGrid"></div>
+  </section>
+
+  <section class="step" id="stepTime">
+    <div class="step-head"><span class="step-num">4</span><div><h2 id="hTime">اختر الوقت</h2><div class="hint" id="hintTime">الأوقات المحجوزة تظهر مقفلة</div></div></div>
+    <div class="grid-times" id="timesGrid"></div>
+  </section>
+
+  <section class="step" id="stepDetails">
+    <div class="step-head"><span class="step-num">5</span><div><h2 id="hDetails">بياناتك</h2><div class="hint" id="hintDetails">الاسم ورقم الهاتف لتأكيد الحجز</div></div></div>
+    <div class="form-card">
+      <div class="field" id="nameField">
+        <label for="nameInput" id="nameLabel">الاسم</label>
+        <input id="nameInput" type="text" autocomplete="name" placeholder="مثال: أحمد">
+        <div class="err" id="nameErr">من فضلك أدخل اسمك</div>
+      </div>
+      <div class="field" id="phoneField">
+        <label for="phoneInput" id="phoneLabel">رقم الهاتف / واتساب</label>
+        <input id="phoneInput" class="phone-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="+971 5x xxx xxxx">
+        <div class="err" id="phoneErr">من فضلك أدخل رقم هاتف صحيح</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="confirm-panel" id="confirmPanel" aria-live="polite">
+    <div class="confirm-check" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+    </div>
+    <h2 id="confirmTitle">تم استلام حجزك التجريبي</h2>
+    <div class="ref"><span id="refLabel">رقم الحجز</span>: <b id="bookingRef">OB-0000</b></div>
+    <dl class="confirm-details" id="confirmDetails"></dl>
+    <a class="wa-btn" id="waLink" href="#" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+      <span id="waBtnText">إرسال الحجز عبر واتساب (تجريبي)</span>
+    </a>
+    <div class="confirm-note" id="confirmNote">هذا حجز تجريبي لعرض نظام DREXONYX، وليس حجزًا حقيقيًا في صالون.</div>
+    <button type="button" class="again-btn" id="againBtn">حجز موعد آخر</button>
+  </section>
+
+</main>
+
+<footer>
+  <div class="fbrand">DREXONY<span class="x">X</span></div>
+  <div id="footerText">نظام حجز للصالونات والحلاقين — نسخة تجريبية</div>
+</footer>
+
+<div class="summary-bar">
+  <div class="summary-inner">
+    <div class="summary-text" id="summaryText" aria-live="polite"></div>
+    <button type="button" class="confirm-btn" id="confirmBtn" disabled>تأكيد الحجز التجريبي</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SERVICES = [
+    {id:"classic", min:30, ar:"قص شعر كلاسيك",        en:"Classic Haircut"},
+    {id:"fade",    min:45, ar:"فيد متدرج",             en:"Skin Fade"},
+    {id:"beard",   min:30, ar:"تشذيب وتحديد اللحية",   en:"Beard Trim & Shape"},
+    {id:"shave",   min:40, ar:"حلاقة بالمنشفة الساخنة",en:"Hot Towel Shave"},
+    {id:"combo",   min:60, ar:"قص شعر + لحية",         en:"Hair + Beard Combo"},
+    {id:"kids",    min:30, ar:"قص أطفال (تحت 12 سنة)", en:"Kids Cut (under 12)"}
+  ];
+  var BARBERS = [
+    {id:"any",   ar:"أي حلاق متاح", en:"Any Available", subAr:"أسرع موعد متاح",     subEn:"Fastest available", initial:"✂"},
+    {id:"omar",  ar:"عمر",          en:"Omar",          subAr:"حلاق رئيسي",         subEn:"Master Barber",     initial:"O"},
+    {id:"karim", ar:"كريم",         en:"Karim",         subAr:"متخصص فيد",          subEn:"Fade Specialist",   initial:"K"},
+    {id:"yusuf", ar:"يوسف",         en:"Yusuf",         subAr:"لحية وحلاقة تقليدية",subEn:"Beard & Shave",     initial:"Y"}
+  ];
+  var ICONS = {
+    classic:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/></svg>',
+    fade:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 3v18M12 3v13M17 3v8"/></svg>',
+    beard:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4c0 8 3 14 7 16 4-2 7-8 7-16-2 2-4 3-7 3S7 6 5 4Z"/></svg>',
+    shave:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15 14 4l3 3L8 18H4l-1-3Z"/><path d="M14 4l2-2 6 6-2 2"/></svg>',
+    combo:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>',
+    kids:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg>'
+  };
+
+  var T = {
+    ar:{
+      langBtn:"English", demoBadge:"تجريبي · Demo",
+      salonSub:"صالون أونيكس للحلاقة",
+      heroText:"احجز موعدك في أقل من دقيقة: اختر الخدمة والحلاق واليوم والوقت، وسنؤكد حجزك فورًا.",
+      heroDemoNote:"هذه نسخة تجريبية من نظام حجز DREXONYX — الحجز هنا للتجربة فقط",
+      hService:"اختر الخدمة", hintService:"كل خدمة مع مدتها",
+      hBarber:"اختر الحلاق", hintBarber:"أو اتركها لأي حلاق متاح",
+      hDay:"اختر اليوم", hintDay:"الأيام السبعة القادمة",
+      hTime:"اختر الوقت", hintTime:"الأوقات المحجوزة تظهر مقفلة",
+      hDetails:"بياناتك", hintDetails:"الاسم ورقم الهاتف لتأكيد الحجز",
+      nameLabel:"الاسم", namePh:"مثال: أحمد", nameErr:"من فضلك أدخل اسمك",
+      phoneLabel:"رقم الهاتف / واتساب", phoneErr:"من فضلك أدخل رقم هاتف صحيح",
+      minutes:"دقيقة", taken:"محجوز", today:"اليوم",
+      pickDayFirst:"اختر اليوم أولًا لعرض الأوقات المتاحة",
+      confirmBtn:"تأكيد الحجز التجريبي",
+      sumStart:"ابدأ باختيار الخدمة والحلاق واليوم والوقت",
+      sumMissingService:"اختر الخدمة للمتابعة",
+      sumMissingBarber:"اختر الحلاق للمتابعة",
+      sumMissingDay:"اختر اليوم للمتابعة",
+      sumMissingTime:"اختر الوقت للمتابعة",
+      sumMissingDetails:"أدخل اسمك ورقم هاتفك ثم أكّد الحجز",
+      sumReady:"جاهز للتأكيد",
+      confirmTitle:"تم استلام حجزك التجريبي",
+      refLabel:"رقم الحجز",
+      waBtnText:"إرسال الحجز عبر واتساب (تجريبي)",
+      confirmNote:"هذا حجز تجريبي لعرض نظام DREXONYX، وليس حجزًا حقيقيًا في صالون.",
+      againBtn:"حجز موعد آخر",
+      footerText:"نظام حجز للصالونات والحلاقين — نسخة تجريبية",
+      dService:"الخدمة", dBarber:"الحلاق", dDay:"اليوم", dTime:"الوقت", dName:"الاسم", dPhone:"الهاتف",
+      waHello:"مرحبًا، هذا حجز تجريبي (Demo) من نظام DREXONYX لصالون Onyx Barbers:",
+      waRef:"رقم الحجز"
+    },
+    en:{
+      langBtn:"العربية", demoBadge:"Demo · تجريبي",
+      salonSub:"Onyx Barbers — Salon & Grooming",
+      heroText:"Book your chair in under a minute: pick a service, barber, day and time, and we confirm instantly.",
+      heroDemoNote:"This is a DREXONYX booking demo — bookings here are for trying the system only",
+      hService:"Choose a service", hintService:"Each service with its duration",
+      hBarber:"Choose your barber", hintBarber:"Or leave it to any available barber",
+      hDay:"Choose a day", hintDay:"The next 7 days",
+      hTime:"Choose a time", hintTime:"Taken slots are shown locked",
+      hDetails:"Your details", hintDetails:"Name and phone to confirm the booking",
+      nameLabel:"Name", namePh:"e.g. Ahmed", nameErr:"Please enter your name",
+      phoneLabel:"Phone / WhatsApp", phoneErr:"Please enter a valid phone number",
+      minutes:"min", taken:"Taken", today:"Today",
+      pickDayFirst:"Choose a day first to see available times",
+      confirmBtn:"Confirm demo booking",
+      sumStart:"Start by choosing a service, barber, day and time",
+      sumMissingService:"Choose a service to continue",
+      sumMissingBarber:"Choose a barber to continue",
+      sumMissingDay:"Choose a day to continue",
+      sumMissingTime:"Choose a time to continue",
+      sumMissingDetails:"Enter your name and phone, then confirm",
+      sumReady:"Ready to confirm",
+      confirmTitle:"Your demo booking is in",
+      refLabel:"Booking reference",
+      waBtnText:"Send booking on WhatsApp (demo)",
+      confirmNote:"This is a demo booking showcasing the DREXONYX system, not a real salon reservation.",
+      againBtn:"Book another appointment",
+      footerText:"Booking system for salons & barbers — demo version",
+      dService:"Service", dBarber:"Barber", dDay:"Day", dTime:"Time", dName:"Name", dPhone:"Phone",
+      waHello:"Hello, this is a demo booking from the DREXONYX system for Onyx Barbers:",
+      waRef:"Booking ref"
+    }
+  };
+
+  var lang = "ar";
+  var state = { service:null, barber:null, day:null, time:null };
+  var sessionBooked = {}; // "barberId|YYYY-MM-DD|HH:MM" -> true
+
+  var $ = function(id){ return document.getElementById(id); };
+  var servicesGrid=$("servicesGrid"), barbersGrid=$("barbersGrid"),
+      daysGrid=$("daysGrid"), timesGrid=$("timesGrid");
+
+  function pad(n){ return (n<10?"0":"")+n; }
+  function isoOf(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+  function hashCode(s){
+    var h=0,i;
+    for(i=0;i<s.length;i++){ h=((h<<5)-h+s.charCodeAt(i))|0; }
+    return Math.abs(h);
+  }
+  function nextDays(){
+    var out=[], now=new Date(), i, d;
+    for(i=0;i<7;i++){
+      d=new Date(now.getFullYear(), now.getMonth(), now.getDate()+i);
+      out.push(d);
+    }
+    return out;
+  }
+  var DAYS = nextDays();
+
+  function timeSlots(){
+    var out=[], h, m;
+    for(h=10; h<=20; h++){
+      out.push(pad(h)+":00");
+      out.push(pad(h)+":30");
+    }
+    return out; // 10:00 .. 20:30
+  }
+  var SLOTS = timeSlots();
+
+  function isTaken(barberId, dayIso, slot){
+    if(sessionBooked[barberId+"|"+dayIso+"|"+slot]) return true;
+    if(barberId==="any"){
+      if(sessionBooked["any|"+dayIso+"|"+slot]) return true;
+      // "Any" is only locked when the whole shop is effectively full at that slot.
+      return hashCode("any|"+dayIso+"|"+slot) % 7 === 0;
+    }
+    return hashCode(barberId+"|"+dayIso+"|"+slot) % 10 < 3; // ~30% taken, deterministic
+  }
+  function isPast(dayDate, slot){
+    var now=new Date();
+    if(isoOf(dayDate)!==isoOf(now)) return false;
+    var parts=slot.split(":");
+    var t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+parts[0],+parts[1]);
+    return t.getTime() <= now.getTime();
+  }
+  function fmtTime(slot){
+    var parts=slot.split(":"), h=+parts[0], m=parts[1];
+    var suffix, h12=h%12; if(h12===0) h12=12;
+    if(lang==="ar"){ suffix = h<12 ? "ص" : "م"; }
+    else { suffix = h<12 ? "AM" : "PM"; }
+    return h12+":"+m+" "+suffix;
+  }
+  function fmtDayLong(d){
+    try{
+      return new Intl.DateTimeFormat(lang==="ar"?"ar":"en-GB",
+        {weekday:"long", day:"numeric", month:"long"}).format(d);
+    }catch(e){ return isoOf(d); }
+  }
+  function serviceById(id){ for(var i=0;i<SERVICES.length;i++) if(SERVICES[i].id===id) return SERVICES[i]; return null; }
+  function barberById(id){ for(var i=0;i<BARBERS.length;i++) if(BARBERS[i].id===id) return BARBERS[i]; return null; }
+
+  /* ---------- Renderers ---------- */
+  function renderServices(){
+    servicesGrid.innerHTML="";
+    SERVICES.forEach(function(s){
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="pick"+(state.service===s.id?" selected":"");
+      b.setAttribute("aria-pressed", state.service===s.id ? "true":"false");
+      b.innerHTML='<span class="icon">'+ICONS[s.id]+'</span>'+
+        '<span class="name">'+s[lang]+'</span>'+
+        '<span class="duration">'+s.min+' '+T[lang].minutes+'</span>';
+      b.addEventListener("click",function(){
+        state.service=s.id; renderServices(); updateSummary();
+      });
+      servicesGrid.appendChild(b);
+    });
+  }
+  function renderBarbers(){
+    barbersGrid.innerHTML="";
+    BARBERS.forEach(function(bb){
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="pick"+(state.barber===bb.id?" selected":"");
+      b.setAttribute("aria-pressed", state.barber===bb.id ? "true":"false");
+      b.innerHTML='<span class="avatar'+(bb.id==="any"?" any":"")+'">'+bb.initial+'</span>'+
+        '<span class="name">'+bb[lang]+'</span>'+
+        '<span class="sub">'+(lang==="ar"?bb.subAr:bb.subEn)+'</span>';
+      b.addEventListener("click",function(){
+        state.barber=bb.id;
+        // If the chosen time is taken for this barber, clear it.
+        if(state.day && state.time && isTaken(bb.id, isoOf(state.day), state.time)) state.time=null;
+        renderBarbers(); renderTimes(); updateSummary();
+      });
+      barbersGrid.appendChild(b);
+    });
+  }
+  function renderDays(){
+    daysGrid.innerHTML="";
+    var dowFmt, monFmt;
+    try{
+      dowFmt=new Intl.DateTimeFormat(lang==="ar"?"ar":"en-GB",{weekday:"short"});
+      monFmt=new Intl.DateTimeFormat(lang==="ar"?"ar":"en-GB",{month:"short"});
+    }catch(e){ dowFmt=monFmt=null; }
+    DAYS.forEach(function(d,idx){
+      var selected = state.day && isoOf(state.day)===isoOf(d);
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="pick day-btn"+(selected?" selected":"");
+      b.setAttribute("aria-pressed", selected?"true":"false");
+      b.innerHTML='<span class="dow">'+(dowFmt?dowFmt.format(d):"")+'</span>'+
+        '<span class="dnum">'+d.getDate()+'</span>'+
+        '<span class="dmon">'+(monFmt?monFmt.format(d):"")+'</span>'+
+        (idx===0?'<span class="today-tag">'+T[lang].today+'</span>':"");
+      b.addEventListener("click",function(){
+        state.day=d;
+        if(state.time && ((state.barber && isTaken(state.barber, isoOf(d), state.time)) || isPast(d, state.time))) state.time=null;
+        renderDays(); renderTimes(); updateSummary();
+      });
+      daysGrid.appendChild(b);
+    });
+  }
+  function renderTimes(){
+    timesGrid.innerHTML="";
+    if(!state.day){
+      var empty=document.createElement("div");
+      empty.className="times-empty";
+      empty.textContent=T[lang].pickDayFirst;
+      timesGrid.appendChild(empty);
+      return;
+    }
+    var barberId = state.barber || "any";
+    var dayIso = isoOf(state.day);
+    SLOTS.forEach(function(slot){
+      var taken = isTaken(barberId, dayIso, slot) || isPast(state.day, slot);
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="pick time-btn"+(state.time===slot?" selected":"");
+      b.setAttribute("aria-pressed", state.time===slot?"true":"false");
+      if(taken){
+        b.disabled=true;
+        b.innerHTML='<span class="t">'+fmtTime(slot)+'</span><span class="taken-tag">'+T[lang].taken+'</span>';
+      }else{
+        b.innerHTML='<span class="t">'+fmtTime(slot)+'</span>';
+        b.addEventListener("click",function(){
+          state.time=slot; renderTimes(); updateSummary();
+        });
+      }
+      timesGrid.appendChild(b);
+    });
+  }
+
+  function validName(){ return $("nameInput").value.trim().length>=2; }
+  function validPhone(){
+    var digits=$("phoneInput").value.replace(/[^\d]/g,"");
+    return digits.length>=7 && digits.length<=15;
+  }
+
+  function summaryParts(){
+    var parts=[];
+    if(state.service){ var s=serviceById(state.service); parts.push(s[lang]+" ("+s.min+" "+T[lang].minutes+")"); }
+    if(state.barber){ parts.push(barberById(state.barber)[lang]); }
+    if(state.day){ parts.push(fmtDayLong(state.day)); }
+    if(state.time){ parts.push(fmtTime(state.time)); }
+    return parts;
+  }
+  function updateSummary(){
+    var t=T[lang], missing=null;
+    if(!state.service) missing=t.sumMissingService;
+    else if(!state.barber) missing=t.sumMissingBarber;
+    else if(!state.day) missing=t.sumMissingDay;
+    else if(!state.time) missing=t.sumMissingTime;
+    else if(!validName() || !validPhone()) missing=t.sumMissingDetails;
+
+    var parts=summaryParts();
+    var html;
+    if(parts.length===0){
+      html=t.sumStart;
+    }else{
+      html="<b>"+parts.join(" · ")+"</b>";
+      if(missing) html+=" — "+missing;
+      else html+=" — "+t.sumReady;
+    }
+    $("summaryText").innerHTML=html;
+    $("confirmBtn").disabled = !!missing;
+  }
+
+  /* ---------- Language ---------- */
+  function applyLang(){
+    var t=T[lang];
+    document.documentElement.lang=lang;
+    document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+    $("langBtn").textContent=t.langBtn;
+    $("demoBadge").textContent=t.demoBadge;
+    $("salonSub").textContent=t.salonSub;
+    $("heroText").textContent=t.heroText;
+    $("heroDemoNote").textContent=t.heroDemoNote;
+    $("hService").textContent=t.hService;   $("hintService").textContent=t.hintService;
+    $("hBarber").textContent=t.hBarber;     $("hintBarber").textContent=t.hintBarber;
+    $("hDay").textContent=t.hDay;           $("hintDay").textContent=t.hintDay;
+    $("hTime").textContent=t.hTime;         $("hintTime").textContent=t.hintTime;
+    $("hDetails").textContent=t.hDetails;   $("hintDetails").textContent=t.hintDetails;
+    $("nameLabel").textContent=t.nameLabel; $("nameInput").placeholder=t.namePh;
+    $("nameErr").textContent=t.nameErr;
+    $("phoneLabel").textContent=t.phoneLabel; $("phoneErr").textContent=t.phoneErr;
+    $("confirmBtn").textContent=t.confirmBtn;
+    $("confirmTitle").textContent=t.confirmTitle;
+    $("refLabel").textContent=t.refLabel;
+    $("waBtnText").textContent=t.waBtnText;
+    $("confirmNote").textContent=t.confirmNote;
+    $("againBtn").textContent=t.againBtn;
+    $("footerText").textContent=t.footerText;
+    renderServices(); renderBarbers(); renderDays(); renderTimes(); updateSummary();
+  }
+  $("langBtn").addEventListener("click",function(){
+    lang = lang==="ar" ? "en" : "ar";
+    applyLang();
+  });
+
+  /* ---------- Inputs ---------- */
+  $("nameInput").addEventListener("input",function(){
+    $("nameField").classList.remove("show-err");
+    $("nameInput").classList.remove("invalid");
+    updateSummary();
+  });
+  $("phoneInput").addEventListener("input",function(){
+    $("phoneField").classList.remove("show-err");
+    $("phoneInput").classList.remove("invalid");
+    updateSummary();
+  });
+
+  /* ---------- Confirm ---------- */
+  $("confirmBtn").addEventListener("click",function(){
+    var ok=true;
+    if(!validName()){
+      $("nameField").classList.add("show-err");
+      $("nameInput").classList.add("invalid");
+      ok=false;
+    }
+    if(!validPhone()){
+      $("phoneField").classList.add("show-err");
+      $("phoneInput").classList.add("invalid");
+      ok=false;
+    }
+    if(!ok || !state.service || !state.barber || !state.day || !state.time){
+      $("stepDetails").scrollIntoView({behavior:"smooth",block:"start"});
+      return;
+    }
+    var t=T[lang];
+    var s=serviceById(state.service), bb=barberById(state.barber);
+    var name=$("nameInput").value.trim(), phone=$("phoneInput").value.trim();
+    var dayIso=isoOf(state.day);
+    var ref="OB-"+(1000 + (hashCode(state.service+state.barber+dayIso+state.time+name) % 9000));
+
+    // Lock this slot for the rest of the session.
+    sessionBooked[state.barber+"|"+dayIso+"|"+state.time]=true;
+
+    $("bookingRef").textContent=ref;
+    var rows=[
+      [t.dService, s[lang]+" ("+s.min+" "+t.minutes+")"],
+      [t.dBarber, bb[lang]],
+      [t.dDay, fmtDayLong(state.day)],
+      [t.dTime, fmtTime(state.time)],
+      [t.dName, name],
+      [t.dPhone, phone]
+    ];
+    $("confirmDetails").innerHTML=rows.map(function(r){
+      return "<div><dt>"+r[0]+"</dt><dd></dd></div>";
+    }).join("");
+    var dds=$("confirmDetails").querySelectorAll("dd");
+    rows.forEach(function(r,i){ dds[i].textContent=r[1]; });
+
+    var msg=t.waHello+"\n"+
+      "• "+t.dService+": "+s[lang]+" ("+s.min+" "+t.minutes+")\n"+
+      "• "+t.dBarber+": "+bb[lang]+"\n"+
+      "• "+t.dDay+": "+fmtDayLong(state.day)+"\n"+
+      "• "+t.dTime+": "+fmtTime(state.time)+"\n"+
+      "• "+t.dName+": "+name+"\n"+
+      "• "+t.dPhone+": "+phone+"\n"+
+      "• "+t.waRef+": "+ref;
+    $("waLink").href="https://wa.me/971521770988?text="+encodeURIComponent(msg);
+
+    $("confirmPanel").classList.add("show");
+    renderTimes(); // booked slot now shows locked
+    $("confirmPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  $("againBtn").addEventListener("click",function(){
+    state.service=null; state.barber=null; state.day=null; state.time=null;
+    $("confirmPanel").classList.remove("show");
+    renderServices(); renderBarbers(); renderDays(); renderTimes(); updateSummary();
+    $("stepService").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
