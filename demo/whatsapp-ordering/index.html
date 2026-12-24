@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <!--
   DREXONYX WhatsApp Ordering Demo — Product 2 (approved design restored)
@@ -42,9 +42,9 @@
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DREXONYX — نظام طلبات واتساب | Demo تجريبي</title>
+<title>DREXONYX — WhatsApp Ordering System | Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<meta name="description" content="Demo تجريبي: اطلب من البيت ويصل الطلب كاملاً إلى واتساب المطعم. بدون تطبيق وبدون عمولة منصات.">
+<meta name="description" content="DREXONYX WhatsApp ordering demo: order from home and the complete order arrives on the restaurant WhatsApp. No app, no platform commission. Arabic / English.">
 <style>
 :root{
   --petrol:#073b3a; --petrol2:#0a5552; --teal:#0e7a72; --coral:#ff5a3c; --coral2:#ff7a59;
@@ -556,11 +556,12 @@ var T={
   chat3:"Order received ✅\nWe are preparing it now — delivery in about 35 minutes. Thank you! 🙏"}
 };
 /* ---------- State ---------- */
-var lang="ar", cart={}, mode="delivery";
+var lang="en", cart={}, mode="delivery";
+try{var _q=new URLSearchParams(location.search).get('lang');var _s=localStorage.getItem('drexonyx-lang-v2');if(_q==='ar'||_q==='en')lang=_q;else if(_s==='ar'||_s==='en')lang=_s;}catch(e){}
 var STORE_KEY="drexonyx-wa-ordering-demo-v1";
 function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify({cart:cart,mode:mode,lang:lang}));}catch(e){}}
 function loadState(){try{var d=JSON.parse(localStorage.getItem(STORE_KEY)||"null");if(!d)return;
-  if(d.lang==="en"||d.lang==="ar")lang=d.lang;
+  /* language: English default; explicit choice in drexonyx-lang-v2 */
   if(d.mode==="pickup"||d.mode==="delivery")mode=d.mode;
   if(d.cart&&typeof d.cart==="object"){for(var k in d.cart){var q=parseInt(d.cart[k],10);
     if(itemById(+k)&&q>0)cart[k]=Math.min(q,99);}}}catch(e){}}
@@ -671,7 +672,7 @@ function applyLang(){
   document.querySelectorAll("[data-i18n-ph]").forEach(function(el){el.placeholder=t(el.getAttribute("data-i18n-ph"));});
   renderChat();renderChips();renderMenu();renderCart();
 }
-$("#langBtn").addEventListener("click",function(){lang=(lang==="ar")?"en":"ar";saveState();applyLang();});
+$("#langBtn").addEventListener("click",function(){lang=(lang==="ar")?"en":"ar";try{localStorage.setItem('drexonyx-lang-v2',lang);}catch(e){}saveState();applyLang();});
 $("#ownerBtn").addEventListener("click",function(){var el=document.getElementById("ownerSec");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});showToast(t("ownerLocked"));});
 /* ---------- Search / drawer / mode ---------- */
 $("#search").addEventListener("input",renderMenu);

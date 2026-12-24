@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Onyx Barbers — Demo Booking | DREXONYX</title>
-<meta name="description" content="DREXONYX salon and barber booking demo. نسخة تجريبية لحجز صالون وحلاقة.">
+<meta name="description" content="DREXONYX salon and barber booking demo — pick service, barber, day and time. Arabic / English.">
 <!-- Photos: Unsplash (Unsplash License, free to use) via images.unsplash.com, verified HTTP 200 on 2026-12-24.
      Hero/interior photo-1585747860715-2ba37e788b70 · classic photo-1622286342621-4bd786c2447c
      fade photo-1593702275687-f8b402bf1fb5 · beard photo-1599351431202-1e0f0137899a
@@ -537,7 +537,8 @@
     }
   };
 
-  var lang = "ar";
+  var lang = "en";
+try{var _q=new URLSearchParams(location.search).get('lang');var _s=localStorage.getItem('drexonyx-lang-v2');if(_q==='ar'||_q==='en')lang=_q;else if(_s==='ar'||_s==='en')lang=_s;}catch(e){}
   var state = { service:null, barber:null, day:null, time:null };
   var sessionBooked = {}; // "barberId|YYYY-MM-DD|HH:MM" -> true
 
@@ -764,6 +765,7 @@
   }
   $("langBtn").addEventListener("click",function(){
     lang = lang==="ar" ? "en" : "ar";
+    try{localStorage.setItem('drexonyx-lang-v2',lang);}catch(e){}
     applyLang();
   });
 

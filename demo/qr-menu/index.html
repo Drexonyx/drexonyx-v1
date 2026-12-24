@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ليالي — قائمة QR تجريبية | Layali QR Menu Demo</title>
-<meta name="description" content="DREXONYX QR table menu demo for Layali restaurant. نموذج تجريبي لقائمة طاولة QR من DREXONYX لمطعم ليالي.">
+<title>Layali — QR Menu Demo | DREXONYX</title>
+<meta name="description" content="DREXONYX QR table menu demo for Layali restaurant. Scan, browse and order from the table — Arabic / English.">
 <!--
   DREXONYX QR menu demo (Layali) — upgraded to approved original quality.
   Photo sources & licence: all food photography is served from images.unsplash.com
@@ -346,7 +346,8 @@ SECTIONS.forEach(s => s.items.forEach((it,ii) => {
   ITEMS.push(item); BY_ID[item.id] = item;
 }));
 
-let lang = "ar";
+let lang = "en";
+try{var _q=new URLSearchParams(location.search).get('lang');var _s=localStorage.getItem('drexonyx-lang-v2');if(_q==='ar'||_q==='en')lang=_q;else if(_s==='ar'||_s==='en')lang=_s;}catch(e){}
 const cart = new Map();
 const $ = id => document.getElementById(id);
 const tableParam = (new URLSearchParams(location.search).get("table")||"").replace(/[^\w\- ]/g,"").trim().slice(0,12);
@@ -551,7 +552,7 @@ function applyLang(){
   $("footText").textContent = s.foot;
   renderFeatured(); renderCats(); renderMenu(); renderCart();
 }
-$("langBtn").addEventListener("click", ()=>{ lang = lang==="ar" ? "en" : "ar"; applyLang(); });
+$("langBtn").addEventListener("click", ()=>{ lang = lang==="ar" ? "en" : "ar"; try{localStorage.setItem('drexonyx-lang-v2',lang);}catch(e){} applyLang(); });
 $("tableInput").addEventListener("input", ()=>{
   const table = $("tableInput").value.trim();
   $("tableChip").textContent = table ? STR[lang].tableN(table) : STR[lang].tableOrder;

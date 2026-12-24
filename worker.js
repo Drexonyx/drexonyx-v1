@@ -17,6 +17,28 @@ async function homeHtml() {
   );
   let html = parts.join('');
 
+  // 0) English first for external visitors (owner 2026-12-24: recipients
+  //    do not read Arabic). Arabic stays one tap away in the globe menu.
+  //    Fresh preference key: the old key was auto-saved as "ar" on first
+  //    load, so honouring it would keep past visitors in Arabic forever.
+  //    Explicit toggle choice is saved under drexonyx-lang-v2; ?lang=ar|en wins.
+  html = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
+  html = html.replace(
+    "<script>document.documentElement.classList.add('js');try{var l=localStorage.getItem('drexonyx-lang');if(l==='en'||l==='ar'){document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');}}catch(e){}</script>",
+    "<script>document.documentElement.classList.add('js');try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='ar'||q==='en')?q:localStorage.getItem('drexonyx-lang-v2');if(l==='en'||l==='ar'){document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');}}catch(e){}</script>"
+  );
+  html = html.replaceAll('localStorage.setItem("drexonyx-lang", lang)',
+    'localStorage.setItem("drexonyx-lang-v2", lang)');
+  html = html.replace('<title>DREXONYX — أنظمة مؤسسات وتجهيز شركات | دبي</title>',
+    '<title>DREXONYX | Enterprise Systems &amp; Company Setup in Dubai</title>');
+  html = html.replace('<meta property="og:title" content="DREXONYX — أنظمة مؤسسات وتجهيز شركات | دبي" />',
+    '<meta property="og:title" content="DREXONYX | Enterprise Systems &amp; Company Setup in Dubai" />\n<meta property="og:locale" content="en_US" />\n<meta property="og:url" content="https://drexonyx.com/" />');
+  html = html.replace(/<meta property="og:description" content="[^"]*" \/>/,
+    '<meta property="og:description" content="Every order. Every employee. Every customer. One system. DREXONYX builds enterprise systems and sets up and equips companies in Dubai — Arabic / English." />');
+  html = html.replace('id="langCode">AR</span>', 'id="langCode">EN</span>');
+  html = html.replace('aria-checked="true" data-lang-option="ar"', 'aria-checked="false" data-lang-option="ar"');
+  html = html.replace('aria-checked="false" data-lang-option="en"', 'aria-checked="true" data-lang-option="en"');
+
   // 1) Video: serve a real MP4 file instead of a 6.5MB base64 data URI
   //    (application/octet-stream), which mobile browsers refuse to autoplay.
   html = html.replace(
@@ -171,6 +193,19 @@ async function homeHtml() {
   return html;
 }
 
+// Demos also open in English for external visitors; Arabic toggle intact.
+// Idempotent: source files already carry the same defaults.
+function englishDemo(html) {
+  html = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
+  html = html.replace(/((?:let|var) lang ? = ?)"ar"/, '$1"en"');
+  html = html.replace('var lang="ar",', 'var lang="en",');
+  html = html.replace('<title>ليالي — قائمة QR تجريبية | Layali QR Menu Demo</title>',
+    '<title>Layali — QR Menu Demo | DREXONYX</title>');
+  html = html.replace('<title>DREXONYX — نظام طلبات واتساب | Demo تجريبي</title>',
+    '<title>DREXONYX — WhatsApp Ordering System | Demo</title>');
+  return html;
+}
+
 async function filmResponse(req) {
   const cache = caches.default;
   const cacheKey = new Request('https://drexonyx.com/intro-film.mp4');
@@ -251,7 +286,7 @@ export default {
       const demoPath = DEMOS[u.pathname] || DEMOS[u.pathname + '/'];
       if (demoPath) {
         if (!u.pathname.endsWith('/')) return Response.redirect(u.origin + u.pathname + '/' + u.search, 301);
-        return new Response(await fetchText(demoPath), {
+        return new Response(englishDemo(await fetchText(demoPath)), {
           headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' }
         });
       }
