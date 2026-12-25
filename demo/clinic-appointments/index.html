@@ -87,7 +87,10 @@ select.f,input.f{width:100%;border:1px solid var(--line);border-radius:9px;paddi
 .slots{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
 .slot{border:1px solid var(--spruce);color:var(--spruce);background:#fff;border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
 .slot.on{background:var(--spruce);color:#fff}
-.slot:disabled{opacity:.35;cursor:default;border-color:var(--line);color:var(--muted)}
+.slot:disabled{opacity:1;cursor:not-allowed;border-color:var(--line);color:var(--muted);background:#eef3f1;text-decoration:line-through}
+.slot-pick{display:none;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--spruce)}
+.slot-pick.show{display:block}
+.slot-note{margin-top:6px;font-size:11.5px;color:var(--muted)}
 .btn{display:inline-block;border:none;border-radius:10px;padding:9px 18px;font-weight:800;cursor:pointer;font-size:13.5px}
 .btn-main{background:var(--spruce);color:#fff;width:100%;margin-top:13px}
 .btn-main:active{background:var(--spruce-2)}
@@ -188,6 +191,8 @@ html[lang="ar"] .hero h1#heroTitle{font-family:"Cairo","IBM Plex Sans Arabic",-a
         <select class="f" id="fDoctor"></select>
         <label class="fl" id="lblTime">Available time</label>
         <div class="slots" id="slots"></div>
+        <div class="slot-pick" id="slotPick"></div>
+        <div class="slot-note" id="slotNote"></div>
         <button class="btn btn-main" id="bookBtn" type="button">Confirm booking</button>
         <div class="confirm-box" id="confirmBox"></div>
       </div>
@@ -268,6 +273,9 @@ var T={
   stTotal:'Appointments today',stConf:'Confirmed',stNoShow:'No-show rate — before reminders → with reminders',stDemo:'Demo example figures',stRem:'Reminders sent today',
   bookTitle:"Today's appointment book",bookHint:'Tap an appointment to preview its reminder · change status on the right',
   bookForm:'Book an appointment',lblName:'Patient name',namePh:'e.g. Noor Al Ali',lblService:'Service',lblDoctor:'Doctor',lblTime:'Available time',bookBtn:'Confirm booking',
+  slotNote:'Struck-through times are already booked for this doctor — tap any other time, or choose a different doctor.',
+  slotTaken:'already booked',
+  slotPick:function(tm){return 'Selected time: '+tm+' — now tap “Confirm booking”.';},
   phoneTitle:'WhatsApp reminder preview',online:'online',confirm:'✓ Confirm attendance',resched:'↻ Reschedule',altTitle:'Pick a new time:',
   phoneHint:'The buttons above work inside this simulation and update the appointment book.',
   logTitle:'Reminder log',logHint:'Latest activity',foot:'Clinic Appointments & WhatsApp No-Show Reminders — built for LUMINA Dental & Aesthetics Clinic',
@@ -288,6 +296,9 @@ var T={
   stTotal:'مواعيد اليوم',stConf:'المؤكدة',stNoShow:'نسبة عدم الحضور — قبل التذكير ← مع التذكير',stDemo:'أرقام مثال من الديمو',stRem:'تذكيرات أُرسلت اليوم',
   bookTitle:'سجل مواعيد اليوم',bookHint:'اضغط على موعد لمعاينة تذكيره · غيّر الحالة من القائمة',
   bookForm:'حجز موعد',lblName:'اسم المريض',namePh:'مثال: نور العلي',lblService:'الخدمة',lblDoctor:'الطبيب',lblTime:'الوقت المتاح',bookBtn:'تأكيد الحجز',
+  slotNote:'الأوقات المشطوبة محجوزة مسبقًا لهذا الطبيب — اضغط أي وقت آخر، أو اختر طبيبًا مختلفًا.',
+  slotTaken:'محجوز مسبقًا',
+  slotPick:function(tm){return 'الوقت المختار: '+tm+' — الآن اضغط «تأكيد الحجز».';},
   phoneTitle:'معاينة تذكير واتساب',online:'متصل',confirm:'✓ تأكيد الحضور',resched:'↻ إعادة جدولة',altTitle:'اختر وقتًا جديدًا:',
   phoneHint:'الأزرار أعلاه تعمل داخل هذه المحاكاة وتحدّث سجل المواعيد.',
   logTitle:'سجل التذكيرات',logHint:'أحدث النشاط',foot:'نظام مواعيد العيادات وتذكير واتساب ضد عدم الحضور — صُنع لعيادة LUMINA لطب الأسنان والتجميل',
@@ -394,12 +405,14 @@ function renderSlots(){
   var docId=document.getElementById('fDoctor').value;
   var taken=appts.filter(function(a){return a.doc===docId;}).map(function(a){return a.time;});
   var box=document.getElementById('slots');box.innerHTML='';chosenSlot=null;
+  var pick=document.getElementById('slotPick');pick.textContent='';pick.className='slot-pick';
   ALL_TIMES.forEach(function(tm){
     var b=document.createElement('button');b.type='button';b.className='slot';b.textContent=tm;
-    if(taken.indexOf(tm)>=0){b.disabled=true;}
+    if(taken.indexOf(tm)>=0){b.disabled=true;b.setAttribute('aria-label',tm+' — '+t().slotTaken);b.title=t().slotTaken;}
     else b.addEventListener('click',function(){
-      box.querySelectorAll('.slot').forEach(function(x){x.classList.remove('on');});
-      b.classList.add('on');chosenSlot=tm;
+      box.querySelectorAll('.slot').forEach(function(x){x.classList.remove('on');x.removeAttribute('aria-pressed');});
+      b.classList.add('on');b.setAttribute('aria-pressed','true');chosenSlot=tm;
+      pick.textContent=t().slotPick(tm);pick.className='slot-pick show';
     });
     box.appendChild(b);
   });
@@ -455,6 +468,7 @@ function applyLang(){
   document.getElementById('lblService').textContent=x.lblService;
   document.getElementById('lblDoctor').textContent=x.lblDoctor;
   document.getElementById('lblTime').textContent=x.lblTime;
+  document.getElementById('slotNote').textContent=x.slotNote;
   document.getElementById('bookBtn').textContent=x.bookBtn;
   document.getElementById('phoneTitle').textContent=x.phoneTitle;
   document.getElementById('waOnline').textContent=x.online;
