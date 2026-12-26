@@ -1,12 +1,46 @@
 const RAW = 'https://raw.githubusercontent.com/Drexonyx/drexonyx-v1/launch-live-2026-12-24/';
 const DEMOS = {
-  '/demo/qr-menu/': 'demo/qr-menu/index.html',
   '/demo/whatsapp-ordering/': 'demo/whatsapp-ordering/index.html',
   '/demo/barber-booking/': 'demo/barber-booking/index.html',
-  '/demo/landing-bio-link/': 'demo/landing-bio-link/index.html',
-  '/demo/campaign-content/': 'demo/campaign-content/index.html',
-  '/demo/logo-identity/': 'demo/logo-identity/index.html'
+  '/demo/business-website/': 'demo/business-website/index.html',
+  '/demo/invoice-collection/': 'demo/invoice-collection/index.html',
+  '/demo/clinic-appointments/': 'demo/clinic-appointments/index.html'
 };
+
+// Client demos (unlisted — never linked from the homepage or portfolio).
+// Served exactly as built: no englishDemo rewriting.
+const CLIENT_DEMOS = {
+  '/demo/lymme/': 'demo/lymme/index.html',
+  '/demo/savoury/': 'demo/savoury/index.html',
+  '/demo/bedspace/': 'demo/bedspace/index.html'
+};
+const CLIENT_ASSET_RE = /^\/demo\/(lymme|savoury|bedspace)\/assets\/([A-Za-z0-9._-]+)$/;
+const ASSET_MIME = {
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
+  gif: 'image/gif', svg: 'image/svg+xml', woff2: 'font/woff2', woff: 'font/woff',
+  ttf: 'font/ttf', ico: 'image/x-icon'
+};
+
+async function clientAssetResponse(req, slug, file) {
+  const cache = caches.default;
+  const cacheKey = new Request('https://drexonyx.com/demo/' + slug + '/assets/' + file);
+  let res = await cache.match(cacheKey);
+  if (!res) {
+    const b64 = await fetchText('demo/' + slug + '/assets/' + file + '.b64');
+    const bin = atob(b64.replace(/\s/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const ext = file.split('.').pop().toLowerCase();
+    res = new Response(bytes, {
+      headers: {
+        'content-type': ASSET_MIME[ext] || 'application/octet-stream',
+        'cache-control': 'public, max-age=31536000, immutable'
+      }
+    });
+    await cache.put(cacheKey, res.clone());
+  }
+  return res;
+}
 
 async function fetchText(path) {
   const r = await fetch(RAW + path, { cf: { cacheTtl: 60, cacheEverything: true } });
@@ -67,11 +101,11 @@ async function homeHtml() {
   //    internal /space/ routes an external visitor cannot open.
   html = html.replace(
     'href="/space/drexonyx-qr-table-menu-demo/"',
-    'href="/demo/qr-menu/"'
+    'href="/demo/whatsapp-ordering/"'
   );
   html = html.replace(
     /function demoUrl\(slug\)\{[\s\S]*?return "\/space\/" \+ slug \+ "\/";\s*\}/,
-    'function demoUrl(slug){ var m = {"drexonyx-qr-table-menu-demo":"/demo/qr-menu/","nzm-tlbt-mt-m-wtsb":"/demo/whatsapp-ordering/","drexonyx-barbers-demo":"/demo/barber-booking/","drexonyx-landing-bio-link-demo":"/demo/landing-bio-link/","drexonyx-campaign-content-demo":"/demo/campaign-content/","drexonyx-logo-identity-demo":"/demo/logo-identity/"}; return m[slug] || "/demo/qr-menu/"; }'
+    'function demoUrl(slug){ var m = {"nzm-tlbt-mt-m-wtsb":"/demo/whatsapp-ordering/","drexonyx-barbers-demo":"/demo/barber-booking/","drexonyx-simple-business-website-demo":"/demo/business-website/","drexonyx-invoice-collection-e-invoicing-readiness-demo":"/demo/invoice-collection/","drexonyx-clinic-appointments-no-show-reminders-demo":"/demo/clinic-appointments/"}; return m[slug] || "/demo/whatsapp-ordering/"; }'
   );
 
   // 4b) Portfolio card 2: original DREXONYX-branded delivery motorcycle
@@ -88,100 +122,140 @@ async function homeHtml() {
   html = html.replace('pfWaAlt:"أهرامات توابل زعفرانية وطينية في سوق شرقي دافئ"',
     'pfWaAlt:"دراجة توصيل نارية بصندوق DREXONYX الكحلي والذهبي في شارع بدبي",pfWaCreditPre:"عمل بصري أصلي من"');
 
-  // 4c) Product 4 live (2026-12-25): Landing Page & Bio Link.
-  //     Update the portfolio lead from three to four live systems,
-  //     enrich the parked pr4 i18n strings, and inject a live flagship
-  //     card after card 3. Slots 5-10 stay parked. No prices.
+  // 4c) FINAL LINEUP (2026-12-25, owner decision): five core systems.
+  //     - Card 1 (standalone QR menu) is removed from the portfolio:
+  //       the QR table menu now lives INSIDE the WhatsApp ordering
+  //       system, so card 2 copy presents it as included.
+  //     - The old injected cards 4 (landing/bio-link), 5 (logo &
+  //       identity), 6 (campaign) and 7 (agents) are no longer
+  //       injected: 4 returns as the stated bonus of the business
+  //       website package, 5 stays an add-on mentioned in Supporting
+  //       Services, 6 was briefly a monthly social-management
+  //       retainer in Supporting Services and is now closed entirely
+  //       (owner 2026-12-25 — its row is removed below), and 7 leaves
+  //       the public site entirely
+  //       (owner's personal channel only — card and its dedicated
+  //       WhatsApp CTA are gone).
+  //     - New live cards after card 3: business website (10), invoice
+  //       follow-up & collection (12), clinic appointments
+  //       & no-show reminders (13). Display numbers run 1-5.
+  //     - Removed products' demo routes are DELETED from DEMOS and
+  //       demoUrl (owner 2026-12-25: he never sent the links to
+  //       anyone; delete them outright). No prices anywhere.
   html = html.replace('pfLead:"ثلاثة أنظمة حيّة بديمو كامل: منيو QR للطاولات، والطلب عبر واتساب، وحجوزات الصالون والحلاقة — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."',
-    'pfLead:"أربعة أنظمة حيّة بديمو كامل: منيو QR للطاولات، والطلب عبر واتساب، وحجوزات الصالون والحلاقة، وصفحة هبوط ورابط بايو — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."');
+    'pfLead:"خمسة أنظمة حيّة بديمو كامل: الطلب عبر واتساب — ومنيو QR للطاولات مدمج فيه — وحجوزات الصالون والحلاقة، وموقع أعمال بسيط، ومتابعة الفواتير وتحصيلها، ومواعيد العيادات وتذكير عدم الحضور — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."');
   html = html.replace('pfLead:"Three live systems with full demos: the QR table menu, WhatsApp ordering, and salon & barber booking — open any system and try it yourself, exactly as your customer will see it."',
-    'pfLead:"Four live systems with full demos: the QR table menu, WhatsApp ordering, salon & barber booking, and a landing page & bio link — open any system and try it yourself, exactly as your customer will see it."');
-  html = html.replace('pr4D:"ستجرّب صفحة واحدة تجمع روابطك وتقود الزائر إلى واتساب."',
-    'pr4D:"صفحة واحدة فاخرة تجمع كل روابطك وخدماتك وحجزك وواتساب في رابط واحد تكتبه في بايو إنستغرام — جرّبها كما سيراها عميلك.",pr4Tag:"صفحة وروابط",pr4F1:"كل روابطك وحجزك وواتساب في صفحة واحدة",pr4F2:"خدماتك بمددها ومعرض صورك",pr4F3:"عربي / إنجليزي وتُخصَّص باسم عملك وصورك",pfAskCta4:"اطلب صفحة هبوط عملك على واتساب"');
-  html = html.replace('pr4D:"You will try one page that gathers your links and leads visitors to WhatsApp."',
-    'pr4D:"One elegant page that gathers all your links, services, booking and WhatsApp in a single link for your Instagram bio — try it exactly as your customer will see it.",pr4Tag:"Landing & Links",pr4F1:"All your links, booking and WhatsApp on one page",pr4F2:"Your services with durations and your photo gallery",pr4F3:"Arabic / English, customised with your business name and photos",pfAskCta4:"Order your landing page on WhatsApp"');
-  const card4 = `<article class="pf-card flagship live4 reveal">
+    'pfLead:"Five live systems with full demos: WhatsApp ordering — with the QR table menu built in — salon and barber booking, a simple business website, invoice follow-up and collection, and clinic appointments with no-show reminders — open any system and try it yourself, exactly as your customer will see it."');
+
+  // Same five-system count in the static lead text, the Our Work door
+  // description and the FAQ answer (all rendered copy).
+  html = html.replace('<p class="ch-lead reveal" data-i18n="pfLead">ثلاثة أنظمة حيّة بديمو كامل: منيو QR للطاولات، والطلب عبر واتساب، وحجوزات الصالون والحلاقة — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك.</p>',
+    '<p class="ch-lead reveal" data-i18n="pfLead">خمسة أنظمة حيّة بديمو كامل: الطلب عبر واتساب — ومنيو QR للطاولات مدمج فيه — وحجوزات الصالون والحلاقة، وموقع أعمال بسيط، ومتابعة الفواتير وتحصيلها، ومواعيد العيادات وتذكير عدم الحضور — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك.</p>');
+  html = html.replace('doorWorkD:"ثلاثة أنظمة حيّة تفتحها وتجرّبها بنفسك الآن."', 'doorWorkD:"خمسة أنظمة حيّة تفتحها وتجرّبها بنفسك الآن."');
+  html = html.replace('doorWorkD:"Three live systems to open and try yourself."', 'doorWorkD:"Five live systems to open and try yourself."');
+  html = html.replace('data-i18n="doorWorkD">ثلاثة أنظمة حيّة تفتحها وتجرّبها بنفسك الآن.', 'data-i18n="doorWorkD">خمسة أنظمة حيّة تفتحها وتجرّبها بنفسك الآن.');
+  html = html.replace('["ما المعروض في أعمالكم؟","ثلاثة أنظمة حيّة: منيو QR للمطاعم، ونظام الطلب عبر واتساب، وحجوزات صالون وحلاقة — كل نظام بديمو كامل تفتحه وتجرّبه بنفسك كما سيراه عميلك."]',
+    '["ما المعروض في أعمالكم؟","خمسة أنظمة حيّة: نظام الطلب عبر واتساب — ومنيو QR للطاولات مدمج فيه — وحجوزات صالون وحلاقة، وموقع أعمال بسيط، ومتابعة الفواتير وتحصيلها، ومواعيد العيادات وتذكير عدم الحضور — كل نظام بديمو كامل تفتحه وتجرّبه بنفسك كما سيراه عميلك."]');
+  html = html.replace('["What is shown in your work?","Three live systems: the QR menu for restaurants, the WhatsApp Ordering System, and Salon & Barber Booking — each with a full demo you open and try yourself, exactly as your customer will see it."]',
+    '["What is shown in your work?","Five live systems: WhatsApp Ordering — with the QR table menu built in — Salon and Barber Booking, a Simple Business Website, Invoice Follow-Up & Collection, and Clinic Appointments with No-Show Reminders — each with a full demo you open and try yourself, exactly as your customer will see it."]');
+
+  // Card 1 out of the portfolio (its demo URL stays live, unlisted).
+  html = html.replace(/<article class="pf-card flagship reveal">[\s\S]*?<\/article>/, '');
+
+  // Display numbers follow the new order: ordering 1, salon 2.
+  html = html.replace(/(<article class="pf-card flagship live2[\s\S]*?<span class="d-no">)2(<\/span>)/, '$11$2');
+  html = html.replace(/(<article class="pf-card flagship live3[\s\S]*?<span class="d-no">)3(<\/span>)/, '$12$2');
+
+  // Card 2 copy: the QR table menu is included inside the ordering system.
+  html = html.replace('pr2Tag:"نظام طلبات"', 'pr2Tag:"طلبات ومنيو QR"');
+  html = html.replace('pr2Tag:"Ordering system"', 'pr2Tag:"Ordering and QR Menu"');
+  html = html.replace('data-i18n="pr2Tag">نظام طلبات<', 'data-i18n="pr2Tag">طلبات ومنيو QR<');
+  html = html.replace('pr2D:"قائمة محلك وسلة الطلب وإتمام الشراء في رابط واحد ثنائي اللغة — كل طلب يصلك كاملاً على واتساب. دون تطبيق ودون عمولة."',
+    'pr2D:"نظام طلبات متكامل لمطعمك أو محلك — ومنيو QR للطاولات مدمج فيه: الضيف يمسح رمز الطاولة، يتصفّح المنيو بالصور، يبني طلبه ويرسله كاملًا إلى واتسابك. دون تطبيق ودون عمولة."');
+  html = html.replace('pr2D:"Your shop\'s menu, cart and checkout in one bilingual link — every order arrives complete on your WhatsApp. No app, no commission."',
+    'pr2D:"A complete ordering system for your restaurant or shop — with the QR table menu built in: the guest scans the table code, browses the menu with photos, builds the order and sends it complete to your WhatsApp. No app, no commission."');
+  html = html.replace('<p data-i18n="pr2D">قائمة محلك وسلة الطلب وإتمام الشراء في رابط واحد ثنائي اللغة — كل طلب يصلك كاملاً على واتساب. دون تطبيق ودون عمولة.',
+    '<p data-i18n="pr2D">نظام طلبات متكامل لمطعمك أو محلك — ومنيو QR للطاولات مدمج فيه: الضيف يمسح رمز الطاولة، يتصفّح المنيو بالصور، يبني طلبه ويرسله كاملًا إلى واتسابك. دون تطبيق ودون عمولة.');
+  html = html.replace('pr2F1:"قائمة ثنائية اللغة في رابط واحد"', 'pr2F1:"منيو QR للطاولات بصور الأطباق مدمج في النظام"');
+  html = html.replace('pr2F1:"A bilingual menu in one link"', 'pr2F1:"QR table menu with dish photos, built into the system"');
+  html = html.replace('<li data-i18n="pr2F1">قائمة ثنائية اللغة في رابط واحد', '<li data-i18n="pr2F1">منيو QR للطاولات بصور الأطباق مدمج في النظام');
+  html = html.replace('pr2F3:"الطلب كامل يصلك على واتساب"', 'pr2F3:"الطلب يصلك كاملًا على واتساب برقم الطاولة"');
+  html = html.replace('pr2F3:"Every order arrives complete on WhatsApp"', 'pr2F3:"Every order arrives complete on your WhatsApp, with its table number"');
+  html = html.replace('<li data-i18n="pr2F3">الطلب كامل يصلك على واتساب', '<li data-i18n="pr2F3">الطلب يصلك كاملًا على واتساب برقم الطاولة');
+
+  // Supporting Services: the social-management service is CLOSED
+  // entirely (owner 2026-12-25) — its row (campaigns & content,
+  // briefly retitled "Monthly social management") is removed from
+  // the section outright, in both languages. Logo & identity stays,
+  // framed as an add-on. Text only, no cards and no demo buttons.
+  html = html.replace(/<div class="row reveal"[^>]*>\s*<h3 data-i18n="ch3r2t">[\s\S]*?<\/div>/, '');
+  html = html.replace('ch3r3d:"علامة قوية ونظام هوية كامل — شعارنا الغني نفسه هو المعيار الذي نصمّم به."',
+    'ch3r3d:"علامة قوية ونظام هوية كامل يُضاف إلى نظامك وواجهتك — شعارنا الغني نفسه هو المعيار الذي نصمّم به."');
+  html = html.replace('ch3r3d:"A strong mark and a complete identity system — our own rich logo is the standard we design to."',
+    'ch3r3d:"A strong mark and a complete identity system, added to your system and your front — our own rich logo is the standard we design to."');
+  html = html.replace('<p data-i18n="ch3r3d">علامة قوية ونظام هوية كامل — شعارنا الغني نفسه هو المعيار الذي نصمّم به.',
+    '<p data-i18n="ch3r3d">علامة قوية ونظام هوية كامل يُضاف إلى نظامك وواجهتك — شعارنا الغني نفسه هو المعيار الذي نصمّم به.');
+
+  // New i18n keys for the three new cards, appended to both dicts.
+  html = html.replace('pr3T:"حجوزات صالون وحلاقة"',
+    'pr3T:"حجوزات صالون وحلاقة",prWebTag:"مواقع أعمال",prWebT:"موقع أعمال بسيط ومتكامل",prWebD:"موقع شركتك كاملًا كما سيراه عميلك: أقسام وخدمات وحجز استشارة يعمل فعليًا داخل الموقع — وتأتي معه صفحة هبوط ورابط بايو ضمن الباقة دون تكلفة إضافية.",prWebF1:"حجز استشارة يعمل داخل الموقع نفسه",prWebF2:"صفحة هبوط ورابط بايو مدمجة في الباقة",prWebF3:"عربي / إنجليزي كاملان بخط عربي فاخر",pfAskCtaW:"اطلب موقع عملك على واتساب",pfWebAlt:"مكتب حديث مضيء بأثاث أنيق وإطلالة مدينة",prInvTag:"متابعة وتحصيل",prInvT:"نظام متابعة وتحصيل الفواتير",prInvD:"نظام يتابع فواتيرك التي أصدرتها بنفسك ويرتّب تحصيلها: يسجّل كل فاتورة قائمة، ويوضح مين دفع ومين تأخّر، ويرسل تذكيرات واتساب متدرّجة مع روابط دفع حتى تُحصَّل — يسجّل الفواتير ويتابعها، ولا يصدرها.",prInvF1:"تذكيرات واتساب متدرجة: لطيفة ثم حازمة ثم أخيرة",prInvF2:"لوحة أعمار ديون ومتابعة لكل فاتورة",prInvF3:"تسجيل فواتيرك القائمة ومتابعتها حتى التحصيل الكامل",pfAskCtaI:"اطلب نظام الفواتير على واتساب",pfInvAlt:"آلة حاسبة ومستندات مالية على مكتب",prCliTag:"أنظمة عيادات",prCliT:"مواعيد العيادات وتذكير عدم الحضور",prCliD:"حجز مواعيد عيادتك في رابط واحد، مع تذكيرات واتساب قبل الموعد بأربع وعشرين ساعة وساعتين، وتأكيد أو إعادة جدولة بضغطة واحدة — مواعيد وتذكيرات فقط، وليس نظام ملفات طبية.",prCliF1:"تذكير واتساب قبل الموعد بـ ٢٤ ساعة وساعتين",prCliF2:"تأكيد أو إعادة جدولة من داخل الرسالة",prCliF3:"سجل مواعيد يومي لكل طبيب في العيادة",pfAskCtaC:"اطلب نظام مواعيد عيادتك على واتساب",pfCliAlt:"طبيب بسماعته في عيادة حديثة مضيئة"');
+  html = html.replace('pr3T:"Salon & Barber Booking"',
+    'pr3T:"Salon & Barber Booking",prWebTag:"Business Websites",prWebT:"Simple Business Website",prWebD:"The complete company website, exactly as your customer will see it: sections, services and a consultation booking that actually works inside the site — with a landing page and bio link included in the package at no extra cost.",prWebF1:"Consultation booking that works inside the site",prWebF2:"Landing page and bio link included in the package",prWebF3:"Fully Arabic / English with premium Arabic typography",pfAskCtaW:"Order your business website on WhatsApp",pfWebAlt:"A bright modern office with elegant furniture and a city view",prInvTag:"Invoice Collection",prInvT:"Invoice Follow-Up & Collection System",prInvD:"A system that follows up the invoices you already issued and organises their collection: it records every outstanding invoice, shows who paid and who is late, and sends stepped WhatsApp reminders with payment links until each one is collected. It records and chases invoices — it does not issue them.",prInvF1:"Stepped WhatsApp reminders: polite, firm, then final",prInvF2:"An ageing dashboard with tracking for every invoice",prInvF3:"Records your existing invoices and tracks them to full collection",pfAskCtaI:"Order the invoice system on WhatsApp",pfInvAlt:"Calculator and financial documents on a desk",prCliTag:"Clinic Systems",prCliT:"Clinic Appointments and No-Show Reminders",prCliD:"Your clinic appointment booking in one link, with WhatsApp reminders 24 hours and 2 hours before each visit and one-tap confirm or reschedule — appointments and reminders only, not a medical-records system.",prCliF1:"WhatsApp reminders 24 hours and 2 hours ahead",prCliF2:"Confirm or reschedule from inside the message",prCliF3:"A daily appointment book for every doctor",pfAskCtaC:"Order your clinic appointment system on WhatsApp",pfCliAlt:"A doctor with a stethoscope in a bright modern clinic"');
+
+  const cardWeb = `<article class="pf-card flagship live10 reveal">
           <div class="pf-media-link">
-            <span class="pf-media pf-photo img-shell" data-img-shell><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80" data-i18n-alt="pf4Alt" loading="lazy" alt="صالون أنيق بإضاءة دافئة" width="500" height="750" /><span class="img-fallback" data-i18n="imgFallback">تعذّر تحميل الصورة — لكن الشعار والعنوان أعلاه يقولان كل شيء.</span></span>
+            <span class="pf-media pf-photo img-shell" data-img-shell><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80" data-i18n-alt="pfWebAlt" loading="lazy" alt="مكتب حديث مضيء بأثاث أنيق وإطلالة مدينة" width="500" height="750" /><span class="img-fallback" data-i18n="imgFallback">تعذّر تحميل الصورة — لكن الشعار والعنوان أعلاه يقولان كل شيء.</span></span>
           </div>
           <div class="pf-body">
-            <span class="c-meta"><span class="d-no">4</span><span class="tag flagship-tag" data-i18n="pr4Tag">صفحة وروابط</span></span>
-            <h3 data-i18n="pr4T">صفحة هبوط ورابط بايو</h3>
-            <p data-i18n="pr4D">صفحة واحدة فاخرة تجمع كل روابطك وخدماتك وحجزك وواتساب في رابط واحد تكتبه في بايو إنستغرام — جرّبها كما سيراها عميلك.</p>
-            <ul><li data-i18n="pr4F1">كل روابطك وحجزك وواتساب في صفحة واحدة</li><li data-i18n="pr4F2">خدماتك بمددها ومعرض صورك</li><li data-i18n="pr4F3">عربي / إنجليزي وتُخصَّص باسم عملك وصورك</li></ul>
+            <span class="c-meta"><span class="d-no">3</span><span class="tag flagship-tag" data-i18n="prWebTag">مواقع أعمال</span></span>
+            <h3 data-i18n="prWebT">موقع أعمال بسيط ومتكامل</h3>
+            <p data-i18n="prWebD">موقع شركتك كاملًا كما سيراه عميلك: أقسام وخدمات وحجز استشارة يعمل فعليًا داخل الموقع — وتأتي معه صفحة هبوط ورابط بايو ضمن الباقة دون تكلفة إضافية.</p>
+            <ul><li data-i18n="prWebF1">حجز استشارة يعمل داخل الموقع نفسه</li><li data-i18n="prWebF2">صفحة هبوط ورابط بايو مدمجة في الباقة</li><li data-i18n="prWebF3">عربي / إنجليزي كاملان بخط عربي فاخر</li></ul>
             <span class="pf-actions">
-              <button type="button" class="open" data-demo-open="drexonyx-landing-bio-link-demo" data-demo-title="Landing Page &amp; Bio Link" data-demo-title-ar="صفحة هبوط ورابط بايو" data-demo-title-en="Landing Page &amp; Bio Link"><span data-i18n="demoTry">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7%20%D9%88%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%A8%D8%A7%D9%8A%D9%88%20%D9%84%D8%B9%D9%85%D9%84%D9%8A."><span data-i18n="pfAskCta4">اطلب صفحة هبوط عملك على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <button type="button" class="open" data-demo-open="drexonyx-simple-business-website-demo" data-demo-title="Simple Business Website" data-demo-title-ar="موقع أعمال بسيط ومتكامل" data-demo-title-en="Simple Business Website"><span data-i18n="demoTry">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A8%D8%B3%D9%8A%D8%B7%D9%8B%D8%A7%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A."><span data-i18n="pfAskCtaW">اطلب موقع عملك على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </span>
             <span class="pf-credit pf-credit-solo"><span data-i18n="pfCreditPre">الصورة مرخّصة من</span> <a href="https://unsplash.com">Unsplash</a></span>
           </div>
         </article>`;
-  html = html.replace(/(<article class="pf-card flagship live3[\s\S]*?<\/article>)/, '$1\n        ' + card4);
+  const cardInv = `<article class="pf-card flagship live12 reveal">
+          <div class="pf-media-link">
+            <span class="pf-media pf-photo img-shell" data-img-shell><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80" data-i18n-alt="pfInvAlt" loading="lazy" alt="آلة حاسبة ومستندات مالية على مكتب" width="500" height="750" /><span class="img-fallback" data-i18n="imgFallback">تعذّر تحميل الصورة — لكن الشعار والعنوان أعلاه يقولان كل شيء.</span></span>
+          </div>
+          <div class="pf-body">
+            <span class="c-meta"><span class="d-no">4</span><span class="tag flagship-tag" data-i18n="prInvTag">متابعة وتحصيل</span></span>
+            <h3 data-i18n="prInvT">نظام متابعة وتحصيل الفواتير</h3>
+            <p data-i18n="prInvD">نظام يتابع فواتيرك التي أصدرتها بنفسك ويرتّب تحصيلها: يسجّل كل فاتورة قائمة، ويوضح مين دفع ومين تأخّر، ويرسل تذكيرات واتساب متدرّجة مع روابط دفع حتى تُحصَّل — يسجّل الفواتير ويتابعها، ولا يصدرها.</p>
+            <ul><li data-i18n="prInvF1">تذكيرات واتساب متدرجة: لطيفة ثم حازمة ثم أخيرة</li><li data-i18n="prInvF2">لوحة أعمار ديون ومتابعة لكل فاتورة</li><li data-i18n="prInvF3">تسجيل فواتيرك القائمة ومتابعتها حتى التحصيل الكامل</li></ul>
+            <span class="pf-actions">
+              <button type="button" class="open" data-demo-open="drexonyx-invoice-collection-e-invoicing-readiness-demo" data-demo-title="Invoice Follow-Up &amp; Collection System" data-demo-title-ar="نظام متابعة وتحصيل الفواتير" data-demo-title-en="Invoice Follow-Up &amp; Collection System"><span data-i18n="demoTry">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9%20%D9%88%D8%AA%D8%AD%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A."><span data-i18n="pfAskCtaI">اطلب نظام الفواتير على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </span>
+            <span class="pf-credit pf-credit-solo"><span data-i18n="pfCreditPre">الصورة مرخّصة من</span> <a href="https://unsplash.com">Unsplash</a></span>
+          </div>
+        </article>`;
+  const cardCli = `<article class="pf-card flagship live13 reveal">
+          <div class="pf-media-link">
+            <span class="pf-media pf-photo img-shell" data-img-shell><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1000&q=80" data-i18n-alt="pfCliAlt" loading="lazy" alt="طبيب بسماعته في عيادة حديثة مضيئة" width="500" height="750" /><span class="img-fallback" data-i18n="imgFallback">تعذّر تحميل الصورة — لكن الشعار والعنوان أعلاه يقولان كل شيء.</span></span>
+          </div>
+          <div class="pf-body">
+            <span class="c-meta"><span class="d-no">5</span><span class="tag flagship-tag" data-i18n="prCliTag">أنظمة عيادات</span></span>
+            <h3 data-i18n="prCliT">مواعيد العيادات وتذكير عدم الحضور</h3>
+            <p data-i18n="prCliD">حجز مواعيد عيادتك في رابط واحد، مع تذكيرات واتساب قبل الموعد بأربع وعشرين ساعة وساعتين، وتأكيد أو إعادة جدولة بضغطة واحدة — مواعيد وتذكيرات فقط، وليس نظام ملفات طبية.</p>
+            <ul><li data-i18n="prCliF1">تذكير واتساب قبل الموعد بـ ٢٤ ساعة وساعتين</li><li data-i18n="prCliF2">تأكيد أو إعادة جدولة من داخل الرسالة</li><li data-i18n="prCliF3">سجل مواعيد يومي لكل طبيب في العيادة</li></ul>
+            <span class="pf-actions">
+              <button type="button" class="open" data-demo-open="drexonyx-clinic-appointments-no-show-reminders-demo" data-demo-title="Clinic Appointments &amp; No-Show Reminders" data-demo-title-ar="مواعيد العيادات وتذكير عدم الحضور" data-demo-title-en="Clinic Appointments &amp; No-Show Reminders"><span data-i18n="demoTry">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D9%88%D8%AA%D8%B0%D9%83%D9%8A%D8%B1%D8%A7%D8%AA%20%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%8A."><span data-i18n="pfAskCtaC">اطلب نظام مواعيد عيادتك على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </span>
+            <span class="pf-credit pf-credit-solo"><span data-i18n="pfCreditPre">الصورة مرخّصة من</span> <a href="https://unsplash.com">Unsplash</a></span>
+          </div>
+        </article>`;
+  html = html.replace(/(<article class="pf-card flagship live3[\s\S]*?<\/article>)/, '$1\n        ' + cardWeb + '\n        ' + cardInv + '\n        ' + cardCli);
+
+  // Card 2 credit: points at the original DREXONYX artwork (kept from
+  // the retired 4c block, which sat after this credit fix).
   html = html.replace('<span data-i18n="pfCreditPre">الصورة مرخّصة من</span> <a href="https://images.pexels.com/photos/5504603/pexels-photo-5504603.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600">Pexels</a>',
     '<span data-i18n="pfWaCreditPre">عمل بصري أصلي من</span> <a href="/assets/drexonyx-delivery-dubai.jpg">DREXONYX</a>');
-
-  // 4d) Product 6 live (2026-12-25): Campaign & Content Package.
-  //     Update the portfolio lead from four to five live systems,
-  //     enrich the parked pr6 i18n strings, and inject a live flagship
-  //     card after card 4. Slots 5 and 7-10 stay parked. No prices.
-  html = html.replace('pfLead:"أربعة أنظمة حيّة بديمو كامل: منيو QR للطاولات، والطلب عبر واتساب، وحجوزات الصالون والحلاقة، وصفحة هبوط ورابط بايو — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."',
-    'pfLead:"خمسة أنظمة حيّة بديمو كامل: منيو QR للطاولات، والطلب عبر واتساب، وحجوزات الصالون والحلاقة، وصفحة هبوط ورابط بايو، وحملة إعلانية وباقة محتوى — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."');
-  html = html.replace('pfLead:"Four live systems with full demos: the QR table menu, WhatsApp ordering, salon & barber booking, and a landing page & bio link — open any system and try it yourself, exactly as your customer will see it."',
-    'pfLead:"Five live systems with full demos: the QR table menu, WhatsApp ordering, salon & barber booking, a landing page & bio link, and a campaign & content package — open any system and try it yourself, exactly as your customer will see it."');
-  html = html.replace('pr6D:"ستشاهد صورًا رئيسية ومنشورات بهوية واحدة لعملك."',
-    'pr6D:"حملة محتوى كاملة لشهر كامل بهوية واحدة: منشورات وريلز بكابشن عربي وإنجليزي وخطة نشر بأوقات الذروة — شاهد نموذجًا حيًّا كما سيراه جمهورك.",pr6Tag:"حملة ومحتوى",pr6F1:"12 منشورًا وريلز شهريًا بهوية بصرية واحدة",pr6F2:"كابشن عربي وإنجليزي لكل منشور",pr6F3:"خطة نشر أسبوعية بأوقات الذروة 20:00",pfAskCta6:"اطلب حملة محتوى عملك على واتساب"');
-  html = html.replace('pr6D:"You will see key visuals and posts in one identity for your business."',
-    'pr6D:"A full month of content in one identity: posts and reels with Arabic and English captions and a peak-hour publishing plan — watch a live sample exactly as your audience will see it.",pr6Tag:"Campaign & Content",pr6F1:"12 posts & reels a month in one visual identity",pr6F2:"Arabic & English captions on every post",pr6F3:"Weekly publishing calendar at the 20:00 peak hour",pfAskCta6:"Order your content campaign on WhatsApp"');
-  const card6 = `<article class="pf-card flagship live6 reveal">
-          <div class="pf-media-link">
-            <span class="pf-media pf-photo img-shell" data-img-shell><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" data-i18n-alt="pf6Alt" loading="lazy" alt="فنجان قهوة مختصة بإضاءة دافئة في مقهى" width="500" height="750" /><span class="img-fallback" data-i18n="imgFallback">تعذّر تحميل الصورة — لكن الشعار والعنوان أعلاه يقولان كل شيء.</span></span>
-          </div>
-          <div class="pf-body">
-            <span class="c-meta"><span class="d-no">6</span><span class="tag flagship-tag" data-i18n="pr6Tag">حملة ومحتوى</span></span>
-            <h3 data-i18n="pr6T">حملة إعلانية ومحتوى</h3>
-            <p data-i18n="pr6D">حملة محتوى كاملة لشهر كامل بهوية واحدة: منشورات وريلز بكابشن عربي وإنجليزي وخطة نشر بأوقات الذروة — شاهد نموذجًا حيًّا كما سيراه جمهورك.</p>
-            <ul><li data-i18n="pr6F1">12 منشورًا وريلز شهريًا بهوية بصرية واحدة</li><li data-i18n="pr6F2">كابشن عربي وإنجليزي لكل منشور</li><li data-i18n="pr6F3">خطة نشر أسبوعية بأوقات الذروة 20:00</li></ul>
-            <span class="pf-actions">
-              <button type="button" class="open" data-demo-open="drexonyx-campaign-content-demo" data-demo-title="Campaign &amp; Content Package" data-demo-title-ar="حملة إعلانية وباقة محتوى" data-demo-title-en="Campaign &amp; Content Package"><span data-i18n="demoTry">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D9%85%D9%84%D8%A9%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9%20%D9%88%D8%A8%D8%A7%D9%82%D8%A9%20%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D9%84%D8%B9%D9%85%D9%84%D9%8A."><span data-i18n="pfAskCta6">اطلب حملة محتوى عملك على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </span>
-            <span class="pf-credit pf-credit-solo"><span data-i18n="pfCreditPre">الصورة مرخّصة من</span> <a href="https://unsplash.com">Unsplash</a></span>
-          </div>
-        </article>`;
-  html = html.replace(/(<article class="pf-card flagship live4[\s\S]*?<\/article>)/, '$1\n        ' + card6);
-
-  // 4e) Product 5 live (2026-12-25): Logo & Visual Identity.
-  //     Runs after 4d on purpose: card6 already sits after card4, so
-  //     injecting card5 directly after card4 lands it between cards
-  //     4 and 6, keeping the portfolio in number order 1-6.
-  //     Update the portfolio lead from five to six live systems and
-  //     enrich the parked pr5 i18n strings. Slot 7-10 stay parked.
-  //     No prices.
-  html = html.replace('pfLead:"خمسة أنظمة حيّة بديمو كامل: منيو QR للطاولات، والطلب عبر واتساب، وحجوزات الصالون والحلاقة، وصفحة هبوط ورابط بايو، وحملة إعلانية وباقة محتوى — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."',
-    'pfLead:"ستة أنظمة حيّة بديمو كامل: منيو QR للطاولات، والطلب عبر واتساب، وحجوزات الصالون والحلاقة، وصفحة هبوط ورابط بايو، وشعار وهوية بصرية، وحملة إعلانية وباقة محتوى — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."');
-  html = html.replace('pfLead:"Five live systems with full demos: the QR table menu, WhatsApp ordering, salon & barber booking, a landing page & bio link, and a campaign & content package — open any system and try it yourself, exactly as your customer will see it."',
-    'pfLead:"Six live systems with full demos: the QR table menu, WhatsApp ordering, salon & barber booking, a landing page & bio link, logo & visual identity, and a campaign & content package — open any system and try it yourself, exactly as your customer will see it."');
-  html = html.replace('pr5D:"ستشاهد اتجاهات شعار وهوية كاملة تُبنى لعلامتك."',
-    'pr5D:"هوية بصرية كاملة تُبنى لعلامتك: اتجاهات شعار تختار منها، وألوان وخطوط وتطبيقات على منتجاتك — شاهد نموذجًا حيًّا كاملًا كما ستستلمه.",pr5Tag:"هوية بصرية",pr5F1:"ثلاثة اتجاهات شعار تختار منها اتجاهك",pr5F2:"ألوان وخطوط عربية ولاتينية متكاملة",pr5F3:"تطبيقات الهوية على التغليف والسوشيال والمطبوعات",pfAskCta5:"اطلب شعار وهوية عملك على واتساب"');
-  html = html.replace('pr5D:"You will see logo directions and a complete identity built for your brand."',
-    'pr5D:"A complete visual identity built for your brand: logo directions to choose from, colours, typography and applications on your products — watch a full live sample exactly as you will receive it.",pr5Tag:"Visual Identity",pr5F1:"Three logo directions to choose your route",pr5F2:"A full colour palette with Arabic & Latin typography",pr5F3:"Identity applications on packaging, social and print",pfAskCta5:"Order your logo & identity on WhatsApp"');
-  const card5 = `<article class="pf-card flagship live5 reveal">
-          <div class="pf-media-link">
-            <span class="pf-media pf-photo img-shell" data-img-shell><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=80" data-i18n-alt="pf5Alt" loading="lazy" alt="زجاجة عطر فاخرة بإضاءة دافئة وظلال أنيقة" width="500" height="750" /><span class="img-fallback" data-i18n="imgFallback">تعذّر تحميل الصورة — لكن الشعار والعنوان أعلاه يقولان كل شيء.</span></span>
-          </div>
-          <div class="pf-body">
-            <span class="c-meta"><span class="d-no">5</span><span class="tag flagship-tag" data-i18n="pr5Tag">هوية بصرية</span></span>
-            <h3 data-i18n="pr5T">شعار وهوية بصرية</h3>
-            <p data-i18n="pr5D">هوية بصرية كاملة تُبنى لعلامتك: اتجاهات شعار تختار منها، وألوان وخطوط وتطبيقات على منتجاتك — شاهد نموذجًا حيًّا كاملًا كما ستستلمه.</p>
-            <ul><li data-i18n="pr5F1">ثلاثة اتجاهات شعار تختار منها اتجاهك</li><li data-i18n="pr5F2">ألوان وخطوط عربية ولاتينية متكاملة</li><li data-i18n="pr5F3">تطبيقات الهوية على التغليف والسوشيال والمطبوعات</li></ul>
-            <span class="pf-actions">
-              <button type="button" class="open" data-demo-open="drexonyx-logo-identity-demo" data-demo-title="Logo &amp; Visual Identity" data-demo-title-ar="شعار وهوية بصرية" data-demo-title-en="Logo &amp; Visual Identity"><span data-i18n="demoTry">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%B9%D8%A7%D8%B1%20%D9%88%D9%87%D9%88%D9%8A%D8%A9%20%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9%20%D9%84%D8%B9%D9%85%D9%84%D9%8A."><span data-i18n="pfAskCta5">اطلب شعار وهوية عملك على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </span>
-            <span class="pf-credit pf-credit-solo"><span data-i18n="pfCreditPre">الصورة مرخّصة من</span> <a href="https://unsplash.com">Unsplash</a></span>
-          </div>
-        </article>`;
-  html = html.replace(/(<article class="pf-card flagship live4[\s\S]*?<\/article>)/, '$1\n        ' + card5);
 
   // 5) Full-bleed hero fix. Every rule is inside min-width:1024px,
   //    so the approved mobile layout is literally untouched.
@@ -269,12 +343,12 @@ async function homeHtml() {
 .pf-card.flagship.live2 .pf-photo img{object-position:center 46%}
 .pf-card.flagship.live3 .open{color:#eecfe9;border-color:rgba(238,207,233,.55)}
 .pf-card.flagship.live3 .open:hover{background:#3b1d3a;border-color:#eecfe9;color:#f7eeda}
-.pf-card.flagship.live4 .open{color:#0a2148;border-color:rgba(198,161,91,.65)}
-.pf-card.flagship.live4 .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
-.pf-card.flagship.live6 .open{color:#0a2148;border-color:rgba(198,161,91,.65)}
-.pf-card.flagship.live6 .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
-.pf-card.flagship.live5 .open{color:#0a2148;border-color:rgba(198,161,91,.65)}
-.pf-card.flagship.live5 .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
+.pf-card.flagship.live10 .open{color:#0a2148;border-color:rgba(198,161,91,.65)}
+.pf-card.flagship.live10 .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
+.pf-card.flagship.live12 .open{color:#0a2148;border-color:rgba(198,161,91,.65)}
+.pf-card.flagship.live12 .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
+.pf-card.flagship.live13 .open{color:#0a2148;border-color:rgba(198,161,91,.65)}
+.pf-card.flagship.live13 .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
 </style>`;
   html = html.replace('</head>', desktopCss + '</head>');
 
@@ -392,6 +466,15 @@ export default {
           headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' }
         });
       }
+      const clientPath = CLIENT_DEMOS[u.pathname] || CLIENT_DEMOS[u.pathname + '/'];
+      if (clientPath) {
+        if (!u.pathname.endsWith('/')) return Response.redirect(u.origin + u.pathname + '/' + u.search, 301);
+        return new Response(await fetchText(clientPath), {
+          headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' }
+        });
+      }
+      const assetMatch = CLIENT_ASSET_RE.exec(u.pathname);
+      if (assetMatch) return clientAssetResponse(req, assetMatch[1], assetMatch[2]);
       return new Response('Not found', { status: 404 });
     } catch (e) {
       return new Response('Error: ' + e.message, { status: 502 });
