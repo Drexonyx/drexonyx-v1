@@ -484,6 +484,16 @@ export default {
       /* Bed-space native build: installable-app plumbing. The manifest and
          the service worker must be real served files (a data URI or an
          inlined blob cannot be installed from), with their true types. */
+      if (u.pathname === '/demo/bedspace-native/manifest-g.webmanifest') {
+        return new Response(await fetchText('demo/bedspace-native/manifest-g.webmanifest'), {
+          headers: { 'content-type': 'application/manifest+json; charset=utf-8', 'cache-control': 'public, max-age=300' }
+        });
+      }
+      if (u.pathname === '/demo/bedspace/manifest-g.webmanifest') {
+        return new Response(await fetchText('demo/bedspace/manifest-g.webmanifest'), {
+          headers: { 'content-type': 'application/manifest+json; charset=utf-8', 'cache-control': 'public, max-age=300' }
+        });
+      }
       if (u.pathname === '/demo/bedspace-native/manifest.webmanifest') {
         return new Response(await fetchText('demo/bedspace-native/manifest.webmanifest'), {
           headers: { 'content-type': 'application/manifest+json; charset=utf-8', 'cache-control': 'public, max-age=300' }
