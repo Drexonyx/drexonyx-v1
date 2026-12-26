@@ -88,7 +88,11 @@
         .site-head .logo{ height:50px; max-width:210px; }
         .head-titles{ flex:0 1 auto; width:100%; }
       }
-      .head-titles{ flex:1 1 220px; }
+      /* Row layout only: in the mobile column layout this basis would apply
+         vertically and inflate the header — the 220px belongs to width. */
+      @media (min-width:720px){
+        .head-titles{ flex:1 1 220px; }
+      }
       .app-title{
         margin:0; font-size:20px; line-height:1.5; font-weight:800; color:var(--navy);
         font-family:var(--font-head);
