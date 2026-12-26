@@ -25,21 +25,25 @@ const ASSET_MIME = {
 
 async function clientAssetResponse(req, slug, file) {
   const cache = caches.default;
-  const cacheKey = new Request('https://drexonyx.com/demo/' + slug + '/assets/' + file);
-  let res = await cache.match(cacheKey);
+  // v2 key: the v1 entries for unhashed files (the bedspace manifest) held
+  // pre-fix content under an immutable year-long TTL and could never refresh.
+  const cacheKey = new Request('https://drexonyx.com/demo/' + slug + '/assets/' + file + '?v=2');
+  const ext = file.split('.').pop().toLowerCase();
+  // Manifests are small and DO change: never pin them in the edge cache.
+  const cacheable = ext !== 'webmanifest';
+  let res = cacheable ? await cache.match(cacheKey) : null;
   if (!res) {
     const b64 = await fetchText('demo/' + slug + '/assets/' + file + '.b64');
     const bin = atob(b64.replace(/\s/g, ''));
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    const ext = file.split('.').pop().toLowerCase();
     res = new Response(bytes, {
       headers: {
         'content-type': ASSET_MIME[ext] || 'application/octet-stream',
-        'cache-control': 'public, max-age=31536000, immutable'
+        'cache-control': cacheable ? 'public, max-age=31536000, immutable' : 'public, max-age=300'
       }
     });
-    await cache.put(cacheKey, res.clone());
+    if (cacheable) await cache.put(cacheKey, res.clone());
   }
   return res;
 }
