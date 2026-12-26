@@ -25,9 +25,10 @@ const ASSET_MIME = {
 
 async function clientAssetResponse(req, slug, file) {
   const cache = caches.default;
-  // v2 key: the v1 entries for unhashed files (the bedspace manifest) held
-  // pre-fix content under an immutable year-long TTL and could never refresh.
-  const cacheKey = new Request('https://drexonyx.com/demo/' + slug + '/assets/' + file + '?v=2');
+  // v3 key: v2 entries hold the pre-refinement bedspace icons under an
+  // immutable year-long TTL. (v2 existed because v1 pinned the pre-fix
+  // bedspace manifest the same way.)
+  const cacheKey = new Request('https://drexonyx.com/demo/' + slug + '/assets/' + file + '?v=3');
   const ext = file.split('.').pop().toLowerCase();
   // Manifests are small and DO change: never pin them in the edge cache.
   const cacheable = ext !== 'webmanifest';
