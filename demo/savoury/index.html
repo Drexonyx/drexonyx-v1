@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Savoury Restaurant — Menu & WhatsApp Ordering</title>
+<style>
+:root{
+  color-scheme: light;
+  --emerald:#0B5D3B;
+  --emerald-deep:#084A2E;
+  --emerald-soft:#EAF3ED;
+  --gold:#B08A3C;
+  --gold-soft:#F3EAD3;
+  --ivory:#FAF6EE;
+  --paper:#FFFDF8;
+  --ink:#2B2620;
+  --muted:#7C7362;
+  --line:#E7DCC6;
+  --hdr:62px;
+  --toolbar:104px;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sans-ar:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ivory);color:var(--ink);
+  font-family:var(--sans);font-size:14px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+html[lang="ar"] body{font-family:var(--sans-ar)}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px;min-width:0}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:60;height:var(--hdr);
+  background:rgba(250,246,238,.96);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.hd-in{max-width:980px;margin:0 auto;padding:0 12px;height:100%;display:flex;align-items:center;gap:10px;min-width:0}
+.logo-tile{
+  flex:0 0 auto;width:88px;height:44px;background:#fff;border:1px solid var(--line);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:3px 6px;
+}
+.logo-tile img{max-height:100%;max-width:100%;object-fit:contain}
+.hd-name{min-width:0;flex:1 1 auto}
+.hd-name h1{
+  margin:0;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--emerald-deep);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.2px;
+}
+html[lang="ar"] .hd-name h1{font-family:var(--sans-ar);font-size:17px}
+.hd-name p{margin:0;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:480px){
+  .hd-in{gap:7px;padding:0 10px}
+  .logo-tile{width:62px;height:40px;padding:2px 4px}
+  .hd-name h1{font-size:15.5px}
+  html[lang="ar"] .hd-name h1{font-size:15px}
+  .hd-name p{font-size:10.5px}
+  .lang-btn{min-width:56px;padding:6px 9px;font-size:12px}
+  .cart-btn{width:42px;height:42px}
+}
+.lang-btn{
+  flex:0 0 auto;min-height:38px;min-width:64px;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--gold);background:var(--paper);color:var(--emerald-deep);
+  font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;justify-content:center;
+}
+.lang-btn .sep{color:var(--gold)}
+.lang-btn .off{opacity:.45;font-weight:500}
+.cart-btn{
+  flex:0 0 auto;position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--emerald);
+  background:var(--emerald);color:#fff;display:flex;align-items:center;justify-content:center;
+}
+.cart-btn svg{width:21px;height:21px}
+.cart-badge{
+  position:absolute;top:-7px;inset-inline-end:-7px;min-width:20px;height:20px;padding:0 5px;
+  border-radius:999px;background:var(--gold);color:#fff;font-size:11px;font-weight:700;
+  display:none;align-items:center;justify-content:center;border:2px solid var(--ivory);
+}
+.cart-badge.show{display:flex}
+
+/* ---------- Hero ---------- */
+.hero{padding:22px 0 6px}
+.hero-grid{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hero-text{flex:1 1 300px;min-width:0}
+.hero-kicker{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 8px}
+html[lang="ar"] .hero-kicker{letter-spacing:0;font-size:12px;text-transform:none}
+.hero-text h2{
+  margin:0 0 10px;font-family:var(--serif);font-size:22px;line-height:1.25;color:var(--emerald-deep);font-weight:700;
+}
+html[lang="ar"] .hero-text h2{font-family:var(--sans-ar);font-size:20px;line-height:1.5}
+.hero-sub{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.6}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:5px 12px;border-radius:999px;
+  background:var(--paper);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--emerald-deep);
+  text-decoration:none;
+}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);flex:0 0 auto}
+.badge.goldb{border-color:var(--gold);color:#7A5E22;background:var(--gold-soft)}
+.hero-fig{flex:0 1 340px;min-width:0;margin:0 auto;width:100%;max-width:400px}
+.hero-frame{
+  border-radius:170px 170px 20px 20px;padding:7px;background:var(--paper);
+  border:1px solid var(--gold);box-shadow:0 14px 34px rgba(11,93,59,.14);
+}
+.hero-frame img{width:100%;height:auto;border-radius:163px 163px 14px 14px;object-fit:cover;aspect-ratio:402/386}
+.hero-cap{margin:8px 0 0;text-align:center;font-size:11.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+html[lang="ar"] .hero-cap{font-family:var(--sans-ar);font-style:normal}
+
+/* ---------- Section titles ---------- */
+.sec-title{
+  display:flex;align-items:center;gap:12px;margin:26px 0 12px;min-width:0;
+}
+.sec-title h3{
+  margin:0;font-family:var(--serif);font-size:16px;color:var(--emerald-deep);font-weight:700;white-space:nowrap;
+}
+html[lang="ar"] .sec-title h3{font-family:var(--sans-ar);font-size:15px}
+.sec-title .rule{flex:1;height:1px;background:linear-gradient(to right,var(--gold),transparent);min-width:20px}
+html[dir="rtl"] .sec-title .rule{background:linear-gradient(to left,var(--gold),transparent)}
+
+/* ---------- Favourites ---------- */
+.fav-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:760px){.fav-grid{grid-template-columns:repeat(4,1fr)}}
+.fav-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;
+  display:flex;flex-direction:column;
+}
+.fav-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.fav-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.fav-name{font-weight:700;font-size:13.5px;color:var(--ink);line-height:1.35}
+.fav-price{font-size:12.5px;color:#8A6A24;font-weight:700}
+.fav-body .add-btn{margin-top:auto;align-self:flex-start}
+
+/* ---------- Buttons ---------- */
+.add-btn{
+  min-height:36px;padding:6px 16px;border-radius:999px;border:1px solid var(--emerald);
+  background:var(--emerald);color:#fff;font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.add-btn:active{background:var(--emerald-deep)}
+.stepper{
+  display:inline-flex;align-items:center;gap:2px;border:1px solid var(--emerald);border-radius:999px;
+  background:var(--paper);padding:2px;
+}
+.stepper button{
+  width:34px;height:34px;border:none;border-radius:50%;background:var(--emerald-soft);color:var(--emerald-deep);
+  font-size:17px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.stepper .qty{min-width:26px;text-align:center;font-weight:700;font-size:13.5px}
+.incart-note{font-size:11px;color:#8A6A24;font-weight:700}
+
+/* ---------- Toolbar ---------- */
+.toolbar{
+  position:sticky;top:var(--hdr);z-index:55;background:rgba(250,246,238,.97);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:10px 0 8px;margin-top:18px;
+}
+.search-row{display:flex;align-items:center;gap:8px;min-width:0}
+.search-box{
+  flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--paper);
+  border:1px solid var(--line);border-radius:999px;padding:0 14px;height:42px;
+}
+.search-box svg{width:16px;height:16px;flex:0 0 auto}
+.search-box input{
+  flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:14px;color:var(--ink);height:100%;
+}
+.search-clear{
+  display:none;border:none;background:var(--gold-soft);color:#7A5E22;border-radius:999px;
+  min-height:30px;padding:4px 12px;font-size:12px;font-weight:700;flex:0 0 auto;
+}
+.search-clear.show{display:block}
+.chips{
+  display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:600;white-space:nowrap;
+}
+.chip.active{background:var(--emerald);border-color:var(--emerald);color:#fff}
+
+/* ---------- Menu ---------- */
+.menu-sec{scroll-margin-top:calc(var(--hdr) + var(--toolbar) + 8px);padding-top:4px}
+.menu-sec > h3{
+  display:flex;align-items:center;gap:12px;margin:24px 0 6px;
+  font-family:var(--serif);font-size:16px;color:var(--emerald-deep);font-weight:700;min-width:0;
+}
+html[lang="ar"] .menu-sec > h3{font-family:var(--sans-ar);font-size:15px}
+.menu-sec > h3::after{content:"";flex:1;height:1px;background:linear-gradient(to right,var(--gold),transparent);min-width:20px}
+html[dir="rtl"] .menu-sec > h3::after{background:linear-gradient(to left,var(--gold),transparent)}
+.row{
+  display:flex;align-items:flex-start;gap:9px;padding:10px 0;border-bottom:1px solid #F0E8D5;min-width:0;
+}
+.num{
+  flex:0 0 auto;min-width:27px;height:20px;padding:0 5px;margin-top:1px;border:1px solid var(--gold);
+  border-radius:6px;color:#8A6A24;font-size:10.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;background:#FFFDF4;
+}
+.num.blank{border-color:transparent;background:transparent}
+.row-main{flex:1;min-width:0}
+.row-top{display:flex;align-items:baseline;min-width:0}
+.dish{font-weight:600;font-size:13.5px;color:var(--ink)}
+.leader{flex:1;min-width:14px;border-bottom:2px dotted #D9C89E;margin:0 7px 3px}
+.price{font-weight:700;font-size:13.5px;color:var(--emerald-deep);white-space:nowrap}
+.price .cur{font-size:10.5px;color:#8A6A24;font-weight:700}
+.desc{margin:2px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+.confirm-pill{
+  display:inline-block;padding:3px 10px;border-radius:999px;background:var(--gold-soft);
+  border:1px solid var(--gold);color:#7A5E22;font-size:11px;font-weight:700;white-space:nowrap;
+}
+.row-ctl{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.no-results{
+  display:none;text-align:center;color:var(--muted);padding:26px 10px;font-size:13.5px;
+}
+.no-results.show{display:block}
+
+/* ---------- Footer ---------- */
+footer{margin-top:38px;border-top:1px solid var(--line);background:var(--paper)}
+.ft-in{max-width:980px;margin:0 auto;padding:22px 16px calc(26px + max(env(safe-area-inset-bottom,0px),0px));text-align:center}
+.ft-name{font-family:var(--serif);font-size:17px;color:var(--emerald-deep);font-weight:700;margin:0 0 6px}
+html[lang="ar"] .ft-name{font-family:var(--sans-ar)}
+.ft-in p{margin:3px 0;font-size:12.5px;color:var(--muted)}
+.ft-in a{color:var(--emerald);font-weight:700;text-decoration:none}
+.credit{margin-top:14px;font-size:11px;color:#A79B83;letter-spacing:.6px}
+
+/* ---------- Floating cart bar ---------- */
+.cart-bar{
+  position:fixed;left:50%;transform:translateX(-50%) translateY(90px);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),0px));
+  z-index:70;width:min(94%,520px);background:var(--emerald);color:#fff;border:none;border-radius:999px;
+  min-height:52px;padding:8px 20px;display:none;align-items:center;justify-content:space-between;gap:10px;
+  font-size:14px;font-weight:700;box-shadow:0 12px 30px rgba(8,74,46,.35);transition:transform .25s ease;
+}
+.cart-bar.show{display:flex;transform:translateX(-50%) translateY(0)}
+.cart-bar .cb-total{font-weight:800}
+
+/* ---------- Overlays / drawer / sheet ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(38,32,20,.48);z-index:80;opacity:0;pointer-events:none;transition:opacity .22s ease;
+}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer,.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--paper);
+  border-radius:22px 22px 0 0;max-height:88vh;display:flex;flex-direction:column;
+  transform:translateY(105%);transition:transform .28s ease;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),0px);
+}
+.drawer.show,.sheet.show{transform:translateY(0)}
+@media(min-width:640px){
+  .drawer,.sheet{left:50%;right:auto;width:560px;transform:translate(-50%,105%)}
+  .drawer.show,.sheet.show{transform:translate(-50%,0)}
+}
+.d-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:16px 18px 10px;border-bottom:1px solid var(--line);flex:0 0 auto;
+}
+.d-head h3{margin:0;font-family:var(--serif);font-size:16px;color:var(--emerald-deep)}
+html[lang="ar"] .d-head h3{font-family:var(--sans-ar)}
+.x-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--ivory);
+  font-size:16px;color:var(--ink);flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+}
+.d-body{overflow-y:auto;padding:12px 18px;flex:1;min-height:0}
+.d-foot{flex:0 0 auto;padding:12px 18px 16px;border-top:1px solid var(--line);background:var(--paper)}
+.empty-msg{text-align:center;color:var(--muted);padding:26px 8px;font-size:13.5px}
+.cline{display:flex;gap:9px;padding:10px 0;border-bottom:1px solid #F0E8D5;align-items:flex-start;min-width:0}
+.cline-main{flex:1;min-width:0}
+.cline-name{font-weight:600;font-size:13.5px}
+.cline-var{font-size:11.5px;color:#8A6A24;font-weight:700}
+.cline-unit{font-size:11.5px;color:var(--muted)}
+.cline-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
+.cline-total{font-weight:800;font-size:13.5px;color:var(--emerald-deep)}
+.remove-btn{border:none;background:none;color:#B0562F;font-size:11.5px;font-weight:700;min-height:30px;padding:2px 4px}
+.seg{display:flex;background:var(--gold-soft);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;margin:4px 0 12px}
+.seg button{
+  flex:1;min-height:40px;border:none;border-radius:9px;background:transparent;font-size:13px;font-weight:700;color:#7A5E22;min-width:0;
+}
+.seg button.active{background:var(--emerald);color:#fff}
+.f-field{margin-bottom:10px}
+.f-field label{display:block;font-size:12px;font-weight:700;color:var(--emerald-deep);margin-bottom:4px}
+.f-field input,.f-field textarea{
+  width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  padding:9px 12px;font-size:14px;color:var(--ink);outline:none;
+}
+.f-field textarea{min-height:58px;resize:vertical}
+.f-field input:focus,.f-field textarea:focus{border-color:var(--gold)}
+.f-field input.err{border-color:#C4552B;background:#FDF3EC}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:4px}
+.total-row .t-lab{color:var(--muted);font-weight:600}
+.total-row .t-val{font-weight:800;font-size:16px;color:var(--emerald-deep)}
+.confirm-note{font-size:11.5px;color:#7A5E22;background:var(--gold-soft);border-radius:8px;padding:7px 10px;margin:8px 0}
+.wa-btn{
+  width:100%;min-height:52px;border:none;border-radius:14px;background:var(--emerald);color:#fff;
+  font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px;
+}
+.wa-btn:active{background:var(--emerald-deep)}
+.wa-btn svg{width:20px;height:20px;flex:0 0 auto}
+.wa-btn:disabled{opacity:.45;cursor:not-allowed}
+.opt-row{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:52px;padding:10px 14px;margin-bottom:9px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;font-size:14px;font-weight:600;color:var(--ink);text-align:start;
+}
+.opt-row .opt-price{font-weight:800;color:var(--emerald-deep);white-space:nowrap}
+.opt-row:active{border-color:var(--gold);background:var(--gold-soft)}
+.sheet-sub{font-size:12px;color:var(--muted);margin:0 18px 4px}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),0px));transform:translateX(-50%) translateY(16px);
+  z-index:120;background:var(--emerald-deep);color:#fff;font-size:13px;font-weight:700;
+  padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:all .22s ease;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-in">
+    <div class="logo-tile"><img src="assets/img-49cc1eedff.jpg" alt="Savoury Restaurant logo"></div>
+    <div class="hd-name">
+      <h1 data-t="restName">Savoury Restaurant</h1>
+      <p data-t="restLoc">Al Rigga • Deira • Dubai</p>
+    </div>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">
+      <span id="langEn">EN</span><span class="sep">|</span><span id="langAr">عربي</span>
+    </button>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="hero-kicker" data-t="kicker">Est. in the heart of Deira</p>
+        <h2 data-t="heroTitle">A Dubai institution of Indian &amp; Kerala flavour</h2>
+        <p class="hero-sub" data-t="heroSub">Indian • South Indian &amp; Kerala • North Indian • Indo-Chinese • Grills &amp; Charcoal • Broasted Chicken • Burgers • Fresh Juices</p>
+        <div class="hero-badges">
+          <span class="badge"><span class="dot"></span><span data-t="open24">Open 24 Hours</span></span>
+          <span class="badge" data-t="areaBadge">Al Rigga, Deira</span>
+          <a class="badge goldb" href="tel:+97142503607"><span data-t="callBadge">Call 04 250 3607</span></a>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <div class="hero-frame"><img src="assets/img-8051ad70df.jpg" alt="Grilled chicken served over fragrant biriyani rice at Savoury Restaurant"></div>
+        <figcaption class="hero-cap" data-t="heroCap">Charcoal-grilled chicken over biriyani rice</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- House favourites -->
+  <section>
+    <div class="sec-title"><h3 data-t="favTitle">House Favourites</h3><span class="rule"></span></div>
+    <div class="fav-grid" id="favGrid"></div>
+  </section>
+
+  <!-- Toolbar -->
+  <div class="toolbar" id="toolbar">
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7C7362" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" autocomplete="off">
+      </div>
+      <button class="search-clear" id="searchClear" type="button" data-t="clear">Clear</button>
+    </div>
+    <nav class="chips" id="chips" aria-label="Menu sections"></nav>
+  </div>
+
+  <!-- Menu -->
+  <div id="menuRoot"></div>
+  <p class="no-results" id="noResults" data-t="noResults">No dishes match your search.</p>
+</main>
+
+<footer>
+  <div class="ft-in">
+    <p class="ft-name" data-t="restName">Savoury Restaurant</p>
+    <p data-t="address">Ground Floor, Delmok Series Building, 131 Omar Bin Al Khattab St, Al Rigga, Deira, Dubai (near Day To Day Store)</p>
+    <p><span data-t="open24">Open 24 Hours</span> • <a href="tel:+97142503607" dir="ltr">+971 4 250 3607</a></p>
+    <p class="credit">Powered by DREXONYX</p>
+  </div>
+</footer>
+
+<!-- Floating cart bar -->
+<button class="cart-bar" id="cartBar" type="button">
+  <span id="cartBarText">View order</span>
+  <span class="cb-total" id="cartBarTotal"></span>
+</button>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Cart drawer -->
+<section class="drawer" id="cartDrawer" aria-hidden="true">
+  <div class="d-head">
+    <h3 data-t="yourOrder">Your Order</h3>
+    <button class="x-btn" id="cartClose" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="d-body">
+    <div id="cartLines"></div>
+    <div id="orderForm">
+      <div class="seg" id="typeSeg">
+        <button type="button" data-type="dinein" class="active" data-t="dineIn">Dine-in</button>
+        <button type="button" data-type="pickup" data-t="pickup">Pickup</button>
+        <button type="button" data-type="delivery" data-t="delivery">Delivery</button>
+      </div>
+      <div class="f-field" id="fieldTable">
+        <label for="inTable" data-t="tableNo">Table number</label>
+        <input id="inTable" type="text" inputmode="numeric" autocomplete="off">
+      </div>
+      <div id="deliveryFields" style="display:none">
+        <div class="f-field">
+          <label for="inName" data-t="yourName">Your name</label>
+          <input id="inName" type="text" autocomplete="name">
+        </div>
+        <div class="f-field">
+          <label for="inPhone" data-t="yourPhone">Phone number</label>
+          <input id="inPhone" type="tel" autocomplete="tel">
+        </div>
+        <div class="f-field">
+          <label for="inAddress" data-t="yourAddress">Delivery address</label>
+          <textarea id="inAddress" autocomplete="street-address"></textarea>
+        </div>
+      </div>
+      <div class="f-field">
+        <label for="inNotes" data-t="notes">Notes (optional)</label>
+        <textarea id="inNotes"></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="d-foot">
+    <div class="confirm-note" id="confirmNote" style="display:none" data-t="confirmNote">Items marked “price to confirm” are not included in the total — the restaurant will confirm their price.</div>
+    <div class="total-row"><span class="t-lab" data-t="total">Total</span><span class="t-val" id="cartTotal">AED 0.00</span></div>
+    <button class="wa-btn" id="waBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.84-.21-.41-.43-.36-.59-.37h-.5c-.17 0-.45.06-.68.31-.23.25-.88.86-.88 2.14 0 1.27.93 2.5 1.06 2.67.13.17 1.83 2.79 4.43 3.91.62.27 1.1.43 1.48.55.62.2 1.19.17 1.64.1.5-.07 1.53-.62 1.87-1.22.34-.6.34-1.11.24-1.22-.1-.11-.23-.17-.48-.3z"/></svg>
+      <span data-t="orderWA">Order on WhatsApp</span>
+    </button>
+  </div>
+</section>
+
+<!-- Variant sheet -->
+<section class="sheet" id="variantSheet" aria-hidden="true">
+  <div class="d-head">
+    <h3 id="sheetTitle"></h3>
+    <button class="x-btn" id="sheetClose" type="button" aria-label="Close">✕</button>
+  </div>
+  <p class="sheet-sub" data-t="chooseOpt">Choose an option</p>
+  <div class="d-body" id="sheetOptions"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var MENU = {"sections":[{"e":"Breakfast & Breads","a":"الفطور والخبز"},{"e":"Biriyani & Rice","a":"البرياني والأرز"},{"e":"Indian Veg. Curry","a":"كاري الخضار الهندي"},{"e":"Indian Chicken Curry","a":"كاري الدجاج الهندي"},{"e":"Mutton Special & Curry","a":"لحم الضأن الخاص والكاري"},{"e":"Beef Curry","a":"كاري اللحم البقري"},{"e":"Seafood Gravy","a":"المأكولات البحرية"},{"e":"Egg Gravy","a":"أطباق البيض"},{"e":"Chinese Starters","a":"المقبلات الصينية"},{"e":"Chinese Dry & Gravy","a":"الصيني جاف ومرق"},{"e":"Fried Rice","a":"الأرز المقلي"},{"e":"Noodles","a":"النودلز"},{"e":"Shawarma","a":"الشاورما"},{"e":"Soup Corner","a":"ركن الشوربات"},{"e":"Salad Corner","a":"ركن السلطات"},{"e":"Charcoal Varieties","a":"تشكيلة الفحم"},{"e":"Grilled Items","a":"المشويات"},{"e":"Broasted Chicken","a":"الدجاج البروستد"},{"e":"Poratta Sandwich","a":"ساندويتش باراتا"},{"e":"Tea & Coffee","a":"الشاي والقهوة"},{"e":"Plate Special Items","a":"أطباق خاصة"},{"e":"Fresh Burger","a":"البرجر الطازج"},{"e":"Club Sandwich","a":"كلوب ساندويتش"},{"e":"Fresh Juice","a":"عصائر طازجة"},{"e":"Healthy Juice & Sarbath","a":"عصائر صحية وسربات"},{"e":"Mojito Corner","a":"ركن الموهيتو"},{"e":"Special Juice","a":"عصائر خاصة"},{"e":"Milk Shakes","a":"ميلك شيك"}],"items":[{"n":1,"e":"Dosa Set","a":"دوسا سيت","s":0,"pt":"6.00","p":[6.0],"c":0},{"n":2,"e":"Ghee Roast","a":"سمن روست","s":0,"pt":"6.00","p":[6.0],"c":0},{"n":3,"e":"Onion Uthappam","a":"بصل أوثابام","s":0,"pt":"6.00","p":[6.0],"c":0},{"n":4,"e":"Onion Dosa","a":"دوسة بصل","s":0,"pt":"6.00","p":[6.0],"c":0},{"n":5,"e":"Onion Egg Dosa","a":"بصل بيض دوسا","s":0,"pt":"8.00","p":[8.0],"c":0},{"n":6,"e":"Keema Egg Dosa","a":"كيما بيض دوسا","s":0,"pt":"8.00","p":[8.0],"c":0},{"n":7,"e":"Egg Dosa","a":"دوسا بيض","s":0,"pt":"7.00","p":[7.0],"c":0},{"n":8,"e":"Poratta + Chana","a":"باراتا + شانا","s":0,"pt":"5.00","p":[5.0],"c":0},{"n":9,"e":"Poratta + Keema","a":"باراتا + كيما","s":0,"pt":"6.00","p":[6.0],"c":0},{"n":10,"e":"Ghee Poratta (1 Pc)","a":"سمن باراتا (١ قطعة)","s":0,"pt":"2.00","p":[2.0],"c":0},{"n":11,"e":"Plain Dosa","a":"دوسا عادية","s":0,"pt":"5.00","p":[5.0],"c":0},{"n":12,"e":"Chi. Curry + Poratta","a":"دجاج كاري + باراتا","s":0,"pt":"7.00","p":[7.0],"c":0},{"n":13,"e":"Beef + Poratta","a":"لحم بقري + باراتا","s":0,"pt":"8.00","p":[8.0],"c":0},{"n":14,"e":"Egg Curry / Roast + Poratta","a":"بيض كاري / روست + باراتا","s":0,"pt":"6.00","p":[6.0],"c":0},{"n":15,"e":"Poratta 1 Pc","a":"باراتا ١ قطعة","s":0,"pt":"1.00","p":[1.0],"c":0},{"n":16,"e":"Chappathi 1 Pc","a":"شاباتي ١ قطعة","s":0,"pt":"1.00","p":[1.0],"c":0},{"n":17,"e":"Half Fry W. Bread","a":"نصف مقلي مع خبز","s":0,"pt":"5.00","p":[5.0],"c":0},{"n":18,"e":"Poori Bhaji","a":"بوري باجي","s":0,"pt":"6.00","p":[6.0],"c":0},{"n":19,"e":"Idly Set","a":"إيدلي سيت","s":0,"pt":"6.00","p":[6.0],"c":0},{"n":20,"e":"Puttu + Kadala","a":"بوتو + كادالا","s":0,"pt":"7.00","p":[7.0],"c":0},{"n":21,"e":"Masala Dosa","a":"مسالا دوسا","s":0,"pt":"6.00","p":[6.0],"c":0},{"n":22,"e":"Sherry / Hammour Biriyani","a":"برياني شيري / هامور","s":1,"pt":"Seasonal Price","p":[],"c":1},{"n":23,"e":"Chicken Dum Biriyani","a":"برياني دجاج مسلوق","s":1,"pt":"15.00","p":[15.0],"c":0},{"n":24,"e":"Mutton Biriyani","a":"برياني لحم","s":1,"pt":"17.00","p":[17.0],"c":0},{"n":25,"e":"Chicken Fry Biriyani","a":"برياني دجاج مقلي","s":1,"pt":"15.50","p":[15.5],"c":0},{"n":26,"e":"Prawns Biriyani","a":"برياني روبيان","s":1,"pt":"17.50","p":[17.5],"c":0},{"n":27,"e":"Kebab / Tikka Biriyani","a":"كباب / تكا برياني","s":1,"pt":"17.50","p":[17.5],"c":0},{"n":28,"e":"Grill Chi. Biriyani (H / F)","a":"برياني دجاج مشوي (نصف / كامل)","s":1,"pt":"20/30","p":[20.0,30.0],"c":0,"v":["Half","Full"]},{"n":29,"e":"King Fish Biriyani","a":"كنعد برياني","s":1,"pt":"16.00","p":[16.0],"c":0},{"n":30,"e":"Beef Biriyani","a":"برياني لحم بقري","s":1,"pt":"16.00","p":[16.0],"c":0},{"n":31,"e":"Vegetable Biriyani","a":"برياني خضار","s":1,"pt":"13.00","p":[13.0],"c":0},{"n":32,"e":"Egg Biriyani","a":"بيض برياني","s":1,"pt":"13.00","p":[13.0],"c":0},{"n":33,"e":"Dal Kichadi","a":"دال كيتشادي","s":1,"pt":"11.00","p":[11.0],"c":0},{"n":34,"e":"Biriyani Rice","a":"أرز برياني","s":1,"pt":"8.00","p":[8.0],"c":0},{"n":35,"e":"White Rice","a":"أرز أبيض","s":1,"pt":"6.00","p":[6.0],"c":0},{"n":36,"e":"Jeera / Curd Rice","a":"جيرا / أرز بالروب","s":1,"pt":"12.00","p":[12.0],"c":0},{"n":37,"e":"Ghee Rice","a":"أرز سمن","s":1,"pt":"8.00","p":[8.0],"c":0},{"n":38,"e":"Chicken Wings Biriyani","a":"برياني أجنحة دجاج","s":1,"pt":"18.00","p":[18.0],"c":0},{"n":39,"e":"Chicken Pulao","a":"بولاو دجاج","s":1,"pt":"15.00","p":[15.0],"c":0},{"n":40,"e":"Veg. Pulao","a":"بولاو خضار","s":1,"pt":"13.50","p":[13.5],"c":0},{"n":41,"e":"Mutton Pulao","a":"لحم بولاو","s":1,"pt":"17.00","p":[17.0],"c":0},{"n":42,"e":"Cashewnut Pulao","a":"الكاجو بولاو","s":1,"pt":"15.00","p":[15.0],"c":0},{"n":43,"e":"Navaratan Pulao","a":"نافراتنا بولاو","s":1,"pt":"17.00","p":[17.0],"c":0},{"n":44,"e":"Charcoal Biriyani","a":"برياني دجاج على الفحم","s":1,"pt":"17/24","p":[17.0,24.0],"c":0,"v":["1 Pc","2 Pcs"]},{"n":45,"e":"Aloo Mutter","a":"ألو متر","s":2,"pt":"11.00","p":[11.0],"c":0},{"n":46,"e":"Aloo Palak","a":"ألو بالاك","s":2,"pt":"12.00","p":[12.0],"c":0},{"n":47,"e":"Veg. Korma","a":"كورما خضار","s":2,"pt":"11.00","p":[11.0],"c":0},{"n":48,"e":"Veg. Koftha","a":"كفتة خضار","s":2,"pt":"15.00","p":[15.0],"c":0},{"n":49,"e":"Chana Masala","a":"شانا مسالا","s":2,"pt":"8.00","p":[8.0],"c":0},{"n":50,"e":"Veg. Navratan Korma","a":"نافراتان كورما خضار","s":2,"pt":"15.00","p":[15.0],"c":0},{"n":51,"e":"Malai / Paneer Kofta","a":"ملاي / بانير كفتة","s":2,"pt":"15/16","p":[15.0,16.0],"c":0,"v":["Malai Kofta","Paneer Kofta"]},{"n":52,"e":"Dal Fry / Jeera Tadka","a":"دال مقلي / جيرا تادكا","s":2,"pt":"8.00","p":[8.0],"c":0},{"n":53,"e":"Aloo Gobi","a":"ألو جوبي","s":2,"pt":"10.50","p":[10.5],"c":0},{"n":54,"e":"Veg. Kadai","a":"كداي خضار","s":2,"pt":"10.00","p":[10.0],"c":0},{"n":55,"e":"Mushroom Masala","a":"مسروم مسالا","s":2,"pt":"14.00","p":[14.0],"c":0},{"n":56,"e":"Aloo Mutter Masala","a":"ألو موتر مسالا","s":2,"pt":"12.00","p":[12.0],"c":0},{"n":57,"e":"Aloo Jeera Dry","a":"ألو جيرا جاف","s":2,"pt":"11.00","p":[11.0],"c":0},{"n":58,"e":"Paneer Majestic","a":"بانير ماجستيك","s":2,"pt":"16.00","p":[16.0],"c":0},{"n":59,"e":"Paneer Methi Chaman","a":"بانير ميثي شامان","s":2,"pt":"15.00","p":[15.0],"c":0},{"n":60,"e":"Paneer Chatpata","a":"بانير تشاتباتا","s":2,"pt":"16.00","p":[16.0],"c":0},{"n":61,"e":"Paneer Bhurji","a":"بانير بورجي","s":2,"pt":"14.00","p":[14.0],"c":0},{"n":62,"e":"Paneer Shahi Korma","a":"بانير شاهي كورما","s":2,"pt":"14.50","p":[14.5],"c":0},{"n":63,"e":"Paneer Kadai Masala","a":"بانير كاداي مسالا","s":2,"pt":"14.00","p":[14.0],"c":0},{"n":64,"e":"Paneer Mutter Masala","a":"بانير موتر مسالا","s":2,"pt":"14.00","p":[14.0],"c":0},{"n":65,"e":"Paneer Butter Masala","a":"زبدة بانير مسالا","s":2,"pt":"14.00","p":[14.0],"c":0},{"n":66,"e":"Palak Dal","a":"بالاك دال","s":2,"pt":"10.00","p":[10.0],"c":0},{"n":67,"e":"Dal Makhni","a":"دال مخني","s":2,"pt":"10.00","p":[10.0],"c":0},{"n":68,"e":"Tomato Dal","a":"دال طماطم","s":2,"pt":"10.00","p":[10.0],"c":0},{"n":69,"e":"Paneer Tikka Masala","a":"بانير تكا مسالا","s":2,"pt":"15.00","p":[15.0],"c":0},{"n":70,"e":"Gobi 65","a":"جوبي ٦٥","s":2,"pt":"13.50","p":[13.5],"c":0},{"n":71,"e":"Palak Paneer","a":"بالاك بانير","s":2,"pt":"14.50","p":[14.5],"c":0},{"n":72,"e":"Mix Veg Curry","a":"خضار كاري مشكل","s":2,"pt":"9.00","p":[9.0],"c":0},{"n":73,"e":"Chicken Chukka","a":"دجاج تشوكا","s":3,"pt":"12.00","p":[12.0],"c":0},{"n":74,"e":"Chicken 65","a":"دجاج ٦٥","s":3,"pt":"16.00","p":[16.0],"c":0},{"n":75,"e":"Chicken Fry","a":"دجاج مقلي","s":3,"pt":"10.00","p":[10.0],"c":0},{"n":76,"e":"Chicken Palak Mirchi","a":"دجاج بالاك ميرشي","s":3,"pt":"14.50","p":[14.5],"c":0},{"n":77,"e":"Methi Chicken","a":"دجاج ميثي","s":3,"pt":"12.50","p":[12.5],"c":0},{"n":78,"e":"Chicken Masala","a":"دجاج مسالا","s":3,"pt":"11.00","p":[11.0],"c":0},{"n":79,"e":"Chicken Kuruma","a":"دجاج كوروما","s":3,"pt":"13.00","p":[13.0],"c":0},{"n":80,"e":"Chicken Chettinad","a":"تشيتيناد دجاج","s":3,"pt":"14.00","p":[14.0],"c":0},{"n":81,"e":"Chi. Pepper Masala","a":"دجاج فلفل مسالا","s":3,"pt":"14.50","p":[14.5],"c":0},{"n":82,"e":"Chicken Rogan Josh","a":"دجاج روجان جوش","s":3,"pt":"15.50","p":[15.5],"c":0},{"n":83,"e":"Butter Chicken","a":"دجاج بالزبدة","s":3,"pt":"16.50","p":[16.5],"c":0},{"n":84,"e":"Chicken Tikka Masala","a":"دجاج تكا مسالا","s":3,"pt":"15.50","p":[15.5],"c":0},{"n":85,"e":"Chicken Shahi Korma","a":"دجاج شاهي كورما","s":3,"pt":"14.50","p":[14.5],"c":0},{"n":86,"e":"Chicken Bharta","a":"بارتا دجاج","s":3,"pt":"12.00","p":[12.0],"c":0},{"n":87,"e":"Chicken Dopiaza","a":"دجاج دوبيازا","s":3,"pt":"14.50","p":[14.5],"c":0},{"n":88,"e":"Chicken Mughlai","a":"دجاج موغلاي","s":3,"pt":"15.00","p":[15.0],"c":0},{"n":89,"e":"Chicken Kolhapuri","a":"دجاج كولهابوري","s":3,"pt":"15.00","p":[15.0],"c":0},{"n":90,"e":"Savoury Sp. Chicken","a":"سافوري دجاج خاص","s":3,"pt":"15.00","p":[15.0],"c":0},{"n":91,"e":"Chicken Nilgiri","a":"دجاج نيلجيري","s":3,"pt":"13.50","p":[13.5],"c":0},{"n":92,"e":"Chicken Guldasta","a":"دجاج جولداستا","s":3,"pt":"17.50","p":[17.5],"c":0},{"n":93,"e":"Chicken Chatpatta","a":"دجاج تشاتباتا","s":3,"pt":"14.50","p":[14.5],"c":0},{"n":94,"e":"Chicken Hyderabadi","a":"دجاج حيدر آباد","s":3,"pt":"13.00","p":[13.0],"c":0},{"n":95,"e":"Chicken Curry","a":"دجاج كاري","s":3,"pt":"10.00","p":[10.0],"c":0},{"n":96,"e":"Butter Chicken Boneless","a":"دجاج بالزبدة بدون عظم","s":3,"pt":"17.00","p":[17.0],"c":0},{"n":97,"e":"Chicken Dry Fry","a":"دجاج جاف مقلي","s":3,"pt":"14.00","p":[14.0],"c":0},{"n":98,"e":"Chicken Kadai","a":"دجاج كداي","s":3,"pt":"13.00","p":[13.0],"c":0},{"n":99,"e":"Mutton Pepper Masala","a":"لحم فلفل مسالا","s":4,"pt":"16.00","p":[16.0],"c":0},{"n":100,"e":"Mutton Masala","a":"لحم مسالا","s":4,"pt":"15.50","p":[15.5],"c":0},{"n":101,"e":"Mutton Kuruma","a":"لحم كوروما","s":4,"pt":"15.00","p":[15.0],"c":0},{"n":102,"e":"Mutton Mughlai","a":"لحم موغلاي","s":4,"pt":"15.50","p":[15.5],"c":0},{"n":103,"e":"Mutton Curry","a":"لحم بالكاري","s":4,"pt":"15.00","p":[15.0],"c":0},{"n":104,"e":"Mutton Chettinad","a":"لحم تشيتيناد","s":4,"pt":"17.00","p":[17.0],"c":0},{"n":105,"e":"Mutton Rogan Josh","a":"لحم روغان جوش","s":4,"pt":"18.00","p":[18.0],"c":0},{"n":106,"e":"Mutton Pepper Fry","a":"لحم فلفل مقلي","s":4,"pt":"17.50","p":[17.5],"c":0},{"n":107,"e":"Mutton Bhuna Gosht","a":"لحم بهونا جوشت","s":4,"pt":"18.00","p":[18.0],"c":0},{"n":119,"e":"Mutton Kadai","a":"لحم كداي","s":4,"pt":"15.50","p":[15.5],"c":0},{"n":108,"e":"Beef Masala","a":"لحم بقري مسالا","s":5,"pt":"14.50","p":[14.5],"c":0},{"n":109,"e":"Beef Fry","a":"لحم بقري مقلي","s":5,"pt":"13.00","p":[13.0],"c":0},{"n":110,"e":"Beef Kerala Masala","a":"لحم بقري كيرلا مسالا","s":5,"pt":"13.00","p":[13.0],"c":0},{"n":111,"e":"Beef Coconut Fry","a":"لحم بقري وجوز الهند مقلي","s":5,"pt":"13.50","p":[13.5],"c":0},{"n":120,"e":"Beef Curry","a":"لحم بقري كاري","s":5,"pt":"13.50","p":[13.5],"c":0},{"n":112,"e":"Fish Curry","a":"سمك كاري","s":6,"pt":"11.00","p":[11.0],"c":0},{"n":113,"e":"Fish Masala","a":"سمك مسالا","s":6,"pt":"11.50","p":[11.5],"c":0},{"n":114,"e":"South Indian Fish Curry","a":"سمك كاري الهندي جنوبي","s":6,"pt":"11.00","p":[11.0],"c":0},{"n":115,"e":"Prawns Pepper Masala","a":"روبيان فلفل مسالا","s":6,"pt":"18.50","p":[18.5],"c":0},{"n":116,"e":"Prawns Dry Fry","a":"روبيان جاف مقلي","s":6,"pt":"18.00","p":[18.0],"c":0},{"n":117,"e":"Sherry Fry","a":"شيري مقلي","s":6,"pt":"ASP","p":[],"c":1},{"n":118,"e":"King Fish Fry (1 Pcs / 2 Pcs)","a":"كنعد مقلي (١ قطعة / ٢ قطعة)","s":6,"pt":"10/20","p":[10.0,20.0],"c":0,"v":["1 Pc","2 Pcs"]},{"n":121,"e":"Prawns Masala","a":"روبيان مسالا","s":6,"pt":"17.50","p":[17.5],"c":0},{"n":122,"e":"Egg Curry / Roast","a":"بيض كاري / روست","s":7,"pt":"9.00","p":[9.0],"c":0},{"n":123,"e":"Egg Masala","a":"بيض مسالا","s":7,"pt":"9.00","p":[9.0],"c":0},{"n":124,"e":"Egg Bhurji","a":"بيض بورجي","s":7,"pt":"7.00","p":[7.0],"c":0},{"n":125,"e":"Egg Omelette (Double)","a":"أمليت بيض (دبل)","s":7,"pt":"5.00","p":[5.0],"c":0},{"n":126,"e":"Egg Half Fry","a":"بيضة نصف مقلية","s":7,"pt":"3.00","p":[3.0],"c":0},{"n":127,"e":"Dragon Prawns","a":"روبيان دراجون","s":8,"pt":"24.00","p":[24.0],"c":0},{"n":128,"e":"Chicken Manchurian (Dry / Gravy)","a":"دجاج منشوريان (جاف / مرق)","s":8,"pt":"16.00","p":[16.0],"c":0},{"n":129,"e":"Prawns 65","a":"روبيان ٦٥","s":8,"pt":"20.00","p":[20.0],"c":0},{"n":130,"e":"Chilli Paneer (Dry / Gravy)","a":"بانير تشيلي (جاف / مرق)","s":8,"pt":"16.00","p":[16.0],"c":0},{"n":147,"e":"Gobi Manchurian (Dry / Gravy)","a":"جوبي منشوريا (جاف / مرق)","s":8,"pt":"14.00","p":[14.0],"c":0},{"n":148,"e":"Prawns Manchurian (Dry / Gravy)","a":"روبيان منشوريا (جاف / مرق)","s":8,"pt":"17.50","p":[17.5],"c":0},{"n":131,"e":"Chilli Chicken (Dry / Gravy)","a":"دجاج تشيلي (جاف / مرق)","s":9,"pt":"16.00","p":[16.0],"c":0},{"n":132,"e":"Chicken Garlic (Dry / Gravy)","a":"دجاج ثوم (جاف / مرق)","s":9,"pt":"16.00","p":[16.0],"c":0},{"n":133,"e":"Chicken Majestic","a":"دجاج ماجستيك","s":9,"pt":"16.00","p":[16.0],"c":0},{"n":134,"e":"Chicken 555","a":"دجاج ٥٥٥","s":9,"pt":"16.00","p":[16.0],"c":0},{"n":135,"e":"Dragon Chicken","a":"دجاج دراجون","s":9,"pt":"16.00","p":[16.0],"c":0},{"n":136,"e":"Lemon Chicken","a":"دجاج ليمون","s":9,"pt":"15.00","p":[15.0],"c":0},{"n":137,"e":"Ginger Chi. (Dry / Gravy)","a":"دجاج زنجبيل (جاف / مرق)","s":9,"pt":"16.00","p":[16.0],"c":0},{"n":138,"e":"Chi. Schezwan (Dry / Gravy)","a":"دجاج شيزوان (جاف / مرق)","s":9,"pt":"16.00","p":[16.0],"c":0},{"n":139,"e":"Mushroom Manchurian (Dry / Gravy)","a":"مشروم منشوريا (جاف / مرق)","s":9,"pt":"16.00","p":[16.0],"c":0},{"n":140,"e":"Chilly Paneer Dry (Dry / Gravy)","a":"تشيلي بانير جاف (جاف / مرق)","s":9,"pt":"16.00","p":[16.0],"c":0},{"n":141,"e":"Chilly Gobi (Dry / Gravy)","a":"جوبي تشيلي (جاف / مرق)","s":9,"pt":"14.00","p":[14.0],"c":0},{"n":142,"e":"Chilly Mushroom (Dry / Gravy)","a":"مشروم تشيلي (جاف / مرق)","s":9,"pt":"14.00","p":[14.0],"c":0},{"n":143,"e":"Paneer Manchurian (Dry / Gravy)","a":"بانير منشوريا (جاف / مرق)","s":9,"pt":"16.00","p":[16.0],"c":0},{"n":144,"e":"Veg. Schezwan (Dry / Gravy)","a":"شيزوان خضار (جاف / مرق)","s":9,"pt":"15.00","p":[15.0],"c":0},{"n":145,"e":"Ginger Prawns (Dry / Gravy)","a":"روبيان زنجبيل (جاف / مرق)","s":9,"pt":"17.50","p":[17.5],"c":0},{"n":146,"e":"Garlic Prawns (Dry / Gravy)","a":"روبيان ثوم (جاف / مرق)","s":9,"pt":"17.50","p":[17.5],"c":0},{"n":149,"e":"Mix Fried Rice","a":"أرز مقلي مشكل","s":10,"pt":"18.00","p":[18.0],"c":0},{"n":150,"e":"Prawns Fried Rice","a":"أرز مقلي روبيان","s":10,"pt":"18.00","p":[18.0],"c":0},{"n":151,"e":"Chi. Schezwan Fried Rice","a":"أرز مقلي دجاج شيزوان","s":10,"pt":"15.50","p":[15.5],"c":0},{"n":152,"e":"Chicken Fried Rice","a":"أرز مقلي دجاج","s":10,"pt":"15.00","p":[15.0],"c":0},{"n":153,"e":"Veg. Fried Rice","a":"أرز مقلي خضار","s":10,"pt":"13.50","p":[13.5],"c":0},{"n":154,"e":"Egg Fried Rice","a":"أرز مقلي بيض","s":10,"pt":"14.50","p":[14.5],"c":0},{"n":155,"e":"Beef Fried Rice","a":"أرز مقلي لحم بقري","s":10,"pt":"15.50","p":[15.5],"c":0},{"n":156,"e":"Mushroom Fried Rice","a":"أرز مقلي مشروم","s":10,"pt":"17.50","p":[17.5],"c":0},{"n":157,"e":"Veg. Schezwan Fried Rice","a":"أرز مقلي شيزوان خضار","s":10,"pt":"14.50","p":[14.5],"c":0},{"n":158,"e":"Paneer Fried Rice","a":"أرز مقلي بانير","s":10,"pt":"17.00","p":[17.0],"c":0},{"n":159,"e":"Paneer Schezwan","a":"بانير شيزوان","s":10,"pt":"18.50","p":[18.5],"c":0},{"n":160,"e":"Mutton Fried Rice","a":"أرز مقلي لحم","s":10,"pt":"18.00","p":[18.0],"c":0},{"n":161,"e":"Chi. Singapore Fried Rice","a":"أرز مقلي دجاج سنغافورة","s":10,"pt":"15.50","p":[15.5],"c":0},{"n":162,"e":"Mix Schezwan Fried Rice","a":"أرز مقلي مشكل شيزوان","s":10,"pt":"18.50","p":[18.5],"c":0},{"n":163,"e":"Mutton Fried Rice","a":"أرز مقلي لحم","s":10,"pt":"16.00","p":[16.0],"c":0},{"n":164,"e":"Mutton Schezwan Fried Rice","a":"أرز مقلي لحم شيزوان","s":10,"pt":"17.00","p":[17.0],"c":0},{"n":165,"e":"Chi. / Beef Manchurian Fried Rice","a":"أرز مقلي منشوريا دجاج / لحم بقري","s":10,"pt":"18.50","p":[18.5],"c":0},{"n":166,"e":"Triple Schezwan Fried Rice","a":"أرز مقلي شيزوان تريبل","s":10,"pt":"17.50/19.50","p":[17.5,19.5],"c":0,"v":["Veg","Chi. Beef"]},{"n":167,"e":"Chi. / Beef Manchurian Noodles","a":"معكرونة منشوريا دجاج / لحم بقري","s":11,"pt":"18.50","p":[18.5],"c":0},{"n":168,"e":"Chi. / Beef Tripple Noodles","a":"معكرونة دجاج / لحم بقري تريبل","s":11,"pt":"19.50","p":[19.5],"c":0},{"n":169,"e":"Chicken Noodles","a":"معكرونة دجاج","s":11,"pt":"15.50","p":[15.5],"c":0},{"n":170,"e":"Beef Noodles","a":"معكرونة لحم بقري","s":11,"pt":"17.00","p":[17.0],"c":0},{"n":171,"e":"Egg Noodles","a":"معكرونة بيض","s":11,"pt":"14.00","p":[14.0],"c":0},{"n":172,"e":"Mutton Noodles","a":"معكرونة لحم","s":11,"pt":"18.50","p":[18.5],"c":0},{"n":173,"e":"Prawns Noodles","a":"معكرونة روبيان","s":11,"pt":"18.00","p":[18.0],"c":0},{"n":174,"e":"Chi. Hakka Noodles","a":"معكرونة دجاج هاكا","s":11,"pt":"15.50","p":[15.5],"c":0},{"n":175,"e":"Chi. Singapore Noodles","a":"معكرونة سنغافورة دجاج","s":11,"pt":"16.50","p":[16.5],"c":0},{"n":176,"e":"Egg Schezwan Noodles","a":"معكرونة بيض شيزوان","s":11,"pt":"15.00","p":[15.0],"c":0},{"n":177,"e":"Prawns Schezwan Noodles","a":"معكرونة روبيان شيزوان","s":11,"pt":"19.00","p":[19.0],"c":0},{"n":178,"e":"Veg. Noodles","a":"معكرونة خضار","s":11,"pt":"14.00","p":[14.0],"c":0},{"n":179,"e":"Veg. Hakka Noodles","a":"معكرونة هاكا خضار","s":11,"pt":"14.50","p":[14.5],"c":0},{"n":180,"e":"Veg. Schezwan Noodles","a":"معكرونة خضار شيزوان","s":11,"pt":"14.50","p":[14.5],"c":0},{"n":181,"e":"Mushroom Noodles","a":"معكرونة مشروم","s":11,"pt":"17.00","p":[17.0],"c":0},{"n":182,"e":"Mix Noodles","a":"معكرونة مشكل","s":11,"pt":"18.00","p":[18.0],"c":0},{"n":183,"e":"Chi. Schezwan Noodles","a":"معكرونة شيزوان دجاج","s":11,"pt":"16.00","p":[16.0],"c":0},{"n":184,"e":"Chicken / Mexican","a":"شاورما دجاج / مكسيكي","s":12,"pt":"6.00","p":[6.0],"c":0},{"n":185,"e":"Big Shawarma (Spicy / Normal)","a":"شاورما كبيرة (حار / عادية)","s":12,"pt":"11.00","p":[11.0],"c":0},{"n":186,"e":"Shawarma W. Cheese","a":"شاورما مع جبن","s":12,"pt":"7.50","p":[7.5],"c":0},{"n":187,"e":"Shawarma W. White Rice","a":"شاورما مع أرز أبيض","s":12,"pt":"13.50","p":[13.5],"c":0},{"n":188,"e":"Arabic Shawarma","a":"شاورما عربية","s":12,"pt":"16.50","p":[16.5],"c":0},{"n":189,"e":"Shawarma Plate","a":"صحن شاورما","s":12,"pt":"22.50","p":[22.5],"c":0},{"n":190,"e":"Big Shawarma W. Cheese","a":"شاورما كبيرة جبن","s":12,"pt":"12.50","p":[12.5],"c":0},{"n":191,"e":"Prawns Soup","a":"شوربة روبيان","s":13,"pt":"14.00","p":[14.0],"c":0},{"n":192,"e":"Chicken Manchow Soup","a":"شوربة دجاج مانشو","s":13,"pt":"11.00","p":[11.0],"c":0},{"n":193,"e":"Mutton Soup","a":"شوربة لحم","s":13,"pt":"10.00","p":[10.0],"c":0},{"n":194,"e":"Sweet Corn Veg. Soup","a":"شوربة خضار ذرة حلوة","s":13,"pt":"10.00","p":[10.0],"c":0},{"n":195,"e":"Cream of Tomato Soup","a":"شوربة كريمة طماطم","s":13,"pt":"10.00","p":[10.0],"c":0},{"n":196,"e":"Veg. Clear Soup","a":"شوربة خضار صافية","s":13,"pt":"10.00","p":[10.0],"c":0},{"n":197,"e":"Veg. Hot & Sour Soup","a":"شوربة خضار حارة وحامضة","s":13,"pt":"10.00","p":[10.0],"c":0},{"n":198,"e":"Veg. Manchow Soup","a":"شوربة خضار مانشو","s":13,"pt":"10.00","p":[10.0],"c":0},{"n":199,"e":"Mushroom Noodle Soup","a":"شوربة معكرونة مشروم","s":13,"pt":"10.00","p":[10.0],"c":0},{"n":200,"e":"Chicken Clear Soup","a":"شوربة دجاج صافية","s":13,"pt":"10.00","p":[10.0],"c":0},{"n":201,"e":"Chi. Sweet Corn Soup","a":"شوربة دجاج ذرة حلوة","s":13,"pt":"10.00","p":[10.0],"c":0},{"n":202,"e":"Chi. Hot & Sour Soup","a":"شوربة دجاج حارة وحامضة","s":13,"pt":"10.00","p":[10.0],"c":0},{"n":203,"e":"Chi. Mushroom Soup","a":"شوربة دجاج مشروم","s":13,"pt":"10.00","p":[10.0],"c":0},{"n":204,"e":"Spicy Chi. Corn Soup","a":"شوربة دجاج حارة ذرة","s":13,"pt":"10.00","p":[10.0],"c":0},{"n":205,"e":"Mutton Hot & Sour Soup","a":"شوربة لحم حارة وحامضة","s":13,"pt":"12.00","p":[12.0],"c":0},{"n":206,"e":"Savoury Special Soup","a":"شوربة خاصة ساوري","s":13,"pt":"12.00","p":[12.0],"c":0},{"n":207,"e":"Green Salad","a":"سلطة خضراء","s":14,"pt":"10/13","p":[10.0,13.0],"c":0},{"n":208,"e":"Yoghurt Salad","a":"سلطة بالروب","s":14,"pt":"10/13","p":[10.0,13.0],"c":0},{"n":209,"e":"Arabic Salad","a":"سلطة عربية","s":14,"pt":"11/15","p":[11.0,15.0],"c":0},{"n":210,"e":"Fattoush","a":"فتوش","s":14,"pt":"11/15","p":[11.0,15.0],"c":0},{"n":211,"e":"Hummus","a":"حمص","s":14,"pt":"7/12","p":[7.0,12.0],"c":0},{"n":212,"e":"Garlic Paste","a":"معجون ثوم","s":14,"pt":"2/7","p":[2.0,7.0],"c":0},{"n":213,"e":"Tabbouleh","a":"تبولة","s":14,"pt":"11/15","p":[11.0,15.0],"c":0},{"n":214,"e":"Savoury Special","a":"ساوري خاص","s":14,"pt":"15/20","p":[15.0,20.0],"c":0},{"n":215,"e":"Savoury Special Charcoal","a":"ساوري دجاج على الفحم خاص","s":15,"pt":"16/24/40","p":[16.0,24.0,40.0],"c":0},{"n":216,"e":"Green Chilli Chi. Charcoal Spicy","a":"دجاج على الفحم تشيلي أخضر","s":15,"pt":"16/24/40","p":[16.0,24.0,40.0],"c":0},{"n":217,"e":"Chicken Pepper Charcoal","a":"دجاج على الفحم فلفل","s":15,"pt":"16/24/40","p":[16.0,24.0,40.0],"c":0},{"n":218,"e":"Chicken Charcoal Normal","a":"دجاج على الفحم عادي","s":15,"pt":"16/24/40","p":[16.0,24.0,40.0],"c":0},{"n":219,"e":"Grilled Chicken (Half / Full)","a":"دجاج مشوي (نصف / كامل)","s":16,"pt":"18/29","p":[18.0,29.0],"c":0,"v":["Half","Full"]},{"n":220,"e":"Chicken Only (Half / Full)","a":"دجاج فقط (نصف / كامل)","s":16,"pt":"14/24","p":[14.0,24.0],"c":0,"v":["Half","Full"]},{"n":221,"e":"Mixed Grill","a":"مشاوي مشكلة","s":16,"pt":"40/63/110","p":[40.0,63.0,110.0],"c":0},{"n":222,"e":"Chicken Kebab","a":"كباب دجاج","s":16,"pt":"23.00","p":[23.0],"c":0},{"n":223,"e":"Kebab Tikka Mix","a":"كباب تكا مشكل","s":16,"pt":"24.00","p":[24.0],"c":0},{"n":224,"e":"Grill Chicken Biriyani","a":"برياني دجاج مشوي","s":16,"pt":"20/30","p":[20.0,30.0],"c":0,"v":["Half","Full"]},{"n":225,"e":"Mutton Kebab","a":"كباب لحم","s":16,"pt":"24.00","p":[24.0],"c":0},{"n":226,"e":"Chicken Wings","a":"أجنحة دجاج","s":16,"pt":"20.00","p":[20.0],"c":0},{"n":227,"e":"Chicken Arayes","a":"عرايس دجاج","s":16,"pt":"21.00","p":[21.0],"c":0},{"n":228,"e":"Shish Tawook","a":"شيش طاووق","s":16,"pt":"26.00","p":[26.0],"c":0},{"n":229,"e":"Mix Kebab","a":"مشكل كباب","s":16,"pt":"24.00","p":[24.0],"c":0},{"n":230,"e":"Grilled Chi. Brest","a":"صدر دجاج مشوي","s":16,"pt":"23.00","p":[23.0],"c":0},{"n":231,"e":"Mutton Tikka","a":"لحم تكا","s":16,"pt":"25.00","p":[25.0],"c":0},{"n":232,"e":"Chicken Tikka","a":"دجاج تكا","s":16,"pt":"24.00","p":[24.0],"c":0},{"n":233,"e":"Snack Meal","a":"وجبة سناك","s":17,"pt":"13.00","p":[13.0],"c":0,"d":"2 pcs chicken + fries + 1 bun + coleslaw"},{"n":234,"e":"Dinner Meal","a":"وجبة دينار","s":17,"pt":"19.00","p":[19.0],"c":0,"d":"3 pcs chicken + fries + 1 bun + coleslaw + cola"},{"n":235,"e":"Jumbo Meal","a":"وجبة جامبو","s":17,"pt":"38.00","p":[38.0],"c":0,"d":"6 pcs chicken + fries + 2 bun + coleslaw + cola"},{"n":236,"e":"Savoury Combo Meal","a":"وجبة كومبو ساوري","s":17,"pt":"17.50","p":[17.5],"c":0,"d":"1 pc chicken + 1 burger + fries + bun + coleslaw + cola"},{"n":237,"e":"Savoury Rice Meal","a":"وجبة أرز سافوري","s":17,"pt":"19/21","p":[19.0,21.0],"c":0,"v":["White Rice","Biriyani Rice"],"d":"3 pcs chicken + fries + rice"},{"n":238,"e":"Kabayan Meal","a":"وجبة كابايان","s":17,"pt":"60.00","p":[60.0],"c":0,"d":"10 pcs chicken + fried rice + fries + 5 bun + coleslaw + large cola"},{"n":239,"e":"Family Meal","a":"وجبة عائلية","s":17,"pt":"59.00","p":[59.0],"c":0,"d":"12 pcs chicken + fries + 5 bun + coleslaw + large cola"},{"n":240,"e":"Omelette Poratta","a":"أومليت باراتا","s":18,"pt":"4.00","p":[4.0],"c":0},{"n":241,"e":"Chi. Mayonaise Poratta","a":"دجاج مايونيز باراتا","s":18,"pt":"5.00","p":[5.0],"c":0},{"n":242,"e":"Hotdog Poratta","a":"نقانق باراتا","s":18,"pt":"6.00","p":[6.0],"c":0},{"n":243,"e":"Falafel Poratta","a":"فلافل باراتا","s":18,"pt":"6.00","p":[6.0],"c":0},{"n":244,"e":"Mushroom Poratta","a":"باراتا مشروم","s":18,"pt":"5.00","p":[5.0],"c":0},{"n":245,"e":"Shawarma Poratta","a":"شاورما باراتا","s":18,"pt":"7.00","p":[7.0],"c":0},{"n":246,"e":"Prawns Poratta","a":"روبيان باراتا","s":18,"pt":"8/10","p":[8.0,10.0],"c":0},{"n":247,"e":"Chi. Nuggets Poratta","a":"قطع دجاج باراتا","s":18,"pt":"7.00","p":[7.0],"c":0},{"n":248,"e":"Beef Nashif Poratta","a":"لحم بقري ناشف باراتا","s":18,"pt":"6/8","p":[6.0,8.0],"c":0},{"n":249,"e":"Mutton Poratta","a":"لحم باراتا","s":18,"pt":"8.00","p":[8.0],"c":0},{"n":250,"e":"Burger Poratta","a":"برجر باراتا","s":18,"pt":"8.00","p":[8.0],"c":0},{"n":251,"e":"Lemon Poratta","a":"باراتا ليمون","s":18,"pt":"10.00","p":[10.0],"c":0},{"n":252,"e":"Maska Bread","a":"خبز مسكا","s":18,"pt":"3.50","p":[3.5],"c":0},{"n":253,"e":"Francisco Poratta","a":"فرانسيسكو باراتا","s":18,"pt":"8.00","p":[8.0],"c":0},{"n":254,"e":"Zinger Poratta","a":"زنجر باراتا","s":18,"pt":"12.00","p":[12.0],"c":0},{"n":255,"e":"Kebab Poratta","a":"كباب باراتا","s":18,"pt":"6/8","p":[6.0,8.0],"c":0},{"n":256,"e":"Tikka Poratta","a":"تكا باراتا","s":18,"pt":"6/8","p":[6.0,8.0],"c":0},{"n":257,"e":"Chi. Chilli Spicy Poratta","a":"دجاج تشيلي حار باراتا","s":18,"pt":"6/8","p":[6.0,8.0],"c":0},{"n":258,"e":"Tea","a":"شاي","s":19,"pt":"1/1.50","p":[1.0,1.5],"c":0},{"n":259,"e":"Black Tea","a":"شاي أسود","s":19,"pt":"1.00","p":[1.0],"c":0},{"n":260,"e":"Mint Tea","a":"شاي نعناع","s":19,"pt":"1.50","p":[1.5],"c":0},{"n":261,"e":"Green Tea","a":"شاي أخضر","s":19,"pt":"2.00","p":[2.0],"c":0},{"n":262,"e":"Fresh Milk Tea","a":"شاي حليب طازج","s":19,"pt":"2.00","p":[2.0],"c":0},{"n":263,"e":"Fresh Milk Coffee","a":"قهوة حليب طازج","s":19,"pt":"3.00","p":[3.0],"c":0},{"n":264,"e":"Ginger Milk Tea","a":"شاي حليب زنجبيل","s":19,"pt":"3.00","p":[3.0],"c":0},{"n":265,"e":"Zaffron Fresh Milk Tea","a":"شاي حليب طازج بالزعفران","s":19,"pt":"6.00","p":[6.0],"c":0},{"n":266,"e":"Cappuccino","a":"كابتشينو","s":19,"pt":"6.00","p":[6.0],"c":0},{"n":267,"e":"Horlicks","a":"هورليكس","s":19,"pt":"6.00","p":[6.0],"c":0},{"n":268,"e":"Jumbo Prawns","a":"روبيان جامبو","s":20,"pt":"22.00","p":[22.0],"c":0},{"n":269,"e":"Roasted Cashew","a":"كاجو محمص","s":20,"pt":"24.00","p":[24.0],"c":0},{"n":270,"e":"French Fries","a":"بطاطا مقلية","s":20,"pt":"6/10","p":[6.0,10.0],"c":0},{"n":271,"e":"Potato Wedges","a":"بطاطا ودجز","s":20,"pt":"8/13","p":[8.0,13.0],"c":0},{"n":272,"e":"Chicken Nuggets","a":"قطع دجاج","s":20,"pt":"22.00","p":[22.0],"c":0},{"n":273,"e":"Butterfly Prawns","a":"روبيان بترفلاي","s":20,"pt":"21.00","p":[21.0],"c":0},{"n":274,"e":"Potato Ring","a":"حلقة بطاطا","s":20,"pt":"7/11","p":[7.0,11.0],"c":0},{"n":275,"e":"Mega Zinger Burger","a":"برجر زنجر العملاق","s":21,"pt":"16.00","p":[16.0],"c":0},{"n":276,"e":"Zinger Fantasy Escalope","a":"زنجر فنتاسي اسكالوب","s":21,"pt":"16.00","p":[16.0],"c":0},{"n":277,"e":"Spanish Burger","a":"برجر اسباني","s":21,"pt":"15.00","p":[15.0],"c":0},{"n":278,"e":"Spanish Wrap","a":"راب اسباني","s":21,"pt":"13.50","p":[13.5],"c":0},{"n":279,"e":"Spanish Twister","a":"تويستر اسباني","s":21,"pt":"13.50","p":[13.5],"c":0},{"n":280,"e":"Italian Twister","a":"تويستر ايطالي","s":21,"pt":"13.50","p":[13.5],"c":0},{"n":281,"e":"Grilled Chicken Burger","a":"برجر دجاج مشوي","s":21,"pt":"16.50","p":[16.5],"c":0},{"n":282,"e":"Fresh Burger Double (Chicken / Beef)","a":"برجر طازج دبل (دجاج / لحم بقري)","s":21,"pt":"25.00","p":[25.0],"c":0},{"n":283,"e":"Grilled Beef Burger","a":"برجر لحم بقري مشوي","s":21,"pt":"16.50","p":[16.5],"c":0},{"n":0,"e":"Fresh Kebab Burger","a":"برجر كباب طازج","s":21,"pt":"16.50","p":[16.5],"c":0},{"n":319,"e":"Club (Chi. / Beef)","a":"كلوب (دجاج / لحم بقري)","s":22,"pt":"14/15","p":[14.0,15.0],"c":0,"v":["Chicken","Beef"]},{"n":320,"e":"Chicken 65 Club","a":"كلوب دجاج ٦٥","s":22,"pt":"15.00","p":[15.0],"c":0},{"n":321,"e":"Fillet Club (Chi / Beef)","a":"كلوب فيليه (دجاج / لحم بقري)","s":22,"pt":"15.00","p":[15.0],"c":0,"v":["Chicken","Beef"]},{"n":322,"e":"Prawns Club","a":"كلوب روبيان","s":22,"pt":"16.00","p":[16.0],"c":0},{"n":323,"e":"Zinger Club","a":"كلوب زنجر","s":22,"pt":"16.00","p":[16.0],"c":0},{"n":324,"e":"Vegetable Club","a":"كلوب خضار","s":22,"pt":"14.50","p":[14.5],"c":0},{"n":325,"e":"Emarath Club","a":"كلوب إمارات","s":22,"pt":"16.00","p":[16.0],"c":0},{"n":326,"e":"Hotdog Club","a":"كلوب نقانق","s":22,"pt":"12.00","p":[12.0],"c":0},{"n":327,"e":"Lulu Club","a":"كلوب لولو","s":22,"pt":"15.50","p":[15.5],"c":0},{"n":328,"e":"2024 Club","a":"كلوب ٢٠٢٤","s":22,"pt":"15.50","p":[15.5],"c":0},{"n":329,"e":"Mathafi Club","a":"كلوب مطافي","s":22,"pt":"15.50","p":[15.5],"c":0},{"n":330,"e":"Special Club","a":"كلوب خاص","s":22,"pt":"16.00","p":[16.0],"c":0},{"n":331,"e":"Savoury Club","a":"ساوري كلوب","s":22,"pt":"13.50","p":[13.5],"c":0},{"n":332,"e":"Shish Tawook Club","a":"شيش طاووق كلوب","s":22,"pt":"13.50","p":[13.5],"c":0},{"n":333,"e":"Tikka Wrap","a":"راب تكا","s":22,"pt":"13.50","p":[13.5],"c":0},{"n":334,"e":"Savoury Special Club","a":"كلوب خاص ساوري","s":22,"pt":"35.00","p":[35.0],"c":0},{"n":335,"e":"Shawarma Arabic (Normal / Spicy)","a":"شاورما عربية (عادية / حارة)","s":22,"pt":"16.50","p":[16.5],"c":0},{"n":336,"e":"Papaya","a":"بابايا","s":23,"pt":"8/10/13","p":[8.0,10.0,13.0],"c":0},{"n":337,"e":"Pineapple","a":"أناناس","s":23,"pt":"10/13","p":[10.0,13.0],"c":0},{"n":338,"e":"Carrot","a":"جزر","s":23,"pt":"8/10/13","p":[8.0,10.0,13.0],"c":0},{"n":339,"e":"Watermelon","a":"بطيخ","s":23,"pt":"8/10/13","p":[8.0,10.0,13.0],"c":0},{"n":340,"e":"Banana","a":"موز","s":23,"pt":"6/8/10","p":[6.0,8.0,10.0],"c":0},{"n":341,"e":"Avocado","a":"أفوكادو","s":23,"pt":"10/13","p":[10.0,13.0],"c":0},{"n":342,"e":"Mango","a":"مانجو","s":23,"pt":"10/13","p":[10.0,13.0],"c":0},{"n":343,"e":"Pomegranate","a":"رمان","s":23,"pt":"11/14","p":[11.0,14.0],"c":0},{"n":344,"e":"Lemon Mint","a":"ليمون نعناع","s":23,"pt":"7/9/12","p":[7.0,9.0,12.0],"c":0},{"n":345,"e":"Grape","a":"عنب","s":23,"pt":"8/10/13","p":[8.0,10.0,13.0],"c":0},{"n":346,"e":"Apple","a":"تفاحة","s":23,"pt":"10/13","p":[10.0,13.0],"c":0},{"n":347,"e":"Kiwi","a":"كيوي","s":23,"pt":"11/14","p":[11.0,14.0],"c":0},{"n":348,"e":"Orange","a":"برتقال","s":23,"pt":"8/10/13","p":[8.0,10.0,13.0],"c":0},{"n":349,"e":"Chickoo","a":"تشيكو","s":23,"pt":"10/13","p":[10.0,13.0],"c":0},{"n":350,"e":"Green Mango","a":"مانجو خضراء","s":24,"pt":"13.00","p":[13.0],"c":0},{"n":351,"e":"Nannari Sarbath","a":"ناناري ساربات","s":24,"pt":"10/12","p":[10.0,12.0],"c":0},{"n":352,"e":"Lemon Soda","a":"صودا ليمون","s":24,"pt":"8/10","p":[8.0,10.0],"c":0},{"n":353,"e":"Pineapple Mint","a":"نعناع أناناس","s":24,"pt":"12.00","p":[12.0],"c":0},{"n":354,"e":"Mint Special","a":"نعناع خاص","s":24,"pt":"12.00","p":[12.0],"c":0},{"n":355,"e":"Orange Mint","a":"نعناع برتقال","s":24,"pt":"12.00","p":[12.0],"c":0},{"n":356,"e":"Grape Mint","a":"نعناع عنب","s":24,"pt":"12.00","p":[12.0],"c":0},{"n":357,"e":"Pineapple Kulukki","a":"أناناس كولوكي","s":24,"pt":"12.00","p":[12.0],"c":0},{"n":358,"e":"Green Mango Kulukki","a":"مانجو أخضر كولوكي","s":24,"pt":"12.00","p":[12.0],"c":0},{"n":359,"e":"Passion Fruit Kulukki","a":"فاكهة عاطفة كولوكي","s":24,"pt":"12.00","p":[12.0],"c":0},{"n":360,"e":"Orange Kulukki","a":"برتقال كولوكي","s":24,"pt":"12.00","p":[12.0],"c":0},{"n":361,"e":"Grape Kulukki","a":"عنب كولوكي","s":24,"pt":"12.00","p":[12.0],"c":0},{"n":362,"e":"Mixed Kulukki","a":"مشكل كولوكي","s":24,"pt":"12.00","p":[12.0],"c":0},{"n":363,"e":"Lassi","a":"لاسي","s":24,"pt":"8/10","p":[8.0,10.0],"c":0},{"n":364,"e":"Power Booster","a":"باور بوستر","s":25,"pt":"12/14","p":[12.0,14.0],"c":0},{"n":365,"e":"By Five","a":"باي فايف","s":25,"pt":"12/14","p":[12.0,14.0],"c":0},{"n":366,"e":"Weight Loss","a":"ويت لوس","s":25,"pt":"12/14","p":[12.0,14.0],"c":0},{"n":367,"e":"Blueberry Mojito","a":"بلو بيري موهيتو","s":25,"pt":"13.00","p":[13.0],"c":0},{"n":368,"e":"Strawberry Mojito","a":"فراولة موهيتو","s":25,"pt":"13.00","p":[13.0],"c":0},{"n":369,"e":"Passion Fruit Mojito","a":"فاكهة عاطفة موهيتو","s":25,"pt":"13.00","p":[13.0],"c":0},{"n":370,"e":"Mint Mojito","a":"نعناع موهيتو","s":25,"pt":"13.00","p":[13.0],"c":0},{"n":371,"e":"Watermelon Mojito","a":"بطيخ موهيتو","s":25,"pt":"13.00","p":[13.0],"c":0},{"n":372,"e":"Thabakath","a":"طبقات","s":26,"pt":"14.00","p":[14.0],"c":0},{"n":373,"e":"Hafeethy","a":"حفيظي","s":26,"pt":"13.00","p":[13.0],"c":0},{"n":374,"e":"50 X 50","a":"٥٠ × ٥٠","s":26,"pt":"12/14","p":[12.0,14.0],"c":0},{"n":375,"e":"Burj Al Emarat","a":"برج الإمارات","s":26,"pt":"12/14","p":[12.0,14.0],"c":0},{"n":376,"e":"Burj Al Arab","a":"برج العرب","s":26,"pt":"12/14","p":[12.0,14.0],"c":0},{"n":377,"e":"Golden Sp.","a":"ذهبي خاص","s":26,"pt":"12/14","p":[12.0,14.0],"c":0},{"n":378,"e":"Fruit Salad","a":"سلطة فواكه","s":26,"pt":"12/14","p":[12.0,14.0],"c":0},{"n":379,"e":"Falooda","a":"فالودا","s":26,"pt":"12/14","p":[12.0,14.0],"c":0},{"n":380,"e":"Strawberry Smoothie","a":"سموثي فراولة","s":26,"pt":"12.00","p":[12.0],"c":0},{"n":381,"e":"Green Smoothie","a":"سموثي أخضر","s":26,"pt":"12.00","p":[12.0],"c":0},{"n":382,"e":"Fruit Plate","a":"صحن فاكهة","s":26,"pt":"16/26","p":[16.0,26.0],"c":0},{"n":383,"e":"English Cocktail","a":"كوكتيل انجليزي","s":26,"pt":"15.00","p":[15.0],"c":0},{"n":384,"e":"Cocktail","a":"كوكتيل","s":26,"pt":"15.00","p":[15.0],"c":0},{"n":385,"e":"Founder Cocktail","a":"كوكتيل فوندار","s":26,"pt":"15.00","p":[15.0],"c":0},{"n":386,"e":"Pista","a":"بيستا","s":27,"pt":"11/13","p":[11.0,13.0],"c":0},{"n":387,"e":"Chocolate","a":"شوكولاتة","s":27,"pt":"11/13","p":[11.0,13.0],"c":0},{"n":388,"e":"Vanila","a":"فانيليا","s":27,"pt":"11/13","p":[11.0,13.0],"c":0},{"n":389,"e":"Strawberry","a":"فراولة","s":27,"pt":"11/13","p":[11.0,13.0],"c":0},{"n":390,"e":"Mango","a":"مانجو","s":27,"pt":"11/13","p":[11.0,13.0],"c":0},{"n":391,"e":"Coconut","a":"جوزة الهند","s":27,"pt":"11/13","p":[11.0,13.0],"c":0},{"n":392,"e":"Bottle Juice","a":"غرسة العصائر","s":27,"pt":"33.00","p":[33.0],"c":0}]};
+var WA_NUMBER = "971555023092";
+
+var STR = {
+  en: {
+    restName: "Savoury Restaurant",
+    restLoc: "Al Rigga • Deira • Dubai",
+    kicker: "From the heart of Deira",
+    heroTitle: "A Dubai institution of Indian & Kerala flavour",
+    heroSub: "Indian • South Indian & Kerala • North Indian • Indo-Chinese • Grills & Charcoal • Broasted Chicken • Burgers • Fresh Juices",
+    open24: "Open 24 Hours",
+    areaBadge: "Al Rigga, Deira",
+    callBadge: "Call 04 250 3607",
+    heroCap: "Charcoal-grilled chicken over biriyani rice",
+    favTitle: "House Favourites",
+    clear: "Clear",
+    searchPh: "Search dishes — English or Arabic…",
+    noResults: "No dishes match your search.",
+    add: "Add",
+    inCart: "in your order",
+    confirmPrice: "Confirm price",
+    priceToConfirm: "price to confirm",
+    yourOrder: "Your Order",
+    cartEmpty: "Your order is empty. Add something delicious from the menu.",
+    dineIn: "Dine-in",
+    pickup: "Pickup",
+    delivery: "Delivery",
+    tableNo: "Table number",
+    yourName: "Your name",
+    yourPhone: "Phone number",
+    yourAddress: "Delivery address",
+    notes: "Notes (optional)",
+    notesPh: "Anything we should know?",
+    total: "Total",
+    confirmNote: "Items marked “price to confirm” are not included in the total — the restaurant will confirm their price.",
+    orderWA: "Order on WhatsApp",
+    remove: "Remove",
+    chooseOpt: "Choose an option",
+    option: "Option",
+    added: "Added to your order",
+    viewOrder: "View order",
+    item: "item",
+    items: "items",
+    address: "Ground Floor, Delmok Series Building, 131 Omar Bin Al Khattab St, Al Rigga, Deira, Dubai (near Day To Day Store)",
+    each: "each",
+    msgTitle: "New order — Savoury Restaurant",
+    msgType: "Order type",
+    msgTable: "Table",
+    msgName: "Name",
+    msgPhone: "Phone",
+    msgAddress: "Address",
+    msgTotal: "Total",
+    msgNotes: "Notes"
+  },
+  ar: {
+    restName: "مطعم سافوري",
+    restLoc: "الرقة • ديرة • دبي",
+    kicker: "من قلب ديرة",
+    heroTitle: "نكهات هندية وكيرلا أصيلة في قلب ديرة",
+    heroSub: "هندي • جنوب هندي وكيرلا • شمال هندي • هندي صيني • مشويات وفحم • دجاج بروستد • برجر • عصائر طازجة",
+    open24: "مفتوح 24 ساعة",
+    areaBadge: "الرقة، ديرة",
+    callBadge: "اتصل 04 250 3607",
+    heroCap: "دجاج مشوي على الفحم فوق أرز البرياني",
+    favTitle: "أطباق الدار المفضّلة",
+    clear: "مسح",
+    searchPh: "ابحث عن طبق — بالإنجليزية أو العربية…",
+    noResults: "لا توجد أطباق مطابقة لبحثك.",
+    add: "أضف",
+    inCart: "في طلبك",
+    confirmPrice: "تأكيد السعر",
+    priceToConfirm: "السعر يُؤكَّد",
+    yourOrder: "طلبك",
+    cartEmpty: "طلبك فارغ. أضف شيئًا لذيذًا من القائمة.",
+    dineIn: "داخل المطعم",
+    pickup: "استلام",
+    delivery: "توصيل",
+    tableNo: "رقم الطاولة",
+    yourName: "الاسم",
+    yourPhone: "رقم الهاتف",
+    yourAddress: "عنوان التوصيل",
+    notes: "ملاحظات (اختياري)",
+    notesPh: "أي شيء تريد إخبارنا به؟",
+    total: "المجموع",
+    confirmNote: "الأصناف المعلَّمة بـ«السعر يُؤكَّد» غير مشمولة في المجموع — سيؤكّد المطعم سعرها.",
+    orderWA: "اطلب عبر واتساب",
+    remove: "إزالة",
+    chooseOpt: "اختر أحد الخيارات",
+    option: "الخيار",
+    added: "أُضيف إلى طلبك",
+    viewOrder: "عرض الطلب",
+    item: "صنف",
+    items: "أصناف",
+    address: "الطابق الأرضي، مبنى سلسلة دلموك، 131 شارع عمر بن الخطاب، الرقة، ديرة، دبي (بالقرب من متجر Day To Day)",
+    each: "للصنف",
+    msgTitle: "طلب جديد — مطعم سافوري",
+    msgType: "نوع الطلب",
+    msgTable: "طاولة",
+    msgName: "الاسم",
+    msgPhone: "الهاتف",
+    msgAddress: "العنوان",
+    msgTotal: "المجموع",
+    msgNotes: "ملاحظات"
+  }
+};
+
+var VAR_AR = {
+  "Half": "نصف", "Full": "كامل",
+  "1 Pc": "قطعة واحدة", "2 Pcs": "قطعتان", "1 Pcs": "قطعة واحدة",
+  "Chicken": "دجاج", "Beef": "لحم بقري",
+  "Veg": "خضار", "Chi. Beef": "دجاج / لحم بقري",
+  "White Rice": "أرز أبيض", "Biriyani Rice": "أرز برياني",
+  "Malai Kofta": "ملاي كفتة", "Paneer Kofta": "بانير كفتة"
+};
+
+var FAVS = [
+  { n: 23,  img: "assets/img-982855ddee.jpg", alt: "Chicken Dum Biriyani" },
+  { n: 21,  img: "assets/img-ef8fd6eea2.jpg",          alt: "Masala Dosa" },
+  { n: 215, img: "assets/img-edd77cb607.jpg",             alt: "Savoury Special Charcoal" },
+  { n: 121, img: "assets/img-d12aef0028.jpg",        alt: "Prawns Masala" }
+];
+
+/* ---------- State ---------- */
+var lang = "en";
+try { lang = localStorage.getItem("savoury-lang") === "ar" ? "ar" : "en"; } catch (e) {}
+var cart = {}; /* key -> {n, vi, qty} ; vi = -1 for single-price / confirm items */
+try {
+  var saved = JSON.parse(localStorage.getItem("savoury-cart") || "{}");
+  if (saved && typeof saved === "object") cart = saved;
+} catch (e) { cart = {}; }
+var orderType = "dinein";
+var sheetItem = null;
+
+var ITEMS = {};
+MENU.items.forEach(function (it) { ITEMS[it.n] = it; });
+
+function t(key) { return STR[lang][key]; }
+function itemName(it) { return lang === "ar" ? it.a : it.e; }
+function secName(s) { return lang === "ar" ? s.a : s.e; }
+function varName(it, vi) {
+  if (!it.v || vi < 0 || vi >= it.v.length) return "";
+  var v = it.v[vi];
+  return lang === "ar" ? (VAR_AR[v] || v) : v;
+}
+function money(x) { return "AED " + x.toFixed(2); }
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function cartKey(n, vi) { return n + ":" + vi; }
+function linePrice(line) {
+  var it = ITEMS[line.n];
+  if (!it || it.c) return 0;
+  return it.p[line.vi >= 0 ? line.vi : 0] || 0;
+}
+function cartCount() {
+  var c = 0; for (var k in cart) c += cart[k].qty; return c;
+}
+function cartTotal() {
+  var s = 0; for (var k in cart) s += linePrice(cart[k]) * cart[k].qty; return s;
+}
+function hasConfirm() {
+  for (var k in cart) { var it = ITEMS[cart[k].n]; if (it && it.c) return true; } return false;
+}
+function saveCart() { try { localStorage.setItem("savoury-cart", JSON.stringify(cart)); } catch (e) {} }
+
+/* ---------- Toast ---------- */
+var toastTimer = null;
+function toast(msg) {
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1600);
+}
+
+/* ---------- Controls for an item ---------- */
+function controlHTML(it) {
+  var multi = !it.c && it.p.length > 1;
+  if (multi) {
+    var inQty = 0;
+    for (var k in cart) if (cart[k].n === it.n) inQty += cart[k].qty;
+    var h = '<button type="button" class="add-btn" data-add="' + it.n + '">' + esc(t("add")) + " +</button>";
+    if (inQty > 0) h += '<span class="incart-note">' + inQty + " " + esc(t("inCart")) + "</span>";
+    return h;
+  }
+  var line = cart[cartKey(it.n, -1)];
+  if (line) {
+    return '<div class="stepper">' +
+      '<button type="button" data-dec="' + it.n + '" aria-label="Decrease">−</button>' +
+      '<span class="qty">' + line.qty + "</span>" +
+      '<button type="button" data-inc="' + it.n + '" aria-label="Increase">+</button></div>';
+  }
+  return '<button type="button" class="add-btn" data-add="' + it.n + '">' + esc(t("add")) + " +</button>";
+}
+function refreshControl(it) {
+  document.querySelectorAll('[data-ctl="' + it.n + '"]').forEach(function (el) {
+    el.innerHTML = controlHTML(it);
+  });
+}
+
+/* ---------- Menu rendering ---------- */
+function priceHTML(it) {
+  if (it.c) return '<span class="confirm-pill">' + esc(t("confirmPrice")) + "</span>";
+  return '<span class="price"><span class="cur">AED</span> ' + esc(it.pt) + "</span>";
+}
+function renderMenu() {
+  var q = document.getElementById("searchInput").value.trim().toLowerCase();
+  var root = document.getElementById("menuRoot");
+  var html = "", anyVisible = false;
+  MENU.sections.forEach(function (sec, si) {
+    var rows = "";
+    MENU.items.forEach(function (it) {
+      if (it.s !== si) return;
+      if (q && it.e.toLowerCase().indexOf(q) === -1 && it.a.indexOf(q) === -1) return;
+      rows += '<div class="row">' +
+        (it.n > 0 ? '<span class="num">' + it.n + "</span>" : '<span class="num blank"></span>') +
+        '<div class="row-main"><div class="row-top">' +
+          '<span class="dish">' + esc(itemName(it)) + "</span>" +
+          '<span class="leader"></span>' + priceHTML(it) +
+        "</div>" +
+        (it.d ? '<p class="desc">' + esc(it.d) + "</p>" : "") +
+        "</div>" +
+        '<div class="row-ctl" data-ctl="' + it.n + '">' + controlHTML(it) + "</div>" +
+      "</div>";
+    });
+    if (rows) {
+      anyVisible = true;
+      html += '<section class="menu-sec" id="sec-' + si + '"><h3>' + esc(secName(sec)) + "</h3>" + rows + "</section>";
+    }
+  });
+  root.innerHTML = html;
+  document.getElementById("noResults").classList.toggle("show", !anyVisible);
+  buildChips();
+  observeSections();
+}
+function buildChips() {
+  var q = document.getElementById("searchInput").value.trim().toLowerCase();
+  var nav = document.getElementById("chips");
+  var html = "";
+  MENU.sections.forEach(function (sec, si) {
+    var has = MENU.items.some(function (it) {
+      return it.s === si && (!q || it.e.toLowerCase().indexOf(q) !== -1 || it.a.indexOf(q) !== -1);
+    });
+    if (has) html += '<button type="button" class="chip" data-chip="' + si + '">' + esc(secName(sec)) + "</button>";
+  });
+  nav.innerHTML = html;
+}
+var secObserver = null;
+function observeSections() {
+  if (secObserver) secObserver.disconnect();
+  secObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        var si = en.target.id.replace("sec-", "");
+        document.querySelectorAll(".chip").forEach(function (c) {
+          var on = c.getAttribute("data-chip") === si;
+          c.classList.toggle("active", on);
+          if (on) c.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+        });
+      }
+    });
+  }, { rootMargin: "-30% 0px -60% 0px" });
+  document.querySelectorAll(".menu-sec").forEach(function (s) { secObserver.observe(s); });
+}
+
+/* ---------- Favourites ---------- */
+function renderFavs() {
+  var g = document.getElementById("favGrid");
+  g.innerHTML = FAVS.map(function (f) {
+    var it = ITEMS[f.n];
+    if (!it) return "";
+    return '<article class="fav-card">' +
+      '<img src="' + f.img + '" alt="' + esc(f.alt) + '">' +
+      '<div class="fav-body">' +
+        '<div class="fav-name">' + esc(itemName(it)) + "</div>" +
+        '<div class="fav-price">' + (it.c ? esc(t("confirmPrice")) : "AED " + esc(it.pt)) + "</div>" +
+        '<div data-ctl="' + it.n + '">' + controlHTML(it) + "</div>" +
+      "</div></article>";
+  }).join("");
+}
+
+/* ---------- Cart operations ---------- */
+function addToCart(n, vi) {
+  var key = cartKey(n, vi);
+  if (cart[key]) cart[key].qty += 1;
+  else cart[key] = { n: n, vi: vi, qty: 1 };
+  saveCart();
+  var it = ITEMS[n];
+  if (it) refreshControl(it);
+  syncCartUI();
+  toast(t("added"));
+}
+function changeQty(n, vi, delta) {
+  var key = cartKey(n, vi);
+  if (!cart[key]) return;
+  cart[key].qty += delta;
+  if (cart[key].qty <= 0) delete cart[key];
+  saveCart();
+  var it = ITEMS[n];
+  if (it) refreshControl(it);
+  syncCartUI();
+  renderCartLines();
+}
+function removeLine(n, vi) {
+  delete cart[cartKey(n, vi)];
+  saveCart();
+  var it = ITEMS[n];
+  if (it) refreshControl(it);
+  syncCartUI();
+  renderCartLines();
+}
+function syncCartUI() {
+  var count = cartCount();
+  var badge = document.getElementById("cartBadge");
+  badge.textContent = count;
+  badge.classList.toggle("show", count > 0);
+  var bar = document.getElementById("cartBar");
+  bar.classList.toggle("show", count > 0 && !document.getElementById("cartDrawer").classList.contains("show"));
+  document.getElementById("cartBarText").textContent =
+    t("viewOrder") + " • " + count + " " + (count === 1 ? t("item") : t("items"));
+  document.getElementById("cartBarTotal").textContent = money(cartTotal());
+  document.getElementById("cartTotal").textContent = money(cartTotal());
+  document.getElementById("confirmNote").style.display = hasConfirm() ? "block" : "none";
+  document.getElementById("waBtn").disabled = count === 0;
+}
+function renderCartLines() {
+  var box = document.getElementById("cartLines");
+  var keys = Object.keys(cart);
+  if (!keys.length) {
+    box.innerHTML = '<p class="empty-msg">' + esc(t("cartEmpty")) + "</p>";
+    document.getElementById("orderForm").style.display = "none";
+    syncCartUI();
+    return;
+  }
+  document.getElementById("orderForm").style.display = "";
+  box.innerHTML = keys.map(function (k) {
+    var line = cart[k], it = ITEMS[line.n];
+    if (!it) return "";
+    var unit = linePrice(line);
+    var vn = varName(it, line.vi);
+    return '<div class="cline">' +
+      '<div class="cline-main">' +
+        '<div class="cline-name">' + esc(itemName(it)) + "</div>" +
+        (vn ? '<div class="cline-var">' + esc(vn) + "</div>" : "") +
+        '<div class="cline-unit">' + (it.c ? esc(t("priceToConfirm")) : money(unit) + " " + esc(t("each"))) + "</div>" +
+      "</div>" +
+      '<div class="stepper">' +
+        '<button type="button" data-cdec="' + line.n + ":" + line.vi + '" aria-label="Decrease">−</button>' +
+        '<span class="qty">' + line.qty + "</span>" +
+        '<button type="button" data-cinc="' + line.n + ":" + line.vi + '" aria-label="Increase">+</button></div>' +
+      '<div class="cline-right">' +
+        '<span class="cline-total">' + (it.c ? "—" : money(unit * line.qty)) + "</span>" +
+        '<button type="button" class="remove-btn" data-remove="' + line.n + ":" + line.vi + '">' + esc(t("remove")) + "</button>" +
+      "</div></div>";
+  }).join("");
+  syncCartUI();
+}
+
+/* ---------- Variant sheet ---------- */
+function openSheet(it) {
+  sheetItem = it;
+  document.getElementById("sheetTitle").textContent = itemName(it);
+  var box = document.getElementById("sheetOptions");
+  box.innerHTML = it.p.map(function (p, i) {
+    var vn = varName(it, i);
+    return '<button type="button" class="opt-row" data-opt="' + i + '">' +
+      "<span>" + (vn ? esc(vn) : esc(t("option")) + " " + (i + 1)) + "</span>" +
+      '<span class="opt-price">' + money(p) + "</span></button>";
+  }).join("");
+  document.getElementById("overlay").classList.add("show");
+  var sh = document.getElementById("variantSheet");
+  sh.classList.add("show"); sh.setAttribute("aria-hidden", "false");
+}
+function closeSheet() {
+  var sh = document.getElementById("variantSheet");
+  sh.classList.remove("show"); sh.setAttribute("aria-hidden", "true");
+  if (!document.getElementById("cartDrawer").classList.contains("show"))
+    document.getElementById("overlay").classList.remove("show");
+  sheetItem = null;
+}
+
+/* ---------- Drawer ---------- */
+function openCart() {
+  renderCartLines();
+  document.getElementById("overlay").classList.add("show");
+  var d = document.getElementById("cartDrawer");
+  d.classList.add("show"); d.setAttribute("aria-hidden", "false");
+  document.getElementById("cartBar").classList.remove("show");
+  document.body.style.overflow = "hidden";
+}
+function closeCart() {
+  var d = document.getElementById("cartDrawer");
+  d.classList.remove("show"); d.setAttribute("aria-hidden", "true");
+  if (!document.getElementById("variantSheet").classList.contains("show"))
+    document.getElementById("overlay").classList.remove("show");
+  document.body.style.overflow = "";
+  syncCartUI();
+}
+
+/* ---------- Order type ---------- */
+function setOrderType(type) {
+  orderType = type;
+  document.querySelectorAll("#typeSeg button").forEach(function (b) {
+    b.classList.toggle("active", b.getAttribute("data-type") === type);
+  });
+  document.getElementById("fieldTable").style.display = type === "dinein" ? "" : "none";
+  document.getElementById("deliveryFields").style.display = type === "delivery" ? "" : "none";
+}
+
+/* ---------- WhatsApp order ---------- */
+function sendOrder() {
+  if (cartCount() === 0) return;
+  if (orderType === "delivery") {
+    var ok = true;
+    [["inName"], ["inPhone"], ["inAddress"]].forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      var bad = !el.value.trim();
+      el.classList.toggle("err", bad);
+      if (bad) ok = false;
+    });
+    if (!ok) { document.querySelector("#deliveryFields .err").focus(); return; }
+  }
+  var L = [];
+  L.push(t("msgTitle"));
+  L.push(t("msgType") + ": " + t(orderType === "dinein" ? "dineIn" : orderType));
+  if (orderType === "dinein") {
+    var tbl = document.getElementById("inTable").value.trim();
+    if (tbl) L.push(t("msgTable") + ": " + tbl);
+  }
+  if (orderType === "delivery") {
+    L.push(t("msgName") + ": " + document.getElementById("inName").value.trim());
+    L.push(t("msgPhone") + ": " + document.getElementById("inPhone").value.trim());
+    L.push(t("msgAddress") + ": " + document.getElementById("inAddress").value.trim());
+  }
+  L.push("——————");
+  Object.keys(cart).forEach(function (k) {
+    var line = cart[k], it = ITEMS[line.n];
+    if (!it) return;
+    var vn = varName(it, line.vi);
+    var name = itemName(it) + (vn ? " (" + vn + ")" : "");
+    if (it.c) L.push(line.qty + " × " + name + " — " + t("priceToConfirm"));
+    else L.push(line.qty + " × " + name + " — " + money(linePrice(line) * line.qty));
+  });
+  L.push("——————");
+  L.push(t("msgTotal") + ": " + money(cartTotal()));
+  var notes = document.getElementById("inNotes").value.trim();
+  if (notes) L.push(t("msgNotes") + ": " + notes);
+  window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(L.join("\n")), "_blank");
+}
+
+/* ---------- Language ---------- */
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(function (el) {
+    var k = el.getAttribute("data-t");
+    if (STR[lang][k]) el.textContent = STR[lang][k];
+  });
+  document.getElementById("searchInput").placeholder = t("searchPh");
+  document.getElementById("inNotes").placeholder = t("notesPh");
+  document.getElementById("langEn").classList.toggle("off", lang !== "en");
+  document.getElementById("langAr").classList.toggle("off", lang !== "ar");
+  renderFavs();
+  renderMenu();
+  renderCartLines();
+}
+
+/* ---------- Events ---------- */
+document.addEventListener("click", function (ev) {
+  var el;
+  if ((el = ev.target.closest("[data-add]"))) {
+    var it = ITEMS[+el.getAttribute("data-add")];
+    if (!it) return;
+    if (!it.c && it.p.length > 1) openSheet(it);
+    else addToCart(it.n, -1);
+    return;
+  }
+  if ((el = ev.target.closest("[data-inc]"))) { changeQty(+el.getAttribute("data-inc"), -1, 1); return; }
+  if ((el = ev.target.closest("[data-dec]"))) { changeQty(+el.getAttribute("data-dec"), -1, -1); return; }
+  if ((el = ev.target.closest("[data-cinc]"))) {
+    var p = el.getAttribute("data-cinc").split(":"); changeQty(+p[0], +p[1], 1); return;
+  }
+  if ((el = ev.target.closest("[data-cdec]"))) {
+    var p2 = el.getAttribute("data-cdec").split(":"); changeQty(+p2[0], +p2[1], -1); return;
+  }
+  if ((el = ev.target.closest("[data-remove]"))) {
+    var p3 = el.getAttribute("data-remove").split(":"); removeLine(+p3[0], +p3[1]); return;
+  }
+  if ((el = ev.target.closest("[data-opt]"))) {
+    if (sheetItem) { var n = sheetItem.n, vi = +el.getAttribute("data-opt"); closeSheet(); addToCart(n, vi); }
+    return;
+  }
+  if ((el = ev.target.closest("[data-chip]"))) {
+    var target = document.getElementById("sec-" + el.getAttribute("data-chip"));
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+});
+document.getElementById("langBtn").addEventListener("click", function () {
+  lang = lang === "en" ? "ar" : "en";
+  try { localStorage.setItem("savoury-lang", lang); } catch (e) {}
+  applyLang();
+});
+document.getElementById("cartBtn").addEventListener("click", openCart);
+document.getElementById("cartBar").addEventListener("click", openCart);
+document.getElementById("cartClose").addEventListener("click", closeCart);
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+document.getElementById("overlay").addEventListener("click", function () { closeSheet(); closeCart(); });
+document.getElementById("waBtn").addEventListener("click", sendOrder);
+document.querySelectorAll("#typeSeg button").forEach(function (b) {
+  b.addEventListener("click", function () { setOrderType(b.getAttribute("data-type")); });
+});
+var searchInput = document.getElementById("searchInput");
+searchInput.addEventListener("input", function () {
+  document.getElementById("searchClear").classList.toggle("show", !!searchInput.value);
+  renderMenu();
+});
+document.getElementById("searchClear").addEventListener("click", function () {
+  searchInput.value = "";
+  document.getElementById("searchClear").classList.remove("show");
+  renderMenu();
+  searchInput.focus();
+});
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "Escape") { closeSheet(); closeCart(); }
+});
+
+/* ---------- Init ---------- */
+(function init() {
+  try {
+    var tbl = new URLSearchParams(window.location.search).get("table");
+    if (tbl) document.getElementById("inTable").value = tbl;
+  } catch (e) {}
+  applyLang();
+  setOrderType("dinein");
+  syncCartUI();
+})();
+</script>
+</body>
+</html>

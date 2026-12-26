@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>LYMME Restaurant — QR Menu &amp; WhatsApp Ordering</title>
+<meta name="description" content="LYMME Restaurant, Deira — full digital menu with WhatsApp ordering. Thalassery Dum Biryani, charcoal grills, Indian, Filipino and Arabic favourites. Open 24 hours.">
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/font-714d40cf07.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/font-cceb6a7339.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/font-caa2f572bc.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/font-714d40cf07.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/font-cceb6a7339.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/font-caa2f572bc.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/font-a9cefdcae5.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/font-ef407fd8f9.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/font-9e10277355.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/font-653bfd524a.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(assets/font-31cb9792b1.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(assets/font-5029ac7ba4.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(assets/font-946dca4106.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(assets/font-c55b4b1b5b.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/font-9e5c019d8d.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/font-4bbd2f37c7.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/font-9959205d30.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/font-ee160f53bf.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(assets/font-27765dbaf2.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(assets/font-d867d2f239.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(assets/font-6d13d25707.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(assets/font-9e002e656f.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(assets/font-59d0cce61e.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(assets/font-10f9e44857.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+:root{
+  color-scheme: light;
+  --ivory:#F7F3EA; --paper:#FFFDF7; --ivory2:#EFE7D2; --ink:#26221B; --ink2:#6F6759;
+  --red:#C8102E; --red-d:#9E0C24; --gold:#A98548; --gold2:#C9A35C; --line:#E3D9C2;
+  --char:#1D1A15; --wa:#1FA855; --wa-d:#157347;
+  --sh:0 10px 30px rgba(38,34,27,.10); --sh-sm:0 3px 12px rgba(38,34,27,.08);
+  --disp:'Marcellus',Georgia,'Times New Roman',serif;
+  --body:'IBM Plex Sans Arabic','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  --ardisp:'Cairo','IBM Plex Sans Arabic',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important; animation:none !important} }
+html,body{overflow-x:clip}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:.01em}
+html[lang="ar"] .disp{font-family:var(--ardisp);font-weight:800;letter-spacing:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+
+/* ---------- sticky top: header + search + chips ---------- */
+.topwrap{position:sticky;top:0;z-index:60;background:rgba(247,243,234,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site{max-width:1180px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:11px}
+.badge{width:47px;height:47px;flex:0 0 auto;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--gold2);box-shadow:var(--sh-sm)}
+.brand{flex:1;min-width:0}
+.brand .bname{font-family:var(--disp);font-size:21px;line-height:1.05;letter-spacing:.14em;color:var(--ink);white-space:nowrap}
+html[lang="ar"] .brand .bname{font-family:var(--disp);letter-spacing:.14em}
+.brand .bsub{font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.langbtn{flex:0 0 auto;border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:700;font-size:13px;min-height:40px}
+.langbtn:active{background:var(--ivory2)}
+.cartbtn{flex:0 0 auto;position:relative;border:0;background:var(--red);color:#fff;border-radius:999px;min-height:42px;padding:9px 16px;display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px;box-shadow:var(--sh-sm)}
+.cartbtn:active{background:var(--red-d)}
+.cartbtn svg{width:18px;height:18px;flex:0 0 auto}
+.cartcount{background:#fff;color:var(--red);border-radius:999px;min-width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;padding:0 5px}
+@media(max-width:640px){
+  header.site{padding:8px 14px;gap:9px;flex-wrap:wrap}
+  .badge{width:40px;height:40px}
+  .brand{flex:1 1 auto;min-width:118px}
+  .brand .bname{font-size:17px;letter-spacing:.09em;overflow:hidden;text-overflow:ellipsis}
+  .brand .bsub{font-size:10.5px}
+  .langbtn{padding:7px 12px;font-size:12.5px;min-height:38px}
+  .cartbtn{padding:9px 12px;min-height:40px;gap:6px}
+  .cartbtn #cartlbl{display:none}
+  .toolbar{padding:2px 14px 9px}
+}
+.toolbar{max-width:1180px;margin:0 auto;padding:2px 20px 9px}
+.search{position:relative}
+.search svg{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink2);pointer-events:none}
+.search input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:13px;background:var(--paper);padding:10px 40px 10px 40px;padding-inline-start:40px;padding-inline-end:40px;font-size:14px;line-height:1.35;box-shadow:inset 0 1px 3px rgba(38,34,27,.05)}
+.search input::placeholder{color:#877e6a;opacity:1}
+.search .clear{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:var(--ivory2);color:var(--ink2);font-size:15px;line-height:1;display:none;align-items:center;justify-content:center}
+.search .clear.on{display:flex}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:9px 1px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;white-space:nowrap;min-height:36px}
+.chip .cn{color:var(--gold);font-weight:800;margin-inline-end:5px;font-size:11px}
+.chip.act{background:var(--char);color:#F3EDDD;border-color:var(--char)}
+.chip.act .cn{color:var(--gold2)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--char);overflow:hidden}
+.hero .himg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,20,14,.30) 0%,rgba(24,20,14,.04) 34%,rgba(24,20,14,.52) 66%,rgba(24,20,14,.90) 100%)}
+.hero .hin{position:relative;max-width:1180px;margin:0 auto;padding:118px 20px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+html[dir="rtl"] .hero .hin{align-items:flex-start}
+.plaque{background:rgba(26,22,16,.93);border:1px solid rgba(201,163,92,.55);border-radius:16px;padding:12px 20px 10px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.plaque img{width:196px;height:auto;aspect-ratio:900/403}
+.hero h1{margin:0;color:#FBF7EC;font-size:25px;line-height:1.22;max-width:640px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hero .hsub{margin:0;color:#E9E1CC;font-size:13.5px;max-width:560px;line-height:1.55;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hbadges{display:flex;gap:8px;flex-wrap:wrap}
+.hbadge{display:inline-flex;align-items:center;gap:6px;background:rgba(251,247,236,.13);border:1px solid rgba(251,247,236,.4);color:#FBF7EC;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;backdrop-filter:blur(3px)}
+.hbadge .dot{width:7px;height:7px;border-radius:50%;background:#57D977;box-shadow:0 0 0 3px rgba(87,217,119,.25)}
+.hbadge.goldb{border-color:rgba(201,163,92,.75);color:#EBD9A8}
+@media(min-width:820px){
+  .hero .hin{padding-top:172px;padding-bottom:34px}
+  .plaque img{width:232px}
+  .hero h1{font-size:31px}
+  .hero .hsub{font-size:14.5px}
+}
+
+/* ---------- section scaffolding ---------- */
+main{max-width:1180px;margin:0 auto;padding:0 20px 40px}
+.secttl{display:flex;align-items:baseline;gap:12px;margin:30px 0 4px}
+.secttl h2{margin:0;font-size:19px;color:var(--ink)}
+.secttl .ar2{color:var(--ink2);font-size:13px;font-weight:600}
+.secttl .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold2),rgba(201,163,92,0));align-self:center}
+html[dir="rtl"] .secttl .rule{background:linear-gradient(270deg,var(--gold2),rgba(201,163,92,0))}
+.secttl .cnt{font-size:12px;color:var(--ink2);white-space:nowrap}
+.secnote{margin:0 0 14px;color:var(--ink2);font-size:12.5px}
+
+/* ---------- favourites ---------- */
+.favs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(min-width:900px){.favs{grid-template-columns:repeat(4,1fr);gap:16px}}
+.fav{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh-sm);display:flex;flex-direction:column}
+.fav .ph{aspect-ratio:4/3;overflow:hidden;background:var(--ivory2)}
+.fav .ph img{width:100%;height:100%;object-fit:cover}
+.fav .fb{padding:11px 13px 13px;display:flex;flex-direction:column;gap:2px;flex:1}
+.fav .tag{align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.09em;color:var(--gold);text-transform:uppercase;margin-bottom:3px}
+html[lang="ar"] .fav .tag{letter-spacing:0;font-size:11px}
+.fav .fn{font-family:var(--disp);font-size:15.5px;line-height:1.25;color:var(--ink)}
+html[lang="ar"] .fav .fn{font-family:var(--ardisp);font-weight:800;font-size:14.5px}
+.fav .fa{font-size:12px;color:var(--ink2);line-height:1.4}
+.fav .frow{margin-top:auto;padding-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fav .fp{font-weight:800;font-size:13.5px;color:var(--ink);white-space:nowrap}
+.fav .fp small{display:block;font-weight:600;font-size:10.5px;color:var(--ink2)}
+
+/* ---------- add / stepper controls ---------- */
+.addbtn{border:0;background:var(--red);color:#fff;border-radius:999px;padding:8px 15px;font-weight:700;font-size:12.5px;min-height:37px;display:inline-flex;align-items:center;gap:5px;box-shadow:var(--sh-sm);white-space:nowrap}
+.addbtn:active{background:var(--red-d)}
+.addbtn .cbadge{background:#fff;color:var(--red);border-radius:999px;min-width:19px;height:19px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+.stepper{display:inline-flex;align-items:center;gap:2px;background:var(--char);border-radius:999px;padding:3px;box-shadow:var(--sh-sm)}
+.stepper button{width:31px;height:31px;border:0;border-radius:50%;background:transparent;color:#F3EDDD;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center}
+.stepper button:active{background:rgba(255,255,255,.16)}
+.stepper .qv{min-width:24px;text-align:center;color:#fff;font-weight:800;font-size:13.5px}
+
+/* ---------- menu sections & rows ---------- */
+.msec{scroll-margin-top:170px;margin-top:26px}
+.msec-head{display:flex;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--gold2);position:relative}
+.msec-head::after{content:"";position:absolute;bottom:-1px;inset-inline-start:0;width:52px;height:2px;background:var(--gold)}
+.msec-num{font-family:var(--disp);color:var(--gold);font-size:15px;font-weight:400;min-width:26px}
+.msec-head h3{margin:0;font-size:16px;font-family:var(--disp);font-weight:400;color:var(--ink);line-height:1.2}
+html[lang="ar"] .msec-head h3{font-family:var(--ardisp);font-weight:800;font-size:15px}
+.msec-head .sar{color:var(--ink2);font-size:12.5px;font-weight:600}
+.msec-head .scount{margin-inline-start:auto;font-size:11.5px;color:var(--ink2);white-space:nowrap}
+.rows{background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;overflow:hidden;box-shadow:var(--sh-sm)}
+.row{display:flex;gap:11px;padding:10px 13px;align-items:flex-start}
+.row + .row{border-top:1px solid #EFE8D5}
+.idx{flex:0 0 auto;font-family:var(--disp);color:var(--gold);font-size:12.5px;font-weight:400;min-width:27px;padding-top:2px;text-align:center;background:#F6EFDC;border:1px solid #E7DCC0;border-radius:8px;padding:3px 0 2px;line-height:1.15}
+.r-main{flex:1;min-width:0}
+.r-name{margin:0;font-size:13.5px;font-weight:600;line-height:1.35;color:var(--ink)}
+.r-name2{margin:1px 0 0;font-size:12px;color:var(--ink2);line-height:1.4}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.vpill{border:1px solid var(--line);background:var(--ivory);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600;color:var(--ink)}
+.vpill b{color:var(--red);font-weight:800}
+.vpill:active{border-color:var(--gold)}
+.cfpill{display:inline-flex;margin-top:6px;background:linear-gradient(180deg,#F3E5C3,#EBD9A8);border:1px solid var(--gold2);color:#6d5518;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800}
+.r-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.r-price{font-weight:800;font-size:13.5px;color:var(--ink);white-space:nowrap;padding-top:1px}
+.r-price small{font-weight:600;color:var(--ink2);font-size:10.5px;display:block;text-align:end}
+.r-price .cur{font-size:10.5px;color:var(--ink2);font-weight:700}
+.noresults{display:none;text-align:center;padding:44px 20px;color:var(--ink2)}
+.noresults.on{display:block}
+.noresults .big{font-size:16px;color:var(--ink);margin-bottom:4px}
+
+/* ---------- footer ---------- */
+footer{background:var(--char);color:#D9D2BE;margin-top:44px}
+footer .fin{max-width:1180px;margin:0 auto;padding:30px 20px 34px;text-align:center}
+footer .fname{font-family:var(--disp);letter-spacing:.16em;font-size:19px;color:#F3EDDD}
+footer .frule{width:56px;height:1px;background:var(--gold2);margin:12px auto}
+footer p{margin:4px 0;font-size:12.5px;line-height:1.65}
+footer a{color:#EBD9A8;font-weight:700;text-decoration:none}
+footer .powered{margin-top:16px;font-size:10.5px;letter-spacing:.22em;color:#8E8672;text-transform:uppercase}
+html[lang="ar"] footer .powered{letter-spacing:.08em}
+
+/* ---------- floating cart bar ---------- */
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),0px));display:none}
+.cartbar.on{display:block}
+.cartbar button{width:100%;max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--char);color:#F3EDDD;border:1px solid rgba(201,163,92,.5);border-radius:16px;padding:13px 18px;font-weight:700;font-size:14px;box-shadow:0 14px 34px rgba(29,26,21,.35)}
+.cartbar .ct{color:var(--gold2);font-weight:800}
+body.hasbar main{padding-bottom:96px}
+body.hasbar footer .fin{padding-bottom:96px}
+
+/* ---------- scrim, drawer, sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(24,20,14,.52);opacity:0;pointer-events:none;transition:opacity .25s;z-index:70}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;width:min(430px,94vw);background:var(--ivory);z-index:80;display:none;flex-direction:column;box-shadow:0 0 44px rgba(0,0,0,.3);transition:transform .28s ease}
+.drawer.show{display:flex}
+html[dir="ltr"] .drawer{right:0;transform:translateX(106%)}
+html[dir="rtl"] .drawer{left:0;transform:translateX(-106%)}
+.drawer.open{transform:none !important}
+.drawer .dhead{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--gold2)}
+.drawer .dhead h3{margin:0;font-size:17px;flex:1}
+.xbtn{border:1px solid var(--line);background:var(--paper);width:36px;height:36px;border-radius:50%;font-size:16px;line-height:1;flex:0 0 auto}
+.dbody{flex:1;overflow-y:auto;padding:14px 18px}
+.seg{display:flex;background:var(--ivory2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 4px;font-weight:700;font-size:12.5px;color:var(--ink2)}
+.seg button.act{background:var(--char);color:#F3EDDD;box-shadow:var(--sh-sm)}
+.fields{margin-top:13px;display:grid;gap:9px}
+.fields label{font-size:11.5px;font-weight:700;color:var(--ink2);display:block;margin-bottom:4px}
+.fields input,.fields textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:10px 12px;font-size:14px;min-height:44px}
+.fields textarea{min-height:58px;resize:vertical}
+.fields .err{border-color:var(--red) !important;box-shadow:0 0 0 2px rgba(200,16,46,.15)}
+.clines{margin-top:16px}
+.cline{display:flex;gap:10px;padding:11px 0;border-top:1px solid #EAE1CB;align-items:flex-start}
+.cline:first-child{border-top:0}
+.cline .cmain{flex:1;min-width:0}
+.cline .cname{font-size:13px;font-weight:700;line-height:1.35}
+.cline .cvar{font-size:11.5px;color:var(--gold);font-weight:700}
+.cline .cunit{font-size:11.5px;color:var(--ink2)}
+.cline .cside{text-align:end}
+.cline .cline-p{font-weight:800;font-size:13px;white-space:nowrap}
+.cline .cf{color:var(--gold);font-weight:800;font-size:12px;white-space:nowrap}
+.stepper.sm button{width:27px;height:27px;font-size:15px}
+.stepper.sm .qv{min-width:20px;font-size:12.5px}
+.empty{text-align:center;color:var(--ink2);padding:34px 10px;font-size:13px}
+.empty .big{font-size:15px;color:var(--ink);font-weight:700;margin-bottom:5px}
+.dfoot{border-top:1px solid var(--gold2);padding:13px 18px calc(14px + max(env(safe-area-inset-bottom,0px),0px));background:var(--paper)}
+.trow{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink2);margin-bottom:3px}
+.trow.grand{font-size:16px;color:var(--ink);font-weight:800}
+.trow .cfnote{color:var(--gold);font-weight:700;font-size:12px}
+.vatnote{font-size:11px;color:var(--ink2);margin:2px 0 10px}
+.wabtn{width:100%;border:0;background:var(--wa);color:#fff;border-radius:14px;padding:14px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:var(--sh)}
+.wabtn:active{background:var(--wa-d)}
+.wabtn svg{width:20px;height:20px}
+.wabtn:disabled{opacity:.45;box-shadow:none}
+
+.sheetwrap{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center}
+.sheetwrap.on{display:flex}
+.sheetbg{position:absolute;inset:0;background:rgba(24,20,14,.52)}
+.sheet{position:relative;background:var(--ivory);width:100%;max-width:560px;max-height:86vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 20px calc(18px + max(env(safe-area-inset-bottom,0px),0px));box-shadow:0 -12px 40px rgba(0,0,0,.3);animation:up .26s ease}
+@keyframes up{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:640px){.sheetwrap{align-items:center}.sheet{border-radius:22px}}
+.sheet h3{margin:0;font-size:16.5px;line-height:1.3}
+.sheet .sname2{color:var(--ink2);font-size:12.5px;margin-top:2px}
+.sheet .grab{width:42px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.vopt{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:12px 14px;margin-top:8px;font-size:13.5px;font-weight:600}
+.vopt .vp{margin-inline-start:auto;font-weight:800;color:var(--red);white-space:nowrap}
+.vopt.sel{border-color:var(--gold);background:#FBF4DF;box-shadow:0 0 0 1px var(--gold2)}
+.vopt .radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--gold2);flex:0 0 auto;position:relative}
+.vopt.sel .radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--gold)}
+.sheet .srow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.sheet .sadd{flex:1;border:0;background:var(--red);color:#fff;border-radius:13px;padding:13px;font-weight:800;font-size:14px;box-shadow:var(--sh-sm)}
+.sheet .sadd:active{background:var(--red-d)}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(86px + max(env(safe-area-inset-bottom,0px),0px));background:var(--char);color:#F3EDDD;border:1px solid rgba(201,163,92,.55);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:95;box-shadow:var(--sh);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="topwrap" id="topwrap">
+  <header class="site">
+    <img class="badge" src="assets/img-8cae30780c.png" alt="LYMME Restaurant badge" width="94" height="94">
+    <div class="brand">
+      <div class="bname">LYMME</div>
+      <div class="bsub" id="bsub">Salah Al Din St • Al Muraqqabat</div>
+    </div>
+    <button class="langbtn" id="langbtn" type="button" aria-label="Switch language">عربي</button>
+    <button class="cartbtn" id="cartbtn" type="button" aria-label="Open cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+      <span id="cartlbl">Cart</span>
+      <span class="cartcount" id="cartcount">0</span>
+    </button>
+  </header>
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search dishes — English, Arabic or number…">
+      <button class="clear" id="qclear" type="button" aria-label="Clear search">✕</button>
+    </div>
+    <nav class="chips" id="chips" aria-label="Menu sections"></nav>
+  </div>
+</div>
+
+<section class="hero" aria-label="LYMME signature dish">
+  <img class="himg" src="assets/img-464549703c.jpg" alt="Thalassery Dum Biryani served in the engraved LYMME clay pot" width="1400" height="868" fetchpriority="high">
+  <div class="veil"></div>
+  <div class="hin">
+    <div class="plaque"><img src="assets/img-3f15e6f6dc.png" alt="LYMME Restaurant" width="900" height="403"></div>
+    <h1 class="disp" id="h1">The house of Thalassery Dum Biryani</h1>
+    <p class="hsub" id="hsub">Kerala classics, charcoal grills and Filipino favourites — cooked to order around the clock in the heart of Deira.</p>
+    <div class="hbadges">
+      <span class="hbadge"><span class="dot"></span><span id="hb1">Open 24 Hours</span></span>
+      <span class="hbadge goldb" id="hb2">Behind Al Ghurair Mall, Al Muraqqabat</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div id="favblock">
+    <div class="secttl">
+      <h2 class="disp" id="favt">House Favourites</h2>
+      <span class="ar2" id="favt2">أطباق الدار المفضّلة</span>
+      <span class="rule"></span>
+    </div>
+    <p class="secnote" id="favnote">The four dishes regulars order first.</p>
+    <div class="favs" id="favs"></div>
+  </div>
+
+  <div class="secttl">
+    <h2 class="disp" id="menut">The Menu</h2>
+    <span class="ar2" id="menut2">القائمة الكاملة</span>
+    <span class="rule"></span>
+    <span class="cnt" id="menucount"></span>
+  </div>
+  <div id="menu"></div>
+  <div class="noresults" id="noresults">
+    <div class="big disp" id="nr1">No dishes match your search</div>
+    <div id="nr2">Try a dish name, a word in Arabic, or an item number.</div>
+  </div>
+</main>
+
+<footer>
+  <div class="fin">
+    <div class="fname">LYMME</div>
+    <div class="frule"></div>
+    <p id="faddr">LYMME Restaurant — Dar Al Aman 12, Salah Al Din Street, behind Al Ghurair Mall, Al Muraqqabat, Deira, Dubai</p>
+    <p><span id="fopen">Open 24 Hours</span> · <span id="fcall">Call</span> <a href="tel:+97142358226" dir="ltr">04 235 8226</a> · <span id="fwa">WhatsApp</span> <a href="https://wa.me/971564225520" dir="ltr">056 422 5520</a></p>
+    <p class="powered">Powered by DREXONYX</p>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar">
+  <button type="button" id="cartbarbtn">
+    <span id="cbitems">0 items</span>
+    <span class="ct" id="cbtotal">AED 0.00</span>
+    <span id="cbview">View cart →</span>
+  </button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="dhead">
+    <h3 class="disp" id="dtitle">Your Order</h3>
+    <button class="xbtn" id="dclose" type="button" aria-label="Close cart">✕</button>
+  </div>
+  <div class="dbody">
+    <div class="seg" id="seg" role="tablist"></div>
+    <div class="fields" id="fields"></div>
+    <div class="clines" id="clines"></div>
+  </div>
+  <div class="dfoot">
+    <div class="trow" id="cfrow" style="display:none"><span class="cfnote" id="cfnote"></span><span></span></div>
+    <div class="trow grand"><span id="totlbl">Total</span><span id="totval">AED 0.00</span></div>
+    <p class="vatnote" id="vatnote">Prices include VAT. Items marked “price to confirm” are not included in the total.</p>
+    <button class="wabtn" id="wabtn" type="button">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.2L2 22l4.9-1.6A10 10 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-3 .9 1-2.9-.2-.3a8.1 8.1 0 1 1 6.6 3.6Zm4.4-6c-.1-.2-.4-.4-.9-.6l-1.2-.6c-.2-.1-.4-.1-.6.1l-.7.9c-.7-.4-1.5-1.2-1.9-2l1-.7c.1-.2.1-.4 0-.6L10.2 8c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.2-.2-.3-.3Z"/></svg>
+      <span id="walbl">Order on WhatsApp</span>
+    </button>
+  </div>
+</aside>
+
+<div class="sheetwrap" id="sheetwrap">
+  <div class="sheetbg" id="sheetbg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" id="sheet"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const DATA = {"secs":[["Breakfast","الفطور"],["Tea & Coffee","الشاي والقهوة"],["Biryani & Rice","البرياني والأرز"],["Grill Station","المشويات"],["Charcoal Special","الفحم الخاص"],["Pasta Corner","الباستا"],["Soup Page","الشوربات"],["Salad Sp.","السلطات"],["Starter & Chinese","المقبلات والصيني"],["Indian Cuisine Chi.","هندي - دجاج"],["Indian Cuisine Veg.","هندي - خضار"],["Indian Cuisine - MUTTON","هندي - لحم"],["Indian Cuisine - EGG","هندي - بيض"],["Indian Cuisine - SEAFOOD","هندي - بحري"],["Indian Cuisine - BEEF","هندي - بقري"],["Indian Cuisine","هندي"],["Lymme Sp.Combo","كومبو ليمي"],["Fried Rice - NON VEG","أرز مقلي"],["Fried Rice - VEGETABLE","أرز مقلي خضار"],["Fried Rice","أرز مقلي"],["Noodles","نودلز"],["Noodles - VEGETABLE","نودلز خضار"],["Noodles - NON VEG.","نودلز"],["Filipino Cuisine","فلبيني"],["Traditional Pinoy Food","بينوي تقليدي"],["Filipino Special","فلبيني خاص"],["Lymme Special Variety","تشكيلة ليمي الخاصة"],["Lymme Sp. Combo","كومبو ليمي"],["Filipino Dishes","أطباق فلبينية"],["Shawarma","الشاورما"],["Plate Items","أطباق"],["Burger Sandwich","البرجر"],["Fresh Burger","برجر طازج"],["Italian & Spanish","إيطالي وإسباني"],["Combo Sandwich","كومبو ساندويتش"],["Club Sandwich","كلوب ساندويتش"],["Poratta Sandwich","باراتا ساندويتش"],["Broasted Chicken","الدجاج البروستد"],["Fresh Juices","عصائر طازجة"],["Special Juices","عصائر خاصة"],["Mojito Drinks","موهيتو"],["Milkshake","ميلك شيك"],["Healthy Juices","عصائر صحية"],["Lassi & Smoothie","لاسي وسموذي"],["Dessert Special","الحلويات"],["Lymme Sp.","ليمي خاص"]],"items":[{"id":0,"n":1,"e":"Poori Bhaji/Chana / Poori + Chi./Beef Curry","a":"بوري باجي/شانا / بوري + دجاج/لحم كاري","s":0,"t":"5.00 /  8.00","p":[5.0,8.0],"c":0,"v":[["Regular","عادي",5.0],["Large","كبير",8.0]]},{"id":1,"n":2,"e":"Puttu + Kadala / Puttu + Chi.Curry","a":"بوتو + كادالا / بوتو + دجاج كاري","s":0,"t":"6.00 /  8.00","p":[6.0,8.0],"c":0,"v":[["Puttu + Kadala","بوتو + كادالا",6.0],["Puttu + Chi.Curry","بوتو + دجاج كاري",8.0]]},{"id":2,"n":3,"e":"Idly Set / Idly + Chi. Curry","a":"ادلي لسيت / إيدلي + دجاج كاري","s":0,"t":"6.00 /  8.00","p":[6.0,8.0],"c":0,"v":[["Idly Set","ادلي لسيت",6.0],["Idly + Chi. Curry","إيدلي + دجاج كاري",8.0]]},{"id":3,"n":4,"e":"Ghee Roast","a":"سمن روست","s":0,"t":"6.00","p":[6.0],"c":0,"v":null},{"id":4,"n":5,"e":"Masala Dosa","a":"مسالا دوسا","s":0,"t":"6.00","p":[6.0],"c":0,"v":null},{"id":5,"n":6,"e":"Egg Burji","a":"بيض بورجي","s":0,"t":"8.00","p":[8.0],"c":0,"v":null},{"id":6,"n":7,"e":"Poratta /Chapati + Keema","a":"باراتا/شباتي + كيما","s":0,"t":"5.00","p":[5.0],"c":0,"v":null},{"id":7,"n":8,"e":"Plain Dosa","a":"دوسا عادي","s":0,"t":"5.00","p":[5.0],"c":0,"v":null},{"id":8,"n":9,"e":"Bread w. Egg Half Fry","a":"خبز مع بيضة نصف مقلية","s":0,"t":"4.00","p":[4.0],"c":0,"v":null},{"id":9,"n":10,"e":"Set Dosa","a":"دوسا سيت","s":0,"t":"5.00","p":[5.0],"c":0,"v":null},{"id":10,"n":11,"e":"Uthappam","a":"أوتابام","s":0,"t":"6.00","p":[6.0],"c":0,"v":null},{"id":11,"n":12,"e":"Onion Dosa","a":"دوسا بصل","s":0,"t":"5.00","p":[5.0],"c":0,"v":null},{"id":12,"n":13,"e":"Onion Egg Dosa","a":"دوسة بيض بصل","s":0,"t":"7.00","p":[7.0],"c":0,"v":null},{"id":13,"n":14,"e":"Egg Dosa","a":"دوسا بيض","s":0,"t":"7.00","p":[7.0],"c":0,"v":null},{"id":14,"n":15,"e":"Ghee Poratta (1)","a":"باراتا سمن (1)","s":0,"t":"2.00","p":[2.0],"c":0,"v":null},{"id":15,"n":16,"e":"Keema Egg Dosa","a":"كيما بيضة دوسة","s":0,"t":"7.00","p":[7.0],"c":0,"v":null},{"id":16,"n":17,"e":"Vada + Sambar","a":"فادا + سامبار","s":0,"t":"5.00","p":[5.0],"c":0,"v":null},{"id":17,"n":18,"e":"Onion Uthappam","a":"بصل أوتابام","s":0,"t":"7.00","p":[7.0],"c":0,"v":null},{"id":18,"n":19,"e":"Tea","a":"شاي","s":1,"t":"1.00","p":[1.0],"c":0,"v":null},{"id":19,"n":20,"e":"Black Tea","a":"شاي أسود","s":1,"t":"1.00","p":[1.0],"c":0,"v":null},{"id":20,"n":21,"e":"Green Tea","a":"شاي أخضر","s":1,"t":"1.50","p":[1.5],"c":0,"v":null},{"id":21,"n":22,"e":"Mint Tea","a":"شاي نعناع","s":1,"t":"1.50","p":[1.5],"c":0,"v":null},{"id":22,"n":23,"e":"Fresh Milk Tea","a":"شاي حليب طازج","s":1,"t":"2.00","p":[2.0],"c":0,"v":null},{"id":23,"n":24,"e":"Fresh Milk Coffee","a":"قهوة حليب طازج","s":1,"t":"3.00","p":[3.0],"c":0,"v":null},{"id":24,"n":25,"e":"Ginger Milk Tea","a":"شاي حليب زنجبيل","s":1,"t":"3.00","p":[3.0],"c":0,"v":null},{"id":25,"n":26,"e":"Zafran Fresh Milk","a":"زعفران حليب طازج","s":1,"t":"5.00","p":[5.0],"c":0,"v":null},{"id":26,"n":27,"e":"Cappuccino","a":"كابتشينو","s":1,"t":"6.00","p":[6.0],"c":0,"v":null},{"id":27,"n":28,"e":"Horlicks","a":"هورليكس","s":1,"t":"5.00","p":[5.0],"c":0,"v":null},{"id":28,"n":29,"e":"Boost","a":"بوست","s":1,"t":"5.00","p":[5.0],"c":0,"v":null},{"id":29,"n":30,"e":"Poratta + FishCurry","a":"باراتا + سمك كاري","s":0,"t":"8.00","p":[8.0],"c":0,"v":null},{"id":30,"n":31,"e":"Poratta + Chi./Beef Curry","a":"باراتا + دجاج/لحم بقري كاري","s":0,"t":"7/8","p":[7.0,8.0],"c":0,"v":[["Poratta + Chi.","باراتا + دجاج",7.0],["Beef Curry","لحم بقري كاري",8.0]]},{"id":31,"n":32,"e":"Poratta + Egg Roast","a":"باراتا + بيض روست","s":0,"t":"7.00","p":[7.0],"c":0,"v":null},{"id":32,"n":33,"e":"Poratta + Chana","a":"باراتا + شانا","s":0,"t":"5.00","p":[5.0],"c":0,"v":null},{"id":33,"n":34,"e":"Chi. Fry Biryani","a":"برياني دجاج مقلي","s":2,"t":"14.50","p":[14.5],"c":0,"v":null},{"id":34,"n":35,"e":"Charcoal Biryani Spicy/Normal Qtr /Half","a":"دجاج على الفحم برياني","s":2,"t":"17/24","p":[17.0,24.0],"c":0,"v":[["Regular","عادي",17.0],["Large","كبير",24.0]]},{"id":35,"n":36,"e":"Thalassery Dum Biryani Chicken/Beef/ Mutton","a":"برياني كنعد","s":2,"t":"15/15/17","p":[15.0,15.0,17.0],"c":0,"v":[["Regular","عادي",15.0],["Medium","وسط",15.0],["Large","كبير",17.0]]},{"id":36,"n":37,"e":"Chicken 65 Biryani","a":"برياني دجاج 65","s":2,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":37,"n":38,"e":"Prawns Biryani","a":"برياني روبيان","s":2,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":38,"n":39,"e":"Tikka Biryani","a":"برياني تكا","s":2,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":39,"n":40,"e":"Kabab Biryani","a":"برياني كباب","s":2,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":40,"n":41,"e":"Hamour Biryani","a":"برياني هامور","s":2,"t":"ASP","p":[],"c":1,"v":null},{"id":41,"n":42,"e":"Beef Biryani","a":"برياني لحم بقري","s":2,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":42,"n":43,"e":"Vegetable Biryani","a":"برياني خضار","s":2,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":43,"n":44,"e":"Wings Biryani","a":"برياني جوانح دجاج","s":2,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":44,"n":45,"e":"Egg Biryani","a":"برياني بيض","s":2,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":45,"n":516,"e":"King Fish Biryani","a":"برياني كنعد","s":2,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":46,"n":46,"e":"Vegetable Pulavo","a":"خضار بولافو","s":2,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":47,"n":47,"e":"Chicken Pulavo","a":"دجاج بولافو","s":2,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":48,"n":48,"e":"Mutton Pulavo","a":"لحم بولافو","s":2,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":49,"n":49,"e":"Dal Khichdi","a":"دال خيشدي","s":2,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":50,"n":50,"e":"Biryani Rice","a":"أرز برياني","s":2,"t":"8.00","p":[8.0],"c":0,"v":null},{"id":51,"n":51,"e":"White Rice","a":"أرز أبيض","s":2,"t":"6.00","p":[6.0],"c":0,"v":null},{"id":52,"n":52,"e":"Jeera Rice","a":"أرز جيرا","s":2,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":53,"n":53,"e":"Curd Rice","a":"أرز بالروب","s":2,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":54,"n":54,"e":"Grill Chi. Biryani (Half/Full)","a":"برياني دجاج مشوي (نصف/كامل)","s":2,"t":"20/30","p":[20.0,30.0],"c":0,"v":[["Half","نصف",20.0],["Full","كامل",30.0]]},{"id":55,"n":55,"e":"Mutton Biryani","a":"برياني لحم","s":2,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":56,"n":56,"e":"Chi. Dum Biryani","a":"برياني دجاج بخار","s":2,"t":"14.50","p":[14.5],"c":0,"v":null},{"id":57,"n":57,"e":"Sherry Biryani","a":"شيري برياني","s":2,"t":"ASP","p":[],"c":1,"v":null},{"id":58,"n":58,"e":"MIXED GRILL","a":"مشاوي مشكلة","s":3,"t":"40/66/114","p":[40.0,66.0,114.0],"c":0,"v":[["Regular","عادي",40.0],["Medium","وسط",66.0],["Large","كبير",114.0]]},{"id":59,"n":59,"e":"GRILL CHICKEN","a":"دجاج مشوي","s":3,"t":"18/29","p":[18.0,29.0],"c":0,"v":[["Regular","عادي",18.0],["Large","كبير",29.0]]},{"id":60,"n":60,"e":"Lamb Chops","a":"ريش","s":3,"t":"30.00","p":[30.0],"c":0,"v":null},{"id":61,"n":61,"e":"Kabab Tikka Mix","a":"كباب تكا مشكل","s":3,"t":"24.00","p":[24.0],"c":0,"v":null},{"id":62,"n":62,"e":"Arayes","a":"عرايس","s":3,"t":"22.00","p":[22.0],"c":0,"v":null},{"id":63,"n":63,"e":"Sheesh Tawook","a":"شيش طاووق","s":3,"t":"26.00","p":[26.0],"c":0,"v":null},{"id":64,"n":64,"e":"Grilled Chi. Breast white Rice & Juice","a":"صدر دجاج مشوي أرز أبيض وعصير","s":3,"t":"23.00","p":[23.0],"c":0,"v":null},{"id":65,"n":65,"e":"Kabab Chi. /Mutton","a":"كباب دجاج/لحم","s":3,"t":"26/27","p":[26.0,27.0],"c":0,"v":[["Kabab Chi.","كباب دجاج",26.0],["Mutton","لحم",27.0]]},{"id":66,"n":66,"e":"Mix Kabab","a":"كباب مشكل","s":3,"t":"25.00","p":[25.0],"c":0,"v":null},{"id":67,"n":67,"e":"Tikka Chi./ Mutton","a":"دجاج تكا/لحم","s":3,"t":"26/27","p":[26.0,27.0],"c":0,"v":[["Tikka Chi.","دجاج تكا",26.0],["Mutton","لحم",27.0]]},{"id":68,"n":68,"e":"Grill Chi. Wings","a":"جوانح دجاج مشوي","s":3,"t":"23.00","p":[23.0],"c":0,"v":null},{"id":69,"n":69,"e":"Grilled Hamour","a":"هامور مشوي","s":3,"t":"ASP","p":[],"c":1,"v":null},{"id":70,"n":70,"e":"Grilled Sherry/ Seabream","a":"شيري /سيبريم مشوي","s":3,"t":"ASP","p":[],"c":1,"v":null},{"id":71,"n":71,"e":"Grilled Prawns","a":"روبيان مشوي","s":3,"t":"ASP","p":[],"c":1,"v":null},{"id":72,"n":72,"e":"Grilled King Fish","a":"كنعد مشوي","s":3,"t":"ASP","p":[],"c":1,"v":null},{"id":73,"n":73,"e":"Peri Peri Special Charcoal","a":"دجاج على الفحم بيري بيري خاص","s":4,"t":"17/24/43","p":[17.0,24.0,43.0],"c":0,"v":[["Regular","عادي",17.0],["Medium","وسط",24.0],["Large","كبير",43.0]]},{"id":74,"n":74,"e":"Green Chilli Chi. Charcoal Spicy","a":"دجاج على الفحم شيلي أخضر حار","s":4,"t":"16/23/42","p":[16.0,23.0,42.0],"c":0,"v":[["Regular","عادي",16.0],["Medium","وسط",23.0],["Large","كبير",42.0]]},{"id":75,"n":75,"e":"Mix Chi. Charcoal","a":"دجاج على الفحم مشكل","s":4,"t":"18/21/44","p":[18.0,21.0,44.0],"c":0,"v":[["Regular","عادي",18.0],["Medium","وسط",21.0],["Large","كبير",44.0]]},{"id":76,"n":76,"e":"Pepper Chicken Charcoal","a":"دجاج على الفحم فلفل","s":4,"t":"16/23/41","p":[16.0,23.0,41.0],"c":0,"v":[["Regular","عادي",16.0],["Medium","وسط",23.0],["Large","كبير",41.0]]},{"id":77,"n":77,"e":"Normal Chicken Charcoal","a":"دجاج على الفحم عادي","s":4,"t":"16/23/41","p":[16.0,23.0,41.0],"c":0,"v":[["Regular","عادي",16.0],["Medium","وسط",23.0],["Large","كبير",41.0]]},{"id":78,"n":78,"e":"Lymme Sp. Chicken Charcoal","a":"دجاج على الفحم ليمي خاص","s":4,"t":"16/23/41","p":[16.0,23.0,41.0],"c":0,"v":[["Regular","عادي",16.0],["Medium","وسط",23.0],["Large","كبير",41.0]]},{"id":79,"n":79,"e":"Alfredo pasta","a":"باستا ألفريدو","s":5,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":80,"n":80,"e":"Mac Cheese Pasta","a":"ماك جبن باستا","s":5,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":81,"n":81,"e":"Pesto Pasta","a":"باستا بيستو","s":5,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":82,"n":82,"e":"Mix Sauce Pasta","a":"باستا صلصة مشكلة","s":5,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":83,"n":83,"e":"Seafood Pasta","a":"باستا بحرية","s":5,"t":"25.00","p":[25.0],"c":0,"v":null},{"id":84,"n":84,"e":"Red Sauce Pasta","a":"باستا صلصة أحمر","s":5,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":85,"n":85,"e":"Hot & Sour Veg./Chi.","a":"حار وحامض خضار/دجاج","s":6,"t":"09/10","p":[9.0,10.0],"c":0,"v":[["Hot & Sour Veg.","حار وحامض خضار",9.0],["Chi.","دجاج",10.0]]},{"id":86,"n":86,"e":"Mutton Soup","a":"شوربة لحم","s":6,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":87,"n":87,"e":"Prawns Soup","a":"شوربة روبيان","s":6,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":88,"n":88,"e":"Clear Soup Veg./ Chi.","a":"شوربة صافية دجاج/خضار","s":6,"t":"08/10","p":[8.0,10.0],"c":0,"v":[["Clear Soup Veg.","شوربة صافية دجاج",8.0],["Chi.","خضار",10.0]]},{"id":89,"n":89,"e":"Manchow Veg. /Chi.","a":"مانشو خضار/دجاج","s":6,"t":"09/10","p":[9.0,10.0],"c":0,"v":[["Manchow Veg.","مانشو خضار",9.0],["Chi.","دجاج",10.0]]},{"id":90,"n":90,"e":"Sweet Corn Veg. /Chi.","a":"ذرة حلوة خضار/دجاج","s":6,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":91,"n":91,"e":"Chicken Soup","a":"شوربة دجاج","s":6,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":92,"n":92,"e":"Mushroom Noodle","a":"معكرونة مشروم","s":6,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":93,"n":93,"e":"Mutton Hot & Sour","a":"لحم حار وحامض","s":6,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":94,"n":94,"e":"Chi. Mushroom Soup","a":"شوربة دجاج مشروم","s":6,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":95,"n":95,"e":"Yogurt Salad","a":"سلطة بالروب","s":7,"t":"10/14","p":[10.0,14.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",14.0]]},{"id":96,"n":96,"e":"Arabic Salad","a":"سلطة عربية","s":7,"t":"12/15","p":[12.0,15.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",15.0]]},{"id":97,"n":97,"e":"Tabouleh Salad","a":"سلطة تبولة","s":7,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":98,"n":98,"e":"Green Salad","a":"سلطة خضراء","s":7,"t":"10/14","p":[10.0,14.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",14.0]]},{"id":99,"n":99,"e":"Hummus","a":"حمص","s":7,"t":"07/10","p":[7.0,10.0],"c":0,"v":[["Regular","عادي",7.0],["Large","كبير",10.0]]},{"id":100,"n":100,"e":"Garlic Paste","a":"ثوم معجون","s":7,"t":"05/10","p":[5.0,10.0],"c":0,"v":[["Regular","عادي",5.0],["Large","كبير",10.0]]},{"id":101,"n":101,"e":"Lymme Sp. Salad","a":"سلطة ليمي خاصة","s":7,"t":"14/16","p":[14.0,16.0],"c":0,"v":[["Regular","عادي",14.0],["Large","كبير",16.0]]},{"id":102,"n":102,"e":"Fattoush Salad","a":"سلطة فطوش","s":7,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":103,"n":103,"e":"Chicken Dry Fry","a":"دجاج جاف مقلي","s":8,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":104,"n":104,"e":"Dragon Chicken","a":"دجاج دراجون","s":8,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":105,"n":105,"e":"Prawns Manchurian Dry/ Gravy","a":"روبيان منشوريا جاف/مرق","s":8,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":106,"n":106,"e":"Mushroom Dry Fry","a":"مشروم جاف مقلي","s":8,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":107,"n":107,"e":"Crispy Fried Veg.","a":"كريسبي مقلي خضار","s":8,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":108,"n":108,"e":"Gobi 65","a":"جوبي 65","s":8,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":109,"n":109,"e":"Gobi Dry Fry","a":"جوبي جاف مقلي","s":8,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":110,"n":110,"e":"Chilli Gobi Dry/ Gravy","a":"شيلي جوبي جاف/مرق","s":8,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":111,"n":111,"e":"Chilli Paneer Dry/ Gravy","a":"شيلي بانير جاف/مرق","s":8,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":112,"n":112,"e":"Prawns Chilli","a":"روبيان شيلي","s":8,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":113,"n":113,"e":"Ginger Prawns","a":"روبيان زنجبيل","s":8,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":114,"n":114,"e":"Garlic Prawns","a":"روبيان ثوم","s":8,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":115,"n":115,"e":"Prawns 65","a":"روبيان 65","s":8,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":116,"n":116,"e":"Prawns Dry Fry","a":"روبيان مقلي جاف","s":8,"t":"19.00","p":[19.0],"c":0,"v":null},{"id":117,"n":117,"e":"Prawns Dry Pepper","a":"روبيان فلفل جاف","s":8,"t":"19.00","p":[19.0],"c":0,"v":null},{"id":118,"n":118,"e":"Gobi Manchurian","a":"جوبي منشوريا","s":8,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":119,"n":119,"e":"Chilli Mushroom","a":"مشروم شيلي","s":8,"t":"13.50","p":[13.5],"c":0,"v":null},{"id":120,"n":120,"e":"Paneer Manchurian","a":"بانير منشوريا","s":8,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":121,"n":121,"e":"Chicken Chilli","a":"دجاج شيلي","s":8,"t":"14.50","p":[14.5],"c":0,"v":null},{"id":122,"n":122,"e":"Ginger Chicken","a":"دجاج زنجبيل","s":8,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":123,"n":123,"e":"Garlic Chicken","a":"دجاج ثوم","s":8,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":124,"n":124,"e":"Chi. Schezwan","a":"دجاج سيزوان","s":8,"t":"16.50","p":[16.5],"c":0,"v":null},{"id":125,"n":125,"e":"Chicken 65","a":"دجاج 65","s":8,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":126,"n":126,"e":"Chi. Wings Starter","a":"جوانح دجاج مقبلات","s":8,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":127,"n":127,"e":"Crispy Chicken","a":"دجاج كريسبي","s":8,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":128,"n":128,"e":"Chilli Honey Slice Chi.","a":"دجاج عسل شيلي سلايس","s":8,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":129,"n":129,"e":"Beef Dry Fry","a":"لحم بقري مقلي جاف","s":8,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":130,"n":130,"e":"Beef with Coconut","a":"لحم بقري مع جوز الهند","s":8,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":131,"n":131,"e":"Drums of Heaven","a":"درامس هيفان","s":8,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":132,"n":132,"e":"Chicken Lollipop","a":"دجاج لولي بوب","s":8,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":133,"n":133,"e":"Chicken Curry","a":"دجاج كاري","s":9,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":134,"n":134,"e":"Methi Chicken","a":"دجاج ميتي","s":9,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":135,"n":135,"e":"Chicken Masala","a":"دجاج مسالا","s":9,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":136,"n":136,"e":"Chicken Sagoti","a":"دجاج ساغوتي","s":9,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":137,"n":137,"e":"Chicken Maharaja","a":"دجاج مهاراجا","s":9,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":138,"n":138,"e":"Andhra Chicken","a":"دجاج أندرا","s":9,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":139,"n":139,"e":"Chi. Hyderabadi","a":"دجاج حيدر ابادي","s":9,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":140,"n":140,"e":"Chi. Pepper Masala","a":"دجاج فلفل مسالا","s":9,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":141,"n":141,"e":"Chi. Tikka Masala","a":"دجاج تكا مسالا","s":9,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":142,"n":142,"e":"Chi. Shahi Korma","a":"دجاج شاهي كورما","s":9,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":143,"n":143,"e":"Chi. Dopyaza","a":"دجاج دوبيازا","s":9,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":144,"n":144,"e":"Chi. Mugalai","a":"دجاج موغلاي","s":9,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":145,"n":145,"e":"Chi. Kolapuri","a":"دجاج كولابوري","s":9,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":146,"n":146,"e":"Lymme Sp. Chicken","a":"دجاج ليمي خاص","s":9,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":147,"n":147,"e":"Chicken Chukka","a":"دجاج شوكا","s":9,"t":"13.50","p":[13.5],"c":0,"v":null},{"id":148,"n":148,"e":"Chicken Kuruma","a":"دجاج كورما","s":9,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":149,"n":149,"e":"Butter Chicken Boneless","a":"دجاج زبدة بدون عظم","s":9,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":150,"n":150,"e":"Chicken Kadai","a":"دجاج كداي","s":9,"t":"13.50","p":[13.5],"c":0,"v":null},{"id":151,"n":151,"e":"Chicken Musallam","a":"دجاج مسلم","s":9,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":152,"n":152,"e":"Chana Masala","a":"شانا مسالا","s":10,"t":"8.00","p":[8.0],"c":0,"v":null},{"id":153,"n":153,"e":"Bhindi Masala","a":"بهندي مسالا","s":10,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":154,"n":154,"e":"Bhindi Fry","a":"بهندي مقلي","s":10,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":155,"n":155,"e":"Malai Kofta","a":"ملاي كفتة","s":10,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":156,"n":156,"e":"Veg. Kofta","a":"خضار كفتة","s":10,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":157,"n":157,"e":"Veg. Kadai","a":"خضار كداي","s":10,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":158,"n":158,"e":"Veg. Navaratna Kuruma","a":"خضار نافاراتنا كوروما","s":10,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":159,"n":159,"e":"Mix Veg. Curry","a":"خضار مشكل كاري","s":10,"t":"9.50","p":[9.5],"c":0,"v":null},{"id":160,"n":160,"e":"Dal Fry","a":"دال مقلي","s":10,"t":"8.00","p":[8.0],"c":0,"v":null},{"id":161,"n":161,"e":"Jeera Tadka","a":"جيرا تادكا","s":10,"t":"9.50","p":[9.5],"c":0,"v":null},{"id":162,"n":162,"e":"Paneer Butter Masala","a":"بانير زبدة مسالا","s":10,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":163,"n":163,"e":"Paneer Kadai","a":"بانير كداي","s":10,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":164,"n":164,"e":"Paneer Shahi Kuruma","a":"بانير شاهي كورما","s":10,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":165,"n":165,"e":"Mushroom Masala","a":"مشروم مسالا","s":10,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":166,"n":166,"e":"Aloo Mutter Masala","a":"ألو متر مسالا","s":10,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":167,"n":167,"e":"Paneer Mutter","a":"بانير متر","s":10,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":168,"n":168,"e":"Aloo Gobi","a":"ألو جوبي","s":10,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":169,"n":169,"e":"Aloo Jeera Dry","a":"ألو جيرا جاف","s":10,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":170,"n":170,"e":"Paneer Burji","a":"بانير بورجي","s":10,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":171,"n":171,"e":"Paneer Malai Kofta","a":"بانير ملاي كفتة","s":10,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":172,"n":172,"e":"Aloo Mutter","a":"ألو متر","s":10,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":173,"n":173,"e":"Veg. Kuruma","a":"خضار كوروما","s":10,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":174,"n":174,"e":"Aloo Palak","a":"ألو بالاك","s":10,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":175,"n":175,"e":"Palak Paneer","a":"بالاك بانير","s":10,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":176,"n":176,"e":"Paneer Tikka Masala","a":"بانير تكا مسالا","s":10,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":177,"n":177,"e":"Mutton Curry","a":"لحم كاري","s":11,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":178,"n":178,"e":"Mutton Kuruma","a":"لحم كورما","s":11,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":179,"n":179,"e":"Mutton Chettinad","a":"لحم شيتناد","s":11,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":180,"n":180,"e":"Mutton Mughalai","a":"لحم موغلاي","s":11,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":181,"n":181,"e":"Mutton Pepper Fry","a":"لحم فلفل مقلي","s":11,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":182,"n":182,"e":"Mutton Pepper Masala","a":"لحم فلفل مسالا","s":11,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":183,"n":183,"e":"Mutton Lahori","a":"لحم لاهوري","s":11,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":184,"n":184,"e":"Egg Curry/ Masala","a":"بيض كاري / مسالا","s":12,"t":"8/10","p":[8.0,10.0],"c":0,"v":[["Egg Curry","بيض كاري",8.0],["Masala","مسالا",10.0]]},{"id":185,"n":185,"e":"Egg Burji","a":"بيض بورجي","s":12,"t":"8.00","p":[8.0],"c":0,"v":null},{"id":186,"n":186,"e":"Egg Omelette","a":"بيض أومليت","s":12,"t":"2/4","p":[2.0,4.0],"c":0,"v":[["Regular","عادي",2.0],["Large","كبير",4.0]]},{"id":187,"n":187,"e":"Egg Half Fry","a":"بيضة نصف مقلية","s":12,"t":"2.00","p":[2.0],"c":0,"v":null},{"id":188,"n":188,"e":"Fish Curry","a":"سمك كاري","s":13,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":189,"n":189,"e":"Fish Masala","a":"سمك مسالا","s":13,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":190,"n":190,"e":"Prawns Pepper Masala","a":"روبيان فلفل مسالا","s":13,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":191,"n":191,"e":"Sherry Fry","a":"شيري مقلي","s":13,"t":"ASP","p":[],"c":1,"v":null},{"id":192,"n":192,"e":"King Fish Fry 1pc","a":"كنعد مقلي 1 قطع","s":13,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":193,"n":193,"e":"Beef Curry","a":"لحم بقري كاري","s":14,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":194,"n":194,"e":"Beef Masala","a":"لحم بقري مسالا","s":14,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":195,"n":195,"e":"Beef Fry","a":"لحم بقري مقلي","s":14,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":196,"n":196,"e":"Beef Kadai","a":"لحم بقري كداي","s":14,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":197,"n":197,"e":"Beef Pepper Masala","a":"لحم بقري فلفل مسالا","s":14,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":198,"n":198,"e":"Kothu Poratta","a":"كوثو باراتا","s":15,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":199,"n":199,"e":"Non veg Thali","a":"ثالي غير خضار","s":15,"t":"22.00","p":[22.0],"c":0,"v":null},{"id":200,"n":200,"e":"Veg Thali","a":"ثالي خضار","s":15,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":201,"n":201,"e":"Mutton Kadai","a":"لحم كداي","s":15,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":202,"n":202,"e":"Prawns Masala","a":"روبيان مسالا","s":15,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":203,"n":203,"e":"Mutton Masala","a":"لحم مسالا","s":15,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":204,"n":204,"e":"Grill Chicken Fried Rice / White Rice","a":"أرز مقلي دجاج مشوي /أرز أبيض","s":16,"t":"Grill Chi. Half 22.00 / Grill Chi. Full 30.00","p":[22.0,30.0],"c":0,"v":[["Grill Chicken Fried Rice","أرز مقلي دجاج مشوي",22.0],["White Rice","أرز أبيض",30.0]]},{"id":205,"n":205,"e":"Fried Rice/Noodles Combo","a":"كومبو أرز مقلي/معكرونة","s":16,"t":"Chicken 26.00 / Vegetabale 22.00","p":[26.0,22.0],"c":0,"v":[["Fried Rice","كومبو أرز مقلي",26.0],["Noodles Combo","معكرونة",22.0]]},{"id":206,"n":206,"e":"Schezwan Fried Rice/ Noodles Combo","a":"كومبو أرز مقلي/معكرونة شيزوان","s":16,"t":"28.00","p":[28.0],"c":0,"v":null},{"id":207,"n":207,"e":"Broasted with Noodles/ Fried Rice Combo","a":"كومبو بروستد مع معكرونة/أرز مقلي","s":16,"t":"28.00","p":[28.0],"c":0,"v":null},{"id":208,"n":208,"e":"Chicken Biriyani Combo","a":"كومبو برياني دجاج","s":16,"t":"26.00","p":[26.0],"c":0,"v":null},{"id":209,"n":209,"e":"North Indian Ghee Rice Combo","a":"كومبو أرز سمن شمال الهندي","s":16,"t":"Chicken 18.00 / Beef 20.00","p":[18.0,20.0],"c":0,"v":[["Regular","عادي",18.0],["Large","كبير",20.0]]},{"id":210,"n":210,"e":"Lymme Sp. Combo Meal","a":"وجبة كومبو ليمي خاص","s":16,"t":"36.00","p":[36.0],"c":0,"v":null},{"id":211,"n":211,"e":"Chapati Combo","a":"كومبو شاباتي","s":16,"t":"Chicken 18.00 / Beef 20.00","p":[18.0,20.0],"c":0,"v":[["Regular","عادي",18.0],["Large","كبير",20.0]]},{"id":212,"n":212,"e":"White Rice with Manchurian Combo","a":"كومبو أرز أبيض مع مانشوريان","s":16,"t":"28.00","p":[28.0],"c":0,"v":null},{"id":213,"n":213,"e":"Veg. Fried Rice Combo","a":"كومبو أرز مقلي خضار","s":16,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":214,"n":214,"e":"Choice Meal Combo","a":"كومبو وجبة اختيارك","s":16,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":215,"n":215,"e":"Choice Meal Combo","a":"كومبو وجبة اختيارك","s":16,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":216,"n":216,"e":"Chicken Fried Rice","a":"أرز مقلي دجاج","s":17,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":217,"n":217,"e":"Chi. Szwn. Fried Rice","a":"أرز مقلي دجاج شيزوان","s":17,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":218,"n":218,"e":"Chi. Singapore F. R.","a":"أرز مقلي دجاج سنغافورة","s":17,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":219,"n":219,"e":"Egg Fried Rice","a":"أرز مقلي بيض","s":17,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":220,"n":220,"e":"Mutton Fried Rice","a":"أرز مقلي لحم","s":17,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":221,"n":221,"e":"Mutton Szwn. F.R.","a":"أرز مقلي لحم شيزوان","s":17,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":222,"n":222,"e":"Prawns Fried Rice","a":"أرز مقلي روبيان","s":17,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":223,"n":223,"e":"Prawns Szwn. F.R.","a":"أرز مقلي روبيان شيزوان","s":17,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":224,"n":224,"e":"Seafood Fried Rice","a":"أرز مقلي بحرية","s":17,"t":"26.00","p":[26.0],"c":0,"v":null},{"id":225,"n":225,"e":"Veg. Fried Rice","a":"أرز مقلي خضار","s":18,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":226,"n":226,"e":"Mushroom Fried Rice","a":"أرز مقلي مشروم","s":18,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":227,"n":227,"e":"Veg. Szwn. Fried Rice","a":"أرز مقلي خضار شيزوان","s":18,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":228,"n":228,"e":"Veg. Singapore F.R.","a":"أرز مقلي خضار سنغافورة","s":18,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":229,"n":229,"e":"Paneer Fried Rice","a":"أرز مقلي بانير","s":18,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":230,"n":230,"e":"Paneer Szwn F.R.","a":"أرز مقلي بانير شيزوان","s":18,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":231,"n":231,"e":"Charcoal With Fried Rice Spicy/Normal (Qtr / Half / Full)","a":"دجاج على الفحم مع أرز مقلي","s":19,"t":"22/28/48","p":[22.0,28.0,48.0],"c":0,"v":[["Qtr","عادي",22.0],["Half","وسط",28.0],["Full","كبير",48.0]]},{"id":232,"n":232,"e":"Chi./Beef Manchurian Triple Schezwan Fried Rice","a":"أرز مقلي شيزوان تريبل مانشوريان دجاج/لحم بقر","s":19,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":233,"n":233,"e":"Chi. Tikka Fried Rice Spicy/Normal","a":"أرز مقلي دجاج تكا","s":19,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":234,"n":234,"e":"Chi./Beef Manchurian Fried Rice","a":"دجاج/لحم بقري أرز مقلي منشوريان","s":19,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":235,"n":235,"e":"Beef Fried Rice","a":"أرز مقلي لحم بقري","s":19,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":236,"n":236,"e":"Mix Fried Rice/ Mix Schezwan Fried Rice","a":"أرز مقلي مشكل/أرز مقلي شيزوان مشكل","s":19,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":237,"n":237,"e":"Manchurian Chi./Beef Triple Noodles","a":"منشوريان دجاج/لحم بقري معكرونة ثلاثية","s":20,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":238,"n":238,"e":"Singapore Noodles (Chi./ Beef)","a":"معكرونة سنغافورة (دجاج/لحم بقري)","s":20,"t":"16/18","p":[16.0,18.0],"c":0,"v":[["Chi.","دجاج",16.0],["Beef","لحم بقري",18.0]]},{"id":239,"n":239,"e":"Schezwan Noodles (veg./ Chi./Beef/ Prawns)","a":"معكرونة شيزوان (خضار/دجاج/لحم بقري/روبيان)","s":20,"t":"15/16/17/19","p":[15.0,16.0,17.0,19.0],"c":0,"v":[["Veg.","خضار",15.0],["Chi.","دجاج",16.0],["Beef","لحم بقري",17.0],["Prawns","روبيان",19.0]]},{"id":240,"n":240,"e":"Mix Noodles / Mix Schezwan Noodles","a":"معكرونة مشكلة/معكرونة شيزوان مشكلة","s":20,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":241,"n":241,"e":"Veg. Noodles","a":"معكرونة خضار","s":21,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":242,"n":242,"e":"Veg. Hakka Noodles","a":"معكرونة هاكا خضار","s":21,"t":"14.50","p":[14.5],"c":0,"v":null},{"id":243,"n":243,"e":"Mushroom Noodles","a":"معكرونة مشروم","s":21,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":244,"n":244,"e":"Egg Szwn Noodles","a":"معكرونة بيض شيزوان","s":22,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":245,"n":245,"e":"Egg Noodles","a":"معكرونة بيض","s":22,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":246,"n":246,"e":"Chicken Noodles","a":"معكرونة دجاج","s":22,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":247,"n":247,"e":"Chi. Hakka Noodles","a":"معكرونة دجاج هاكا","s":22,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":248,"n":248,"e":"Mutton Noodles","a":"معكرونة لحم","s":22,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":249,"n":249,"e":"Prawns Noodles","a":"معكرونة روبيان","s":22,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":250,"n":250,"e":"Beef Noodles","a":"معكرونة لحم بقري","s":22,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":251,"n":251,"e":"Chi. Tikka Noodles","a":"معكرونة دجاج تكا","s":22,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":252,"n":252,"e":"Chi. Tikka Szwn Noodles","a":"معكرونة دجاج تكا شيزوان","s":22,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":253,"n":253,"e":"Seafood Mix Noodles","a":"معكرونة بحرية مشكل","s":22,"t":"27.00","p":[27.0],"c":0,"v":null},{"id":254,"n":254,"e":"Bulalo w? ? Rice / Biriyani Rice / ?","a":"بولالو ? أرز مقلي","s":23,"t":"25/27/29","p":[25.0,27.0,29.0],"c":0,"v":[["Bulalo w? ? Rice","عادي",25.0],["Biriyani Rice","وسط",27.0],["?","كبير",29.0]]},{"id":255,"n":255,"e":"Bulasing with White Rice / Biriyani Rice /Fried Rice /Noodles","a":"بولاسينج مع أرز أبيض/أرز برياني/أرز مقلي/معكرونة","s":23,"t":"26/28/29/30","p":[26.0,28.0,29.0,30.0],"c":0,"v":[["Bulasing with White Rice","بولاسينج مع أرز أبيض",26.0],["Biriyani Rice","أرز برياني",28.0],["Fried Rice","أرز مقلي",29.0],["Noodles","معكرونة",30.0]]},{"id":256,"n":256,"e":"Binagoongan Baka with White Rice / Biriyani Rice","a":"بيناغونجان باكا","s":23,"t":"25/27","p":[25.0,27.0],"c":0,"v":[["Regular","عادي",25.0],["Large","كبير",27.0]]},{"id":257,"n":257,"e":"Tinola with White Rice / Biriyani Rice","a":"تينولا","s":23,"t":"22/24","p":[22.0,24.0],"c":0,"v":[["Tinola with White Rice","عادي",22.0],["Biriyani Rice","كبير",24.0]]},{"id":258,"n":258,"e":"?gang Na Bangus with White Rice / Biriyani Rice","a":"سينيجانج نا بانجوس","s":23,"t":"25/27","p":[25.0,27.0],"c":0,"v":[["Regular","عادي",25.0],["Large","كبير",27.0]]},{"id":259,"n":259,"e":"Sinampalukang Manok with White Rice / Biriyani Rice","a":"سينامبالوكانج مانوك","s":23,"t":"25/27","p":[25.0,27.0],"c":0,"v":[["Regular","عادي",25.0],["Large","كبير",27.0]]},{"id":260,"n":260,"e":"Papaitan with White Rice / Biriyani Rice","a":"بابايتان","s":23,"t":"20/22","p":[20.0,22.0],"c":0,"v":[["Papaitan with White Rice","عادي",20.0],["Biriyani Rice","كبير",22.0]]},{"id":261,"n":261,"e":"Sinigang Na Hipon with White Rice / Biriyani Rice","a":"سينيجانج نا هيبون","s":23,"t":"28/30","p":[28.0,30.0],"c":0,"v":[["Regular","عادي",28.0],["Large","كبير",30.0]]},{"id":262,"n":262,"e":"Shrimp With. Cajun with White Rice / Biriyani Rice","a":"روبيان مع كاجون","s":23,"t":"30/32","p":[30.0,32.0],"c":0,"v":[["Regular","عادي",30.0],["Large","كبير",32.0]]},{"id":263,"n":263,"e":"Goto Batangas with White Rice / Biriyani Rice","a":"غوتو باتانجاس","s":23,"t":"25/27","p":[25.0,27.0],"c":0,"v":[["Regular","عادي",25.0],["Large","كبير",27.0]]},{"id":264,"n":264,"e":"Chi/Beef kaldirita","a":"دجاج/لحم بقري كالديريتا","s":24,"t":"25.00","p":[25.0],"c":0,"v":null},{"id":265,"n":265,"e":"Chi./ Beef Menudo","a":"دجاج/لحم بقري مينودو","s":24,"t":"25.00","p":[25.0],"c":0,"v":null},{"id":266,"n":266,"e":"Beef Igado","a":"لحم بقري إيجادو","s":24,"t":"22.00","p":[22.0],"c":0,"v":null},{"id":267,"n":267,"e":"Beef Pigar Pigar","a":"لحم بقري بيجار بيجار","s":24,"t":"22.00","p":[22.0],"c":0,"v":null},{"id":268,"n":268,"e":"Beef Salpicao","a":"لحم بقري سالبيكاو","s":24,"t":"22.00","p":[22.0],"c":0,"v":null},{"id":269,"n":269,"e":"Bulalo Steak","a":"بولالو ستيك","s":24,"t":"30.00","p":[30.0],"c":0,"v":null},{"id":270,"n":270,"e":"Paksiw n Bangus","a":"باكسيو نا بانجوس","s":24,"t":"23.00","p":[23.0],"c":0,"v":null},{"id":271,"n":271,"e":"Garlic Butter Shrimp","a":"روبيان زبدة ثوم","s":24,"t":"25.00","p":[25.0],"c":0,"v":null},{"id":272,"n":272,"e":"Salted Egg Crabs","a":"كراب بيض ملح","s":24,"t":"25.00","p":[25.0],"c":0,"v":null},{"id":273,"n":273,"e":"Crabs Special","a":"? كراب خاص","s":24,"t":"25.00","p":[25.0],"c":0,"v":null},{"id":274,"n":274,"e":"Adobong pusit","a":"? بوسيت","s":24,"t":"22.00","p":[22.0],"c":0,"v":null},{"id":275,"n":275,"e":"Adobong kangkong","a":"? كانجكونج","s":24,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":276,"n":276,"e":"Laing","a":"لاينج","s":24,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":277,"n":277,"e":"Pakbet with Shrimp","a":"باكبيت مع روبيان","s":24,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":278,"n":278,"e":"Ginataang Sitaw kalabasa w/ Shrimp","a":"جيناتانج سيتاو كلاباسا مع روبيان","s":24,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":279,"n":279,"e":"Tortang Talong","a":"تورتانج تالونج","s":24,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":280,"n":280,"e":"Ginisang Ampalaya","a":"جينيسانج أمبالايا","s":24,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":281,"n":281,"e":"Aroscaldo","a":"أروسكالدو","s":24,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":282,"n":282,"e":"Goto king","a":"جوتو كينج","s":24,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":283,"n":283,"e":"Sopas","a":"سوباس","s":24,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":284,"n":284,"e":"Chicken Mami","a":"مامي دجاج","s":24,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":285,"n":285,"e":"Beef Mami","a":"مامي لحم بقري","s":24,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":286,"n":286,"e":"Mami Bulalo","a":"مامي بولالو","s":24,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":287,"n":287,"e":"Mami Batangas","a":"مامي باتانجاس","s":24,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":288,"n":288,"e":"Fry Tufo","a":"توفو مقلي","s":24,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":289,"n":289,"e":"Fry kalamari","a":"كالاماري مقلي","s":24,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":290,"n":290,"e":"Grilled Bangus w. Rice","a":"بانجوس مشوي مع أرز","s":25,"t":"35.00","p":[35.0],"c":0,"v":null},{"id":291,"n":291,"e":"Kanto Style w. Rice","a":"كانتو ستايل مع أرز","s":25,"t":"30.00","p":[30.0],"c":0,"v":null},{"id":292,"n":292,"e":"Daing Na Bangus w. Rice","a":"داينج نا بانجوس مع أرز","s":25,"t":"27.00","p":[27.0],"c":0,"v":null},{"id":293,"n":293,"e":"Balbacua","a":"بالباكوا","s":25,"t":"25.00","p":[25.0],"c":0,"v":null},{"id":294,"n":294,"e":"Sarsiadong Tilapia","a":"سارسيادونج بلطي","s":25,"t":"22.00","p":[22.0],"c":0,"v":null},{"id":295,"n":295,"e":"Bopis with Rice","a":"بوبيس مع أرز","s":25,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":296,"n":296,"e":"Grilled Tilapia w. Rice","a":"بلطي مشوي مع أرز","s":25,"t":"27.00","p":[27.0],"c":0,"v":null},{"id":297,"n":297,"e":"Siomai","a":"سيوماي","s":25,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":298,"n":298,"e":"Beef Steak w. Rice White Rice / Biriyani Rice / Fried Rice /Noodles","a":"ستيك لحم بقري مع أرز","s":25,"t":"22/24/26/28","p":[22.0,24.0,26.0,28.0],"c":0,"v":[["Option 1","خيار 1",22.0],["Option 2","خيار 2",24.0],["Option 3","خيار 3",26.0],["Option 4","خيار 4",28.0]]},{"id":299,"n":299,"e":"Chi./ Beef Chopsuey w. Rice White Rice / Biriyani Rice / Fried Rice /Noodles","a":"دجاج/لحم بقري شوبسوي مع أرز","s":25,"t":"20/22/24/25","p":[20.0,22.0,24.0,25.0],"c":0,"v":[["Option 1","خيار 1",20.0],["Option 2","خيار 2",22.0],["Option 3","خيار 3",24.0],["Option 4","خيار 4",25.0]]},{"id":300,"n":300,"e":"Pancit Batil Patong White Rice / Biriyani Rice / Fried Rice","a":"بانسيت باتيل باتونج","s":25,"t":"25/27/29","p":[25.0,27.0,29.0],"c":0,"v":[["Regular","عادي",25.0],["Medium","وسط",27.0],["Large","كبير",29.0]]},{"id":301,"n":301,"e":"Seafood Cajun - Crab, Mussels, Shells, Calamaries Shrimps, 1 Pichers Ice Tea, Unli. Rice","a":"","s":26,"t":"80/120","p":[80.0,120.0],"c":0,"v":[["Regular","عادي",80.0],["Large","كبير",120.0]]},{"id":302,"n":302,"e":"Inihaw at Prito - ?ng Na Bangus, Letchon Manok ?n Inasal, Fry Tilapia, Fry Talong ?a, Fry Calamaries, 1 Pichers Ice Tea, Unli. Rice","a":"","s":26,"t":"80/125","p":[80.0,125.0],"c":0,"v":[["Regular","عادي",80.0],["Large","كبير",125.0]]},{"id":303,"n":303,"e":"Set- A - Bulalo, Lechon Manok, Ice Tea 2, Rice 2","a":"","s":27,"t":"55","p":[55.0],"c":0,"v":null},{"id":304,"n":304,"e":"Set- B - Tinola Manok, Grill Bangus, Ice Tea 2, Rice 2","a":"","s":27,"t":"55","p":[55.0],"c":0,"v":null},{"id":305,"n":305,"e":"Set- C - Sinigang na Bangus, B/C Sisig, Ice Tea 2, Rice 2","a":"","s":27,"t":"55","p":[55.0],"c":0,"v":null},{"id":306,"n":306,"e":"Set- D - Gotong Batanggas, Kanto Style, Ice Tea 2, Rice 2","a":"","s":27,"t":"55","p":[55.0],"c":0,"v":null},{"id":307,"n":307,"e":"Beef Kare Kare w. Rice","a":"لحم بقري كاري كاري مع أرز","s":28,"t":"25.00","p":[25.0],"c":0,"v":null},{"id":308,"n":308,"e":"Lechon Manok w. 2 Rice","a":"لشون مانوك مع ٢ أرز","s":28,"t":"17/30","p":[17.0,30.0],"c":0,"v":[["Regular","عادي",17.0],["Large","كبير",30.0]]},{"id":309,"n":309,"e":"Tinolang Tahong w. Rice","a":"تينو لانج تاهونج مع أرز","s":28,"t":"25.00","p":[25.0],"c":0,"v":null},{"id":310,"n":310,"e":"Chi. Adobo w. Rice","a":"دجاج أدوبو مع أرز","s":28,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":311,"n":311,"e":"Chi. Dinakdakan w. Rice","a":"دجاج ديناكداكان مع أرز","s":28,"t":"25.00","p":[25.0],"c":0,"v":null},{"id":312,"n":312,"e":"Pinoy Chi Curry w. Rice","a":"دجاج بينوي كاري مع أرز","s":28,"t":"22.00","p":[22.0],"c":0,"v":null},{"id":313,"n":313,"e":"Daing Silog","a":"داينج سيلوج","s":28,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":314,"n":314,"e":"Tortang Talong with rice","a":"تورتانج تالونج مع أرز","s":28,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":315,"n":315,"e":"Hot Silog with White Rice / Biriyani Rice","a":"هوتسيلوج","s":28,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":316,"n":316,"e":"Toc Silog","a":"توك سيلوج","s":28,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":317,"n":317,"e":"Chick Silog with White Rice / Biriyani Rice","a":"شيك سيلوج","s":28,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":318,"n":318,"e":"Tap Silog","a":"تاب سيلوج","s":28,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":319,"n":319,"e":"Tilapia Silog","a":"تيلابيا سيلوج","s":28,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":320,"n":320,"e":"Bisteak Silog","a":"بيستيك سيلوج","s":28,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":321,"n":321,"e":"Pancit Bihon/Canton","a":"بانسيت بيهون/كانتون","s":28,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":322,"n":322,"e":"Pancit Mix","a":"بانسيت مشكل","s":28,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":323,"n":323,"e":"Lomi Beef / Chi.","a":"لومي لحم بقري/دجاج","s":28,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":324,"n":324,"e":"Sotanghon Manok","a":"سوتانجهون مانوك","s":28,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":325,"n":325,"e":"Shawarma Plate","a":"صحن شاورما","s":29,"t":"23.00","p":[23.0],"c":0,"v":null},{"id":326,"n":326,"e":"Shawarma Arabic","a":"شاورما عربي","s":29,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":327,"n":327,"e":"Sh? N/S","a":"شاورما عادي/حار","s":29,"t":"6.00","p":[6.0],"c":0,"v":null},{"id":328,"n":328,"e":"Sh? Large","a":"شاورما كبير","s":29,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":329,"n":329,"e":"Sh? w. Cheese","a":"شاورما مع جبنة","s":29,"t":"7.50","p":[7.5],"c":0,"v":null},{"id":330,"n":330,"e":"Shawarma w. white Rice","a":"شاورما مع أرز أبيض","s":29,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":331,"n":331,"e":"Shawarma w. Biryani","a":"شاورما مع برياني","s":29,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":332,"n":332,"e":"Shawarma w. Hummus","a":"شاورما مع حمص","s":29,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":333,"n":333,"e":"Shawarma Poratta","a":"شاورما باراتا","s":29,"t":"7.00","p":[7.0],"c":0,"v":null},{"id":334,"n":334,"e":"French Fries/ Cheese Fries","a":"بطاطا مقلية/بطاطا مقلية جبنة","s":30,"t":"06/10 11/12","p":[6.0,10.0,11.0,12.0],"c":0,"v":[["Option 1","خيار 1",6.0],["Option 2","خيار 2",10.0],["Option 3","خيار 3",11.0],["Option 4","خيار 4",12.0]]},{"id":335,"n":335,"e":"Chi. Nuggets 10pcs","a":"10 قطع دجاج","s":30,"t":"23.00","p":[23.0],"c":0,"v":null},{"id":336,"n":336,"e":"Butterfly Prawns/ Jumbo Prawns","a":"روبيان باترفلاي/روبيان جامبو","s":30,"t":"23.00","p":[23.0],"c":0,"v":null},{"id":337,"n":337,"e":"Loaded Chi. Fries/ Chicken Popcorn","a":"بطاطا مقلية محملة/دجاج بوب كورن","s":30,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":338,"n":338,"e":"Potato Rings","a":"حلقات بطاطا","s":30,"t":"06/10","p":[6.0,10.0],"c":0,"v":[["Regular","عادي",6.0],["Large","كبير",10.0]]},{"id":339,"n":339,"e":"Potato Wedges","a":"بطاطا ويدجز","s":30,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":340,"n":340,"e":"Dynamite Chi.","a":"دجاج ديناميت","s":30,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":341,"n":341,"e":"Beef Burger","a":"برجر لحم بقري","s":31,"t":"06/08","p":[6.0,8.0],"c":0,"v":[["Regular","عادي",6.0],["Large","كبير",8.0]]},{"id":342,"n":342,"e":"Chicken Burger","a":"برجر دجاج","s":31,"t":"06/08","p":[6.0,8.0],"c":0,"v":[["Regular","عادي",6.0],["Large","كبير",8.0]]},{"id":343,"n":343,"e":"Cheetos Chi./Beef","a":"شيتوس دجاج/لحم بقري","s":31,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":344,"n":344,"e":"Zinker Italian Burger","a":"برجر زنجر إيطالي","s":31,"t":"13.50","p":[13.5],"c":0,"v":null},{"id":345,"n":345,"e":"Veg. Burger","a":"برجر خضار","s":31,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":346,"n":346,"e":"Falafel Burger","a":"برجر فلافل","s":31,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":347,"n":347,"e":"Mega Zinker Burger","a":"زنجر برجر العم?","s":31,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":348,"n":348,"e":"Double Burger Chi./Beef","a":"برجر دبل دجاج/لحم بقري","s":31,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":349,"n":349,"e":"Jumbo Prawns","a":"روبيان جامبو","s":31,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":350,"n":350,"e":"Chi. Thighs Burger","a":"برجر أفخاذ دجاج","s":31,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":351,"n":351,"e":"Tikka Burger","a":"برجر تكا","s":31,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":352,"n":352,"e":"Chi. Fillet Burger","a":"برجر دجاج فيليه","s":31,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":353,"n":353,"e":"Fish Fillet Burger","a":"برجر سمك فيليه","s":31,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":354,"n":354,"e":"Hotdog Burger","a":"برجر نقانق","s":31,"t":"08.00","p":[8.0],"c":0,"v":null},{"id":355,"n":355,"e":"Khaleej Burger","a":"برجر خليج","s":31,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":356,"n":356,"e":"Nuggets Burger","a":"برجر قطع دجاج","s":31,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":357,"n":357,"e":"Cajun Burger","a":"برجر كاجون","s":31,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":358,"n":358,"e":"Zinker Burger","a":"برجر زنجر","s":31,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":359,"n":359,"e":"Fresh Burger Double Chi / Beef","a":"برجر طازج دبل دجاج/لحم بقري","s":32,"t":"25.00","p":[25.0],"c":0,"v":null},{"id":360,"n":360,"e":"Grilled Chicken Burger","a":"برجر دجاج مشوي","s":32,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":361,"n":361,"e":"Fresh Kabab Burger","a":"برجر كباب طازج","s":32,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":362,"n":362,"e":"Grilled Beef Burger","a":"برجر لحم بقري مشوي","s":32,"t":"17.00","p":[17.0],"c":0,"v":null},{"id":363,"n":363,"e":"Zing Chi. Fantasy","a":"زينغ دجاج فانتسي","s":33,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":364,"n":364,"e":"Spanish Wrap","a":"راب اسباني","s":33,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":365,"n":365,"e":"Spanish Burger","a":"برجر اسباني","s":33,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":366,"n":366,"e":"Italian Twister","a":"تويستر ايطالي","s":33,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":367,"n":367,"e":"Spanish Twister","a":"تويستر اسباني","s":33,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":368,"n":368,"e":"Zinker Combo","a":"كومبو زنجر","s":34,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":369,"n":369,"e":"Cajun Combo","a":"كومبو كاجون","s":34,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":370,"n":370,"e":"Jumbo Prawns Combo","a":"كومبو روبيان جامبو","s":34,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":371,"n":371,"e":"Fish Fillet Combo","a":"كومبو سمك فيليه","s":34,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":372,"n":372,"e":"Chicken Fillet Combo","a":"كومبو دجاج فيليه","s":34,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":373,"n":373,"e":"Chi. Mushroom Combo","a":"كومبو دجاج مشروم","s":34,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":374,"n":374,"e":"Hotdog Combo","a":"كومبو نقانق","s":34,"t":"09.00","p":[9.0],"c":0,"v":null},{"id":375,"n":375,"e":"Bahariya Combo","a":"كومبو بحرية","s":34,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":376,"n":376,"e":"Chi. Breaded Combo","a":"كومبو دجاج بريداد","s":34,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":377,"n":377,"e":"Mathafi Combo","a":"كومبو مطافي","s":34,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":378,"n":378,"e":"Chicken Lemon Combo","a":"كومبو دجاج ليمون","s":34,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":379,"n":379,"e":"Butterfly Combo","a":"كومبو باترفلاي","s":34,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":380,"n":380,"e":"Chi. Kabab Combo","a":"كومبو كباب دجاج","s":34,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":381,"n":381,"e":"Mozzarella Mathafi Combo","a":"كومبو موزاريلا مطافي","s":34,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":382,"n":382,"e":"Sheesh Tawook Combo","a":"كومبو شيش طاووق","s":34,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":383,"n":383,"e":"Zinker Prawns Combo","a":"كومبو زنجر روبيان","s":34,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":384,"n":384,"e":"Jumbo Prawns Combo","a":"كومبو روبيان جامبو","s":34,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":385,"n":385,"e":"Chicken Tikka Combo","a":"كومبو دجاج تكا","s":34,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":386,"n":386,"e":"Lymme Special Club","a":"كلوب ليمي خاص","s":35,"t":"34.00","p":[34.0],"c":0,"v":null},{"id":387,"n":387,"e":"Avocado Club","a":"كلوب أفوكادو","s":35,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":388,"n":388,"e":"Mix Club","a":"كلوب مشكل","s":35,"t":"18.00","p":[18.0],"c":0,"v":null},{"id":389,"n":389,"e":"Hotdog Club","a":"كلوب نقانق","s":35,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":390,"n":390,"e":"Chi. 65 Club","a":"كلوب دجاج 65","s":35,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":391,"n":391,"e":"Lulu Club","a":"كلوب لولو","s":35,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":392,"n":392,"e":"Club Chi./Beef","a":"كلوب دجاج/لحم بقري","s":35,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":393,"n":393,"e":"Zinker Club","a":"كلوب زنجر","s":35,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":394,"n":394,"e":"Prawns Club","a":"كلوب روبيان","s":35,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":395,"n":395,"e":"Fillet Club Chi./Fish","a":"كلوب فيليه دجاج/سمك","s":35,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":396,"n":396,"e":"2020 Club","a":"كلوب ٢٠٢٠","s":35,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":397,"n":397,"e":"Vegetable Club","a":"كلوب خضار","s":35,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":398,"n":398,"e":"Emarat Club","a":"كلوب إمارات","s":35,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":399,"n":399,"e":"Mathafi Club","a":"كلوب مطافي","s":35,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":400,"n":400,"e":"Special Club","a":"كلوب خاص","s":35,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":401,"n":401,"e":"Shish Tawook","a":"شيش طاووق","s":35,"t":"12.50","p":[12.5],"c":0,"v":null},{"id":402,"n":402,"e":"Lymme Tortilla","a":"ليمي تورتيلا","s":35,"t":"12.50","p":[12.5],"c":0,"v":null},{"id":403,"n":403,"e":"Tikka Wrap","a":"راب تكا","s":35,"t":"12.50","p":[12.5],"c":0,"v":null},{"id":404,"n":404,"e":"Nutella Club","a":"كلوب نوتيلا","s":35,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":405,"n":405,"e":"Chi. Chilli Spicy Poratta","a":"باراتا دجاج شيلي سبايسي","s":36,"t":"06/08","p":[6.0,8.0],"c":0,"v":[["Regular","عادي",6.0],["Large","كبير",8.0]]},{"id":406,"n":406,"e":"Kabab Poratta","a":"باراتا كباب","s":36,"t":"06/08","p":[6.0,8.0],"c":0,"v":[["Regular","عادي",6.0],["Large","كبير",8.0]]},{"id":407,"n":407,"e":"Tikka Poratta","a":"باراتا تكا","s":36,"t":"06/08","p":[6.0,8.0],"c":0,"v":[["Regular","عادي",6.0],["Large","كبير",8.0]]},{"id":408,"n":408,"e":"Nashif Poratta Chicken /Beef","a":"باراتا ناشف دجاج/لحم بقري","s":36,"t":"06/08","p":[6.0,8.0],"c":0,"v":[["Nashif Poratta Chicken","باراتا ناشف دجاج",6.0],["Beef","لحم بقري",8.0]]},{"id":409,"n":409,"e":"Chicken Lemon Poratta","a":"باراتا دجاج ليمون","s":36,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":410,"n":410,"e":"Burger Poratta","a":"باراتا برجر","s":36,"t":"8.00","p":[8.0],"c":0,"v":null},{"id":411,"n":411,"e":"Omelette Poratta","a":"باراتا أومليت","s":36,"t":"4.00","p":[4.0],"c":0,"v":null},{"id":412,"n":412,"e":"Chi. Mayonnaise Poratta","a":"باراتا دجاج مايونيز","s":36,"t":"5.00","p":[5.0],"c":0,"v":null},{"id":413,"n":413,"e":"Hotdog Poratta","a":"باراتا نقانق","s":36,"t":"6.00","p":[6.0],"c":0,"v":null},{"id":414,"n":414,"e":"Falafel Poratta","a":"باراتا فلافل","s":36,"t":"5.00","p":[5.0],"c":0,"v":null},{"id":415,"n":415,"e":"Mushroom Poratta","a":"باراتا مشروم","s":36,"t":"5.00","p":[5.0],"c":0,"v":null},{"id":416,"n":416,"e":"Prawns Poratta","a":"باراتا روبيان","s":36,"t":"7.00","p":[7.0],"c":0,"v":null},{"id":417,"n":417,"e":"Chi. Nuggets Poratta","a":"باراتا قطع دجاج","s":36,"t":"7.00","p":[7.0],"c":0,"v":null},{"id":418,"n":418,"e":"Keema Poratta","a":"باراتا كيما","s":36,"t":"6.00","p":[6.0],"c":0,"v":null},{"id":419,"n":419,"e":"Mutton Poratta","a":"باراتا لحم","s":36,"t":"8.00","p":[8.0],"c":0,"v":null},{"id":420,"n":420,"e":"Maska Poratta","a":"باراتا مسكا","s":36,"t":"3.00","p":[3.0],"c":0,"v":null},{"id":421,"n":421,"e":"FRANSISCO PORATTA","a":"باراتا فرانسيسكو","s":36,"t":"08.00","p":[8.0],"c":0,"v":null},{"id":422,"n":422,"e":"ZINKER PORATTA","a":"باراتا زنجر","s":36,"t":"11.00","p":[11.0],"c":0,"v":null},{"id":423,"n":423,"e":"Snack Meal (Spicy / Normal)","a":"وجبة خفيفة (حار / عادي)","s":37,"t":"13.00","p":[13.0],"c":0,"v":null},{"id":424,"n":424,"e":"Dinner Meal (Spicy / Normal)","a":"وجبة عشاء (حار / عادي)","s":37,"t":"19.00","p":[19.0],"c":0,"v":null},{"id":425,"n":425,"e":"Jumbo Meal (Spicy /Normal)","a":"وجبة جامبو","s":37,"t":"38.00","p":[38.0],"c":0,"v":null},{"id":426,"n":426,"e":"Lymme Rice Meal (Spicy / Normal)","a":"وجبة أرز ليمي","s":37,"t":"20/22/25","p":[20.0,22.0,25.0],"c":0,"v":[["Regular","عادي",20.0],["Medium","وسط",22.0],["Large","كبير",25.0]]},{"id":427,"n":427,"e":"Snack Meal w. Rice (Spicy / Normal)","a":"وجبة سناك مع أرز","s":37,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":428,"n":428,"e":"Lunch Meal (Spicy / Normal)","a":"وجبة غداء","s":37,"t":"25.00","p":[25.0],"c":0,"v":null},{"id":429,"n":429,"e":"Kabayan Meal (Spicy / Normal)","a":"وجبة كابايان","s":37,"t":"62.00","p":[62.0],"c":0,"v":null},{"id":430,"n":430,"e":"Super Meal (Spicy / Normal)","a":"وجبة سوبر","s":37,"t":"59.00","p":[59.0],"c":0,"v":null},{"id":431,"n":431,"e":"Family Meal (Spicy / Normal)","a":"وجبة عائلية","s":37,"t":"80.00","p":[80.0],"c":0,"v":null},{"id":432,"n":432,"e":"Party Meal (Spicy / Normal)","a":"وجبة بارتي","s":37,"t":"100.00","p":[100.0],"c":0,"v":null},{"id":433,"n":433,"e":"Lemon Mint","a":"ليمون نعناع","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":434,"n":434,"e":"Orange","a":"برتقال","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":435,"n":435,"e":"Pomegranate","a":"رمان","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":436,"n":436,"e":"AVOCADO","a":"أفوكادو","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":437,"n":437,"e":"Grape","a":"عنب","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":438,"n":438,"e":"Banana","a":"موز","s":38,"t":"8/10","p":[8.0,10.0],"c":0,"v":[["Regular","عادي",8.0],["Large","كبير",10.0]]},{"id":439,"n":439,"e":"Papaya","a":"بابايا","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":440,"n":440,"e":"Chikoo","a":"شيكو","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":441,"n":441,"e":"Apple","a":"تفاحة","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":442,"n":442,"e":"MANGO","a":"مانجو","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":443,"n":443,"e":"Kiwi","a":"كيوي","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":444,"n":444,"e":"Sweet Melon","a":"شمام","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":445,"n":445,"e":"Pineapple","a":"أناناس","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":446,"n":446,"e":"Strawberry","a":"فراولة","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":447,"n":447,"e":"Carrot","a":"جزرة","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":448,"n":448,"e":"Watermelon","a":"بطيخ","s":38,"t":"10/12","p":[10.0,12.0],"c":0,"v":[["Regular","عادي",10.0],["Large","كبير",12.0]]},{"id":449,"n":449,"e":"Thabakath","a":"طبقات","s":39,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":450,"n":450,"e":"50x50","a":"50x50","s":39,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":451,"n":451,"e":"Burj Al Emarat","a":"برج الامارات","s":39,"t":"12.00 / 14.00","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":452,"n":452,"e":"Hafeethy","a":"حفيثي","s":39,"t":"13/15","p":[13.0,15.0],"c":0,"v":[["Regular","عادي",13.0],["Large","كبير",15.0]]},{"id":453,"n":453,"e":"English Cocktail","a":"كوكتيل إنجليزي","s":39,"t":"14/16","p":[14.0,16.0],"c":0,"v":[["Regular","عادي",14.0],["Large","كبير",16.0]]},{"id":454,"n":454,"e":"Burj Al Arab","a":"برج العرب","s":39,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":455,"n":455,"e":"Awar al Qalb","a":"عوار القلب","s":39,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":456,"n":456,"e":"Coconut Milkshake","a":"ميلك شيك جوز الهند","s":39,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":457,"n":457,"e":"Chikoo Milkshake","a":"ميلك شيك شيكو","s":39,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":458,"n":458,"e":"Golden Special","a":"جولدن خاص","s":39,"t":"13/15","p":[13.0,15.0],"c":0,"v":[["Regular","عادي",13.0],["Large","كبير",15.0]]},{"id":459,"n":459,"e":"Avocado Dates","a":"تمر أفوكادو","s":39,"t":"14/16","p":[14.0,16.0],"c":0,"v":[["Regular","عادي",14.0],["Large","كبير",16.0]]},{"id":460,"n":460,"e":"Falak Special","a":"فلك خاص","s":39,"t":"15.00","p":[15.0],"c":0,"v":null},{"id":461,"n":461,"e":"Abood","a":"عبود","s":39,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":462,"n":462,"e":"Founder Cocktail","a":"كوكتيل فوندر","s":39,"t":"14/16","p":[14.0,16.0],"c":0,"v":[["Regular","عادي",14.0],["Large","كبير",16.0]]},{"id":463,"n":463,"e":"Watermelon Mojito","a":"موهيتو بطيخ","s":40,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":464,"n":464,"e":"Lemon Mint Mojito","a":"موهيتو ليمون نعناع","s":40,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":465,"n":465,"e":"Passion Fruit Mojito","a":"موهيتو فاكهة العاطفة","s":40,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":466,"n":466,"e":"Strawberry Mojito","a":"موهيتو فراولة","s":40,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":467,"n":467,"e":"Blueberry Mojito","a":"موهيتو بلوبيري","s":40,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":468,"n":468,"e":"Kiwi Mojito","a":"موهيتو كيوي","s":40,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":469,"n":469,"e":"Virgin Mojito","a":"موهيتو فيرجن","s":40,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":470,"n":470,"e":"Pomegranate Mojito","a":"موهيتو رمان","s":40,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":471,"n":471,"e":"Blackberry Mojito","a":"موهيتو بلاك بيري","s":40,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":472,"n":472,"e":"Chocolate Shake","a":"شيك شوكولاتة","s":41,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":473,"n":473,"e":"Strawberry Shake","a":"شيك فراولة","s":41,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":474,"n":474,"e":"Pista Shake","a":"شيك فستق","s":41,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":475,"n":475,"e":"Vanilla Shake","a":"شيك فانيليا","s":41,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":476,"n":476,"e":"Mango Shake","a":"شيك مانجو","s":41,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":477,"n":477,"e":"Oreo Crush","a":"أوريو كراش","s":41,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":478,"n":478,"e":"Lotus Crush","a":"لوتس كراش","s":41,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":479,"n":479,"e":"Nutella Crush","a":"نوتيلا كراش","s":41,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":480,"n":480,"e":"Caramel Blend","a":"كراميل بلند","s":41,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":481,"n":481,"e":"Kitkat Crush","a":"كيت كات كراش","s":41,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":482,"n":482,"e":"Galaxy Crush","a":"جالكسي كراش","s":41,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":483,"n":483,"e":"Snickers Crush","a":"سنيكرز كراش","s":41,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":484,"n":484,"e":"Iced Coffee","a":"قهوة مثلجة","s":41,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":485,"n":485,"e":"By Five","a":"باي فايف","s":42,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":486,"n":486,"e":"Power Booster","a":"باور بوستر","s":42,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":487,"n":487,"e":"Weight Loss","a":"وايت لوس","s":42,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":488,"n":488,"e":"Lymme Energy","a":"ليمي إنرجي","s":42,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":489,"n":489,"e":"Vitamin Load","a":"فيتامين لود","s":42,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":490,"n":490,"e":"LASSI SPECIAL","a":"لاسي خاص","s":43,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":491,"n":491,"e":"PLAIN LASSI","a":"لاسي عادي","s":43,"t":"08.00","p":[8.0],"c":0,"v":null},{"id":492,"n":492,"e":"Strawberry Smoothie","a":"سموذي فراولة","s":43,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":493,"n":493,"e":"Green Smoothie","a":"سموذي أخضر","s":43,"t":"12/14","p":[12.0,14.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",14.0]]},{"id":494,"n":494,"e":"Strawberry Falooda","a":"فالودة فراولة","s":44,"t":"13/14","p":[13.0,14.0],"c":0,"v":[["Regular","عادي",13.0],["Large","كبير",14.0]]},{"id":495,"n":495,"e":"Mango Falooda","a":"فالودة مانجو","s":44,"t":"13/14","p":[13.0,14.0],"c":0,"v":[["Regular","عادي",13.0],["Large","كبير",14.0]]},{"id":496,"n":496,"e":"Normal Falooda","a":"فالودة عادية","s":44,"t":"13/14","p":[13.0,14.0],"c":0,"v":[["Regular","عادي",13.0],["Large","كبير",14.0]]},{"id":497,"n":497,"e":"Avocado Falooda","a":"فالودة أفوكادو","s":44,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":498,"n":498,"e":"Butterscotch Falooda","a":"فالودة بتر سكوتش","s":44,"t":"16.00","p":[16.0],"c":0,"v":null},{"id":499,"n":499,"e":"Lymme Sp. Falooda","a":"فالودة ليمي خاص","s":44,"t":"20.00","p":[20.0],"c":0,"v":null},{"id":500,"n":500,"e":"Kulfi Falooda","a":"كولفي فالودة","s":44,"t":"14.00","p":[14.0],"c":0,"v":null},{"id":501,"n":501,"e":"Nannari Sarbath","a":"ناناري سارباث","s":44,"t":"8/10","p":[8.0,10.0],"c":0,"v":[["Regular","عادي",8.0],["Large","كبير",10.0]]},{"id":502,"n":502,"e":"Avil Milk","a":"حليب أفيل","s":44,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":503,"n":503,"e":"Bottle Juice (1)","a":"غرشة العصائر","s":44,"t":"32.00","p":[32.0],"c":0,"v":null},{"id":504,"n":504,"e":"Mix Icecream","a":"آيس كريم مشكل","s":44,"t":"12/15","p":[12.0,15.0],"c":0,"v":[["Regular","عادي",12.0],["Large","كبير",15.0]]},{"id":505,"n":505,"e":"Cut Fruits Plate","a":"صحن قطع فواكه","s":44,"t":"15/25","p":[15.0,25.0],"c":0,"v":[["Regular","عادي",15.0],["Large","كبير",25.0]]},{"id":506,"n":506,"e":"Pineapple Mint","a":"أناناس نعناع","s":45,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":507,"n":507,"e":"Mint Special","a":"نعناع خاص","s":45,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":508,"n":508,"e":"Orange Mint","a":"برتقال نعناع","s":45,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":509,"n":509,"e":"Grape Mint","a":"نعناع عنب","s":45,"t":"10.00","p":[10.0],"c":0,"v":null},{"id":510,"n":510,"e":"Mango Mint","a":"مانجو نعناع","s":45,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":511,"n":511,"e":"Passion Fruit Sp.","a":"باشن فروت خاص","s":45,"t":"12.00","p":[12.0],"c":0,"v":null},{"id":512,"n":512,"e":"Fruits Salad with Ice Cream","a":"سلطة فواكه مع آيس كريم","s":44,"t":"11/13","p":[11.0,13.0],"c":0,"v":[["Regular","عادي",11.0],["Large","كبير",13.0]]},{"id":513,"n":513,"e":"Mango","a":"مانجو","s":44,"t":"15","p":[15.0],"c":0,"v":null},{"id":514,"n":514,"e":"Watermelon","a":"بطيخ","s":44,"t":"12","p":[12.0],"c":0,"v":null},{"id":515,"n":515,"e":"Pineapple","a":"أناناس","s":44,"t":"15","p":[15.0],"c":0,"v":null},{"id":516,"n":516,"e":"Mix","a":"مشكل","s":44,"t":"16","p":[16.0],"c":0,"v":null}]};
+const SECS = DATA.secs;            // [[en, ar], ...]
+const ITEMS = DATA.items;          // {n,e,a,s,t,p,c,v}
+const byId = ITEMS;                // index === id
+const WA_NUM = "971564225520";
+
+const FAVS = [
+  {id:58, img:"assets/img-2e6bfff128.jpg", alt:"LYMME Mixed Grill platter with kebabs, tikka, fries and dips"},
+  {id:73, img:"assets/img-0870faa565.jpg", alt:"Peri Peri Special Charcoal chicken with salads and dips"},
+  {id:326, img:"assets/img-3549563acd.jpg", alt:"Shawarma Arabic plate"},
+  {id:431, img:"assets/img-454eb625bd.jpg", alt:"Broasted Chicken Family Meal"}
+];
+
+const I = {
+  en:{ sub:"Salah Al Din St • Al Muraqqabat", subShort:"Salah Al Din St • Al Muraqqabat", cart:"Cart", searchPh:"Search dishes — English, Arabic or number…", searchPhShort:"Search dishes…",
+    h1:"The house of Thalassery Dum Biryani",
+    hsub:"Kerala classics, charcoal grills and Filipino favourites — cooked to order around the clock in the heart of Deira.",
+    hb1:"Open 24 Hours", hb2:"Behind Al Ghurair Mall, Al Muraqqabat",
+    favt:"House Favourites", favt2:"أطباق الدار المفضّلة", favnote:"The four dishes regulars order first.",
+    menut:"The Menu", menut2:"القائمة الكاملة", items:"items", dishes:"dishes", sections:"sections",
+    nr1:"No dishes match your search", nr2:"Try a dish name, a word in Arabic, or an item number.",
+    add:"Add", from:"from", aed:"AED", confirmPill:"Confirm price",
+    yourOrder:"Your Order", dinein:"Dine-in", pickup:"Pickup", delivery:"Delivery",
+    table:"Table number", name:"Your name", phone:"Phone number", address:"Delivery address", note:"Notes (optional)",
+    namePh:"e.g. Ahmed", phonePh:"05x xxx xxxx", addressPh:"Building, street, area…", notePh:"Anything we should know?",
+    emptyT:"Your cart is empty", emptyS:"Add a dish from the menu and it will appear here.",
+    total:"Total", vat:"Prices include VAT. Items marked “price to confirm” are not included in the total.",
+    wa:"Order on WhatsApp", viewCart:"View cart", added:"Added to your order",
+    toConfirm:"price to confirm", cfNote:n=>"+ "+n+" item"+(n>1?"s":"")+" · price to confirm",
+    choose:"Choose an option", qty:"Quantity", addToCart:"Add to cart",
+    results:n=>"Showing "+n+" of 517 dishes",
+    oHead:"*LYMME Restaurant — New Order*", oType:"Order type", oTable:"Table", oName:"Name", oPhone:"Phone", oAddr:"Address", oNote:"Notes",
+    oTotal:"*Total: AED ", oVat:" (VAT included)*", oCf:n=>"+"+n+" item"+(n>1?"s":"")+" with price to confirm — please confirm the price.",
+    tDine:"Dine-in", tPick:"Pickup", tDel:"Delivery", signature:"House Favourite" },
+  ar:{ sub:"شارع صلاح الدين • المرقبات", subShort:"شارع صلاح الدين • المرقبات", cart:"السلة", searchPh:"ابحث عن طبق — إنجليزي أو عربي أو رقم…", searchPhShort:"ابحث عن طبق…",
+    h1:"بيت برياني ثالاسيري دُم الأصلي",
+    hsub:"أطباق كيرلا الأصيلة ومشويات الفحم وأطباق فلبينية محبوبة — تُحضَّر عند الطلب على مدار الساعة في قلب ديرة.",
+    hb1:"مفتوح 24 ساعة", hb2:"خلف مول الغرير، المرقبات",
+    favt:"أطباق الدار المفضّلة", favt2:"House Favourites", favnote:"الأطباق الأربعة التي يطلبها الزبائن الدائمون أولاً.",
+    menut:"القائمة الكاملة", menut2:"The Menu", items:"صنف", dishes:"طبق", sections:"قسم",
+    nr1:"لا توجد أطباق مطابقة لبحثك", nr2:"جرّب اسم طبق أو كلمة بالعربي أو رقم الصنف.",
+    add:"أضف", from:"يبدأ من", aed:"درهم", confirmPill:"تأكيد السعر",
+    yourOrder:"طلبك", dinein:"داخل المطعم", pickup:"استلام", delivery:"توصيل",
+    table:"رقم الطاولة", name:"الاسم", phone:"رقم الهاتف", address:"عنوان التوصيل", note:"ملاحظات (اختياري)",
+    namePh:"مثال: أحمد", phonePh:"05x xxx xxxx", addressPh:"المبنى، الشارع، المنطقة…", notePh:"أي شيء يجب أن نعرفه؟",
+    emptyT:"سلّتك فارغة", emptyS:"أضف طبقاً من القائمة وسيظهر هنا.",
+    total:"المجموع", vat:"الأسعار شاملة ضريبة القيمة المضافة. الأصناف المعلَّمة «تأكيد السعر» غير مشمولة في المجموع.",
+    wa:"اطلب عبر واتساب", viewCart:"عرض السلة", added:"أُضيف إلى طلبك",
+    toConfirm:"السعر عند التأكيد", cfNote:n=>"+"+n+" صنف · السعر عند التأكيد",
+    choose:"اختر النوع", qty:"الكمية", addToCart:"أضف إلى السلة",
+    results:n=>"عرض "+n+" من 517 طبق",
+    oHead:"*مطعم ليم — طلب جديد*", oType:"نوع الطلب", oTable:"الطاولة", oName:"الاسم", oPhone:"الهاتف", oAddr:"العنوان", oNote:"ملاحظات",
+    oTotal:"*المجموع: ", oVat:" درهم (شامل الضريبة)*", oCf:n=>"+"+n+" صنف بسعر يحتاج تأكيد — يرجى تأكيد السعر.",
+    tDine:"داخل المطعم", tPick:"استلام", tDel:"توصيل", signature:"طبق الدار" }
+};
+let lang = "en";
+try{ const s = localStorage.getItem("lymme.lang"); if(s==="ar"||s==="en") lang = s; }catch(e){}
+const T = ()=> I[lang];
+const nameOf = it => lang==="ar" ? (it.a || it.e) : it.e;
+const name2Of = it => lang==="ar" ? it.e : it.a;
+const varLbl = (v) => lang==="ar" ? (v[1] || v[0]) : v[0];
+const fmt = p => Number.isInteger(p) ? String(p) : p.toFixed(2);
+const fmt2 = p => p.toFixed(2);
+const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const norm = s => String(s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").trim();
+
+/* ---------------- cart state ---------------- */
+const cart = new Map(); // key "id:vi" -> {id, vi, qty}
+const cust = { type:"dinein", table:"", name:"", phone:"", address:"", note:"" };
+try{ const t = new URLSearchParams(location.search).get("table"); if(t){ cust.table = t; } }catch(e){}
+
+const itemQty = id => { let q=0; cart.forEach(l=>{ if(l.id===id) q+=l.qty; }); return q; };
+const singleQty = id => { const l = cart.get(id+":-1"); return l? l.qty : 0; };
+function setQty(id, vi, qty){
+  const k = id+":"+vi;
+  if(qty<=0) cart.delete(k); else cart.set(k,{id:id, vi:vi, qty:qty});
+  syncCartUI(); refreshControls(id);
+}
+function cartTotals(){
+  let total=0, count=0, cf=0;
+  cart.forEach(l=>{
+    const it = byId[l.id]; count += l.qty;
+    if(it.c) cf += l.qty;
+    else { const pr = l.vi>=0 ? it.v[l.vi][2] : it.p[0]; total += pr*l.qty; }
+  });
+  return {total:total, count:count, cf:cf};
+}
+
+/* ---------------- controls html ---------------- */
+function ctlHTML(it){
+  if(it.c){ // confirm-price item: plain add (or stepper on its single line)
+    const q = singleQty(it.id);
+    if(q>0) return stepperHTML(it.id,-1,q);
+    return '<button class="addbtn" type="button" data-act="add" data-id="'+it.id+'" data-vi="-1">'+esc(T().add)+'</button>';
+  }
+  if(it.v){ // variants: add opens sheet; badge shows total qty
+    const q = itemQty(it.id);
+    return '<button class="addbtn" type="button" data-act="sheet" data-id="'+it.id+'">'+esc(T().add)+(q>0?' <span class="cbadge">'+q+'</span>':'')+'</button>';
+  }
+  const q = singleQty(it.id);
+  if(q>0) return stepperHTML(it.id,-1,q);
+  return '<button class="addbtn" type="button" data-act="add" data-id="'+it.id+'" data-vi="-1">'+esc(T().add)+'</button>';
+}
+function stepperHTML(id, vi, q){
+  return '<span class="stepper"><button type="button" data-act="dec" data-id="'+id+'" data-vi="'+vi+'" aria-label="−">−</button><span class="qv">'+q+'</span><button type="button" data-act="inc" data-id="'+id+'" data-vi="'+vi+'" aria-label="+">+</button></span>';
+}
+function priceHTML(it){
+  if(it.c) return '<span class="cfpill">Confirm price / تأكيد السعر</span>';
+  if(it.v){
+    const pills = it.v.map((v,vi)=>'<button class="vpill" type="button" data-act="sheet" data-id="'+it.id+'" data-vi="'+vi+'">'+esc(varLbl(v))+' · <b>'+esc(fmt(v[2]))+'</b></button>').join("");
+    return '<div class="pills">'+pills+'</div>';
+  }
+  return "";
+}
+function sidePriceHTML(it){
+  if(it.c) return "";
+  if(it.v) return '<div class="r-price"><small>'+esc(T().from)+'</small><span class="cur">'+esc(T().aed)+'</span> '+esc(fmt(Math.min.apply(null, it.p)))+'</div>';
+  return '<div class="r-price"><span class="cur">'+esc(T().aed)+'</span> '+esc(it.t.trim())+'</div>';
+}
+
+/* ---------------- render: favourites ---------------- */
+function renderFavs(){
+  const t = T();
+  document.getElementById("favs").innerHTML = FAVS.map(f=>{
+    const it = byId[f.id];
+    const price = it.v
+      ? '<div class="fp"><small>'+esc(t.from)+'</small>'+esc(t.aed)+' '+esc(fmt(Math.min.apply(null,it.p)))+'</div>'
+      : '<div class="fp">'+esc(t.aed)+' '+esc(it.t.trim())+'</div>';
+    return '<article class="fav"><div class="ph"><img src="'+f.img+'" alt="'+esc(f.alt)+'" loading="lazy" width="600" height="450"></div>'
+      + '<div class="fb"><span class="tag">'+esc(t.signature)+'</span>'
+      + '<div class="fn">'+esc(nameOf(it))+'</div>'
+      + (name2Of(it)? '<div class="fa">'+esc(name2Of(it))+'</div>' : '')
+      + '<div class="frow">'+price+'<span data-ctl="'+it.id+'">'+ctlHTML(it)+'</span></div></div></article>';
+  }).join("");
+}
+
+/* ---------------- render: chips + menu ---------------- */
+function renderChips(){
+  document.getElementById("chips").innerHTML = SECS.map((s,i)=>
+    '<button class="chip" type="button" data-act="chip" data-sec="'+i+'"><span class="cn">'+String(i+1).padStart(2,"0")+'</span>'+esc(lang==="ar" ? (s[1]||s[0]) : s[0])+'</button>'
+  ).join("");
+}
+function rowHTML(it){
+  const sub = priceHTML(it);
+  return '<div class="row" data-row="'+it.id+'" data-sec="'+it.s+'">'
+    + '<span class="idx">'+it.n+'</span>'
+    + '<div class="r-main"><p class="r-name">'+esc(nameOf(it))+'</p>'
+    + (name2Of(it)? '<p class="r-name2">'+esc(name2Of(it))+'</p>' : '')
+    + sub + '</div>'
+    + '<div class="r-side">'+sidePriceHTML(it)+'<span data-ctl="'+it.id+'">'+ctlHTML(it)+'</span></div></div>';
+}
+function renderMenu(){
+  const t = T();
+  let html = "";
+  SECS.forEach((s,si)=>{
+    const items = ITEMS.filter(it=>it.s===si);
+    html += '<section class="msec" id="sec-'+si+'" data-msec="'+si+'">'
+      + '<div class="msec-head"><span class="msec-num">'+String(si+1).padStart(2,"0")+'</span>'
+      + '<h3>'+esc(lang==="ar" ? (s[1]||s[0]) : s[0])+'</h3>'
+      + '<span class="sar">'+esc(lang==="ar" ? s[0] : (s[1]||""))+'</span>'
+      + '<span class="scount">'+items.length+' '+esc(t.items)+'</span></div>'
+      + '<div class="rows">'+items.map(rowHTML).join("")+'</div></section>';
+  });
+  document.getElementById("menu").innerHTML = html;
+  document.getElementById("menucount").textContent = "517 "+t.dishes+" · 46 "+t.sections;
+}
+
+/* refresh only the add/stepper control of one item (menu row + fav card) */
+function refreshControls(id){
+  const it = byId[id]; if(!it) return;
+  document.querySelectorAll('[data-ctl="'+id+'"]').forEach(el=>{ el.innerHTML = ctlHTML(it); });
+}
+
+/* ---------------- search ---------------- */
+const SEARCHIDX = ITEMS.map(it=>({ id:it.id, e:norm(it.e), a:norm(it.a), n:String(it.n) }));
+let query = "";
+function applySearch(){
+  const q = norm(query);
+  const clear = document.getElementById("qclear");
+  clear.classList.toggle("on", !!query);
+  const favblock = document.getElementById("favblock");
+  if(!q){
+    favblock.style.display = "";
+    document.querySelectorAll("[data-row]").forEach(r=>{ r.style.display=""; });
+    document.querySelectorAll("[data-msec]").forEach(s=>{ s.style.display=""; });
+    document.getElementById("noresults").classList.remove("on");
+    document.getElementById("menucount").textContent = "517 "+T().dishes+" · 46 "+T().sections;
+    return;
+  }
+  favblock.style.display = "none";
+  const isNum = /^\d+$/.test(q);
+  const match = new Set();
+  SEARCHIDX.forEach(s=>{ if(s.e.indexOf(q)>-1 || s.a.indexOf(q)>-1 || (isNum && s.n.indexOf(q)===0)) match.add(s.id); });
+  document.querySelectorAll("[data-row]").forEach(r=>{ r.style.display = match.has(+r.getAttribute("data-row")) ? "" : "none"; });
+  document.querySelectorAll("[data-msec]").forEach(sec=>{
+    const si = sec.getAttribute("data-msec");
+    const any = sec.querySelector('[data-row]:not([style*="none"])');
+    sec.style.display = any ? "" : "none";
+  });
+  document.getElementById("noresults").classList.toggle("on", match.size===0);
+  document.getElementById("menucount").textContent = T().results(match.size);
+}
+
+/* ---------------- variant sheet ---------------- */
+let sheetState = null; // {id, vi, qty}
+function openSheet(id, vi){
+  const it = byId[id]; if(!it || !it.v) return;
+  sheetState = { id:id, vi:(typeof vi==="number" && vi>=0)? vi : 0, qty:1 };
+  renderSheet();
+  document.getElementById("sheetwrap").classList.add("on");
+  document.body.style.overflow = "hidden";
+}
+function closeSheet(){
+  document.getElementById("sheetwrap").classList.remove("on");
+  if(!document.getElementById("drawer").classList.contains("open")) document.body.style.overflow = "";
+  sheetState = null;
+}
+function renderSheet(){
+  const it = byId[sheetState.id], t = T();
+  const opts = it.v.map((v,vi)=>'<button class="vopt'+(vi===sheetState.vi?" sel":"")+'" type="button" data-act="vopt" data-vi="'+vi+'"><span class="radio"></span><span>'+esc(varLbl(v))+'</span><span class="vp">'+esc(t.aed)+' '+esc(fmt(v[2]))+'</span></button>').join("");
+  const price = it.v[sheetState.vi][2] * sheetState.qty;
+  document.getElementById("sheet").innerHTML =
+    '<div class="grab"></div>'
+    + '<h3>'+esc(nameOf(it))+'</h3>'
+    + (name2Of(it)? '<div class="sname2">'+esc(name2Of(it))+'</div>' : '')
+    + '<div class="sname2" style="margin-top:8px;font-weight:700;color:var(--gold)">'+esc(t.choose)+'</div>'
+    + opts
+    + '<div class="srow"><span style="font-weight:700;font-size:13px">'+esc(t.qty)+'</span>'
+    + '<span class="stepper"><button type="button" data-act="sdec" aria-label="−">−</button><span class="qv">'+sheetState.qty+'</span><button type="button" data-act="sinc" aria-label="+">+</button></span></div>'
+    + '<div class="srow"><button class="sadd" type="button" data-act="sadd">'+esc(t.addToCart)+' · '+esc(t.aed)+' '+esc(fmt2(price))+'</button></div>';
+}
+
+/* ---------------- cart drawer ---------------- */
+let drawerTimer = null;
+function openDrawer(){ renderDrawer(); const d = document.getElementById("drawer"); clearTimeout(drawerTimer); d.classList.add("show"); requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add("open"))); document.getElementById("scrim").classList.add("on"); document.body.style.overflow="hidden"; }
+function closeDrawer(){ const d = document.getElementById("drawer"); d.classList.remove("open"); document.getElementById("scrim").classList.remove("on"); document.body.style.overflow=""; clearTimeout(drawerTimer); drawerTimer = setTimeout(()=>{ if(!d.classList.contains("open")) d.classList.remove("show"); }, 300); }
+function fieldHTML(){
+  const t = T();
+  let h = "";
+  if(cust.type==="dinein"){
+    h += '<div><label for="f-table">'+esc(t.table)+'</label><input id="f-table" data-f="table" inputmode="numeric" value="'+esc(cust.table)+'" placeholder="5"></div>';
+  } else {
+    h += '<div><label for="f-name">'+esc(t.name)+'</label><input id="f-name" data-f="name" value="'+esc(cust.name)+'" placeholder="'+esc(t.namePh)+'"></div>';
+    h += '<div><label for="f-phone">'+esc(t.phone)+'</label><input id="f-phone" data-f="phone" type="tel" value="'+esc(cust.phone)+'" placeholder="'+esc(t.phonePh)+'"></div>';
+    if(cust.type==="delivery") h += '<div><label for="f-address">'+esc(t.address)+'</label><textarea id="f-address" data-f="address" placeholder="'+esc(t.addressPh)+'">'+esc(cust.address)+'</textarea></div>';
+  }
+  h += '<div><label for="f-note">'+esc(t.note)+'</label><input id="f-note" data-f="note" value="'+esc(cust.note)+'" placeholder="'+esc(t.notePh)+'"></div>';
+  return h;
+}
+function renderDrawer(){
+  const t = T();
+  document.getElementById("dtitle").textContent = t.yourOrder;
+  document.getElementById("seg").innerHTML =
+    '<button type="button" data-act="otype" data-v="dinein" class="'+(cust.type==="dinein"?"act":"")+'">'+esc(t.dinein)+'</button>'
+    + '<button type="button" data-act="otype" data-v="pickup" class="'+(cust.type==="pickup"?"act":"")+'">'+esc(t.pickup)+'</button>'
+    + '<button type="button" data-act="otype" data-v="delivery" class="'+(cust.type==="delivery"?"act":"")+'">'+esc(t.delivery)+'</button>';
+  document.getElementById("fields").innerHTML = fieldHTML();
+  const box = document.getElementById("clines");
+  if(cart.size===0){
+    box.innerHTML = '<div class="empty"><div class="big">'+esc(t.emptyT)+'</div>'+esc(t.emptyS)+'</div>';
+  } else {
+    let h = "";
+    cart.forEach(l=>{
+      const it = byId[l.id];
+      const vname = l.vi>=0 ? varLbl(it.v[l.vi]) : "";
+      const unit = it.c ? "" : (l.vi>=0 ? it.v[l.vi][2] : it.p[0]);
+      const right = it.c
+        ? '<div class="cf">'+esc(t.toConfirm)+'</div>'
+        : '<div class="cline-p">'+esc(t.aed)+' '+esc(fmt2(unit*l.qty))+'</div><div class="cunit">'+esc(t.aed)+' '+esc(fmt2(unit))+' × '+l.qty+'</div>';
+      h += '<div class="cline"><div class="cmain"><div class="cname">'+esc(nameOf(it))+'</div>'
+        + (vname? '<div class="cvar">'+esc(vname)+'</div>' : '')
+        + '<div style="margin-top:6px"><span class="stepper sm"><button type="button" data-act="dec" data-id="'+l.id+'" data-vi="'+l.vi+'" aria-label="−">−</button><span class="qv">'+l.qty+'</span><button type="button" data-act="inc" data-id="'+l.id+'" data-vi="'+l.vi+'" aria-label="+">+</button></span></div></div>'
+        + '<div class="cside">'+right+'</div></div>';
+    });
+    box.innerHTML = h;
+  }
+  syncTotalsUI();
+}
+function syncTotalsUI(){
+  const t = T(), tt = cartTotals();
+  document.getElementById("totval").textContent = t.aed + " " + fmt2(tt.total);
+  const cfrow = document.getElementById("cfrow");
+  if(tt.cf>0){ cfrow.style.display="flex"; document.getElementById("cfnote").textContent = t.cfNote(tt.cf); }
+  else cfrow.style.display = "none";
+  document.getElementById("wabtn").disabled = cart.size===0;
+}
+function syncCartUI(){
+  const tt = cartTotals(), t = T();
+  document.getElementById("cartcount").textContent = tt.count;
+  const bar = document.getElementById("cartbar");
+  const show = tt.count>0 && !document.getElementById("drawer").classList.contains("open");
+  bar.classList.toggle("on", show);
+  document.body.classList.toggle("hasbar", tt.count>0);
+  document.getElementById("cbitems").textContent = tt.count + " " + t.items;
+  document.getElementById("cbtotal").textContent = t.aed + " " + fmt2(tt.total) + (tt.cf>0 ? " +" : "");
+  document.getElementById("cbview").textContent = t.viewCart + (lang==="ar" ? " ←" : " →");
+  if(document.getElementById("drawer").classList.contains("open")) renderDrawer();
+}
+
+/* ---------------- WhatsApp ---------------- */
+function buildOrder(){
+  const t = T(), tt = cartTotals();
+  const L = [];
+  L.push(t.oHead); L.push("");
+  L.push(t.oType+": "+(cust.type==="dinein"? t.tDine : cust.type==="pickup"? t.tPick : t.tDel));
+  if(cust.type==="dinein" && cust.table) L.push(t.oTable+": "+cust.table);
+  L.push("");
+  cart.forEach(l=>{
+    const it = byId[l.id];
+    let line = "• " + l.qty + " × #" + it.n + " " + nameOf(it);
+    if(l.vi>=0) line += " (" + varLbl(it.v[l.vi]) + ")";
+    if(it.c) line += " — " + t.toConfirm;
+    else { const pr = l.vi>=0 ? it.v[l.vi][2] : it.p[0]; line += " — " + (lang==="ar" ? fmt2(pr*l.qty)+" درهم" : "AED "+fmt2(pr*l.qty)); }
+    L.push(line);
+  });
+  L.push("");
+  L.push(t.oTotal + fmt2(tt.total) + t.oVat);
+  if(tt.cf>0) L.push(t.oCf(tt.cf));
+  if(cust.type!=="dinein"){
+    L.push("");
+    if(cust.name) L.push(t.oName+": "+cust.name);
+    if(cust.phone) L.push(t.oPhone+": "+cust.phone);
+    if(cust.type==="delivery" && cust.address) L.push(t.oAddr+": "+cust.address);
+  }
+  if(cust.note) L.push(t.oNote+": "+cust.note);
+  return L.join("\n");
+}
+function sendWhatsApp(){
+  let ok = true, firstBad = null;
+  const need = [];
+  if(cust.type==="pickup") need.push("name","phone");
+  if(cust.type==="delivery") need.push("name","phone","address");
+  need.forEach(f=>{
+    const el = document.querySelector('[data-f="'+f+'"]');
+    if(el){ const bad = !cust[f] || !String(cust[f]).trim(); el.classList.toggle("err", bad); if(bad){ ok=false; if(!firstBad) firstBad = el; } }
+  });
+  if(!ok){ if(firstBad) firstBad.focus(); return; }
+  window.open("https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(buildOrder()), "_blank");
+}
+
+/* ---------------- language ---------------- */
+function isNarrow(){ return !!(window.matchMedia && window.matchMedia("(max-width: 640px)").matches); }
+function syncResponsiveText(){
+  const t = T();
+  document.getElementById("bsub").textContent = isNarrow() ? t.subShort : t.sub;
+  document.getElementById("q").placeholder = isNarrow() ? t.searchPhShort : t.searchPh;
+}
+function applyLang(){
+  const t = T();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.getElementById("bsub").textContent = isNarrow() ? t.subShort : t.sub;
+  document.getElementById("langbtn").textContent = lang==="ar" ? "EN" : "عربي";
+  document.getElementById("cartlbl").textContent = t.cart;
+  document.getElementById("q").placeholder = isNarrow() ? t.searchPhShort : t.searchPh;
+  document.getElementById("h1").textContent = t.h1;
+  document.getElementById("hsub").textContent = t.hsub;
+  document.getElementById("hb1").textContent = t.hb1;
+  document.getElementById("hb2").textContent = t.hb2;
+  document.getElementById("favt").textContent = t.favt;
+  document.getElementById("favt2").textContent = t.favt2;
+  document.getElementById("favnote").textContent = t.favnote;
+  document.getElementById("menut").textContent = t.menut;
+  document.getElementById("menut2").textContent = t.menut2;
+  document.getElementById("nr1").textContent = t.nr1;
+  document.getElementById("nr2").textContent = t.nr2;
+  document.getElementById("faddr").textContent = lang==="ar"
+    ? "مطعم ليم — دار الأمان 12، شارع صلاح الدين، خلف مول الغرير، المرقبات، ديرة، دبي"
+    : "LYMME Restaurant — Dar Al Aman 12, Salah Al Din Street, behind Al Ghurair Mall, Al Muraqqabat, Deira, Dubai";
+  document.getElementById("fopen").textContent = t.hb1;
+  document.getElementById("fcall").textContent = lang==="ar" ? "اتصال" : "Call";
+  document.getElementById("fwa").textContent = lang==="ar" ? "واتساب" : "WhatsApp";
+  document.getElementById("vatnote").textContent = t.vat;
+  document.getElementById("totlbl").textContent = t.total;
+  document.getElementById("walbl").textContent = t.wa;
+  renderChips(); renderFavs(); renderMenu(); applySearch(); syncCartUI(); setScrollMargin();
+  if(window.__chipIO){ window.__chipIO.disconnect(); document.querySelectorAll("[data-msec]").forEach(function(s){ window.__chipIO.observe(s); }); }
+}
+function setScrollMargin(){
+  const h = document.getElementById("topwrap").offsetHeight + 10;
+  document.querySelectorAll(".msec").forEach(s=>{ s.style.scrollMarginTop = h+"px"; });
+}
+
+/* ---------------- toast ---------------- */
+let toastTimer = null;
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove("on"), 1500);
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener("click", function(ev){
+  const el = ev.target.closest("[data-act]");
+  if(el){
+    const act = el.getAttribute("data-act");
+    const id = +el.getAttribute("data-id");
+    const vi = el.hasAttribute("data-vi") ? +el.getAttribute("data-vi") : -1;
+    if(act==="add"){ setQty(id, vi, singleQty(id)+1); toast(T().added); }
+    else if(act==="inc"){ const l = cart.get(id+":"+vi); setQty(id, vi, (l?l.qty:0)+1); }
+    else if(act==="dec"){ const l = cart.get(id+":"+vi); setQty(id, vi, (l?l.qty:0)-1); }
+    else if(act==="sheet"){ openSheet(id, vi>=0? vi : undefined); }
+    else if(act==="vopt"){ sheetState.vi = vi; renderSheet(); }
+    else if(act==="sinc"){ sheetState.qty++; renderSheet(); }
+    else if(act==="sdec"){ if(sheetState.qty>1) sheetState.qty--; renderSheet(); }
+    else if(act==="sadd"){
+      const cur = cart.get(sheetState.id+":"+sheetState.vi);
+      setQty(sheetState.id, sheetState.vi, (cur?cur.qty:0)+sheetState.qty);
+      closeSheet(); toast(T().added);
+    }
+    else if(act==="chip"){
+      const si = el.getAttribute("data-sec");
+      if(query){ query=""; document.getElementById("q").value=""; applySearch(); }
+      const target = document.getElementById("sec-"+si);
+      if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    else if(act==="otype"){ cust.type = el.getAttribute("data-v"); renderDrawer(); }
+    return;
+  }
+});
+document.getElementById("q").addEventListener("input", function(){ query = this.value; applySearch(); });
+document.getElementById("qclear").addEventListener("click", function(){
+  query = ""; document.getElementById("q").value = ""; applySearch(); document.getElementById("q").focus();
+});
+document.getElementById("langbtn").addEventListener("click", function(){
+  lang = lang==="ar" ? "en" : "ar";
+  try{ localStorage.setItem("lymme.lang", lang); }catch(e){}
+  applyLang();
+});
+document.getElementById("cartbtn").addEventListener("click", openDrawer);
+document.getElementById("cartbarbtn").addEventListener("click", openDrawer);
+document.getElementById("dclose").addEventListener("click", closeDrawer);
+document.getElementById("scrim").addEventListener("click", closeDrawer);
+document.getElementById("sheetbg").addEventListener("click", closeSheet);
+document.getElementById("wabtn").addEventListener("click", sendWhatsApp);
+document.getElementById("fields").addEventListener("input", function(ev){
+  const f = ev.target.getAttribute("data-f"); if(!f) return;
+  cust[f] = ev.target.value; ev.target.classList.remove("err");
+});
+document.addEventListener("keydown", function(ev){
+  if(ev.key==="Escape"){ closeSheet(); closeDrawer(); }
+});
+window.addEventListener("resize", function(){ setScrollMargin(); syncResponsiveText(); });
+
+/* active chip highlight */
+if("IntersectionObserver" in window){
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        const si = en.target.getAttribute("data-msec");
+        document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("act", c.getAttribute("data-sec")===si));
+        const chip = document.querySelector('.chip[data-sec="'+si+'"]');
+        if(chip) chip.scrollIntoView({block:"nearest", inline:"center"});
+      }
+    });
+  }, {rootMargin:"-40% 0px -55% 0px"});
+  window.__chipIO = io;
+}
+
+applyLang();
+document.querySelectorAll("[data-msec]").forEach(s=>{ if(window.__chipIO) window.__chipIO.observe(s); });
+setScrollMargin();
+</script>
+</body>
+</html>
