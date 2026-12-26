@@ -12,9 +12,10 @@ const DEMOS = {
 const CLIENT_DEMOS = {
   '/demo/lymme/': 'demo/lymme/index.html',
   '/demo/savoury/': 'demo/savoury/index.html',
-  '/demo/bedspace/': 'demo/bedspace/index.html'
+  '/demo/bedspace/': 'demo/bedspace/index.html',
+  '/demo/bedspace-native/': 'demo/bedspace-native/index.html'
 };
-const CLIENT_ASSET_RE = /^\/demo\/(lymme|savoury|bedspace)\/assets\/([A-Za-z0-9._-]+)$/;
+const CLIENT_ASSET_RE = /^\/demo\/(lymme|savoury|bedspace-native|bedspace)\/assets\/([A-Za-z0-9._-]+)$/;
 const ASSET_MIME = {
   jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
   gif: 'image/gif', svg: 'image/svg+xml', woff2: 'font/woff2', woff: 'font/woff',
@@ -472,6 +473,19 @@ export default {
         if (!u.pathname.endsWith('/')) return Response.redirect(u.origin + u.pathname + '/' + u.search, 301);
         return new Response(await fetchText(clientPath), {
           headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' }
+        });
+      }
+      /* Bed-space native build: installable-app plumbing. The manifest and
+         the service worker must be real served files (a data URI or an
+         inlined blob cannot be installed from), with their true types. */
+      if (u.pathname === '/demo/bedspace-native/manifest.webmanifest') {
+        return new Response(await fetchText('demo/bedspace-native/manifest.webmanifest'), {
+          headers: { 'content-type': 'application/manifest+json; charset=utf-8', 'cache-control': 'public, max-age=300' }
+        });
+      }
+      if (u.pathname === '/demo/bedspace-native/sw.js') {
+        return new Response(await fetchText('demo/bedspace-native/sw.js'), {
+          headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache' }
         });
       }
       const assetMatch = CLIENT_ASSET_RE.exec(u.pathname);
