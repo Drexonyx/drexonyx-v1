@@ -1,0 +1,2138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F6F2E7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="assets/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="assets/font-6010e7fd0d.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/font-16734a5adb.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/font-748022f50c.woff2" as="font" type="font/woff2" crossorigin />
+    <title>نظام إدارة السكن المشترك — السراير</title>
+    <style>
+      /* ===== Two-typeface Arabic system — both self-hosted, no CDN =====
+         Headings: Cairo. Everything else: IBM Plex Sans Arabic, a body face
+         drawn for small-size Arabic reading — wider letterforms, open
+         counters and clear dots, so names, numbers and labels stay legible.
+         Weight diet (owner's ruling): 400 is the default voice, 500 the
+         secondary emphasis (labels, names, buttons, chips), 600 is kept for
+         headings and standalone figures only, 700 is reserved for the big
+         dashboard/invoice numbers, and 800 lives on the app title alone —
+         heaviness is the exception, never the rule. */
+      @font-face { font-family:'Cairo'; font-weight:200 1000; font-display:swap; src:url('assets/font-748022f50c.woff2') format('woff2'); unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EEBB,U+1EEF0-1EEF1; }
+      @font-face { font-family:'Cairo'; font-weight:200 1000; font-display:swap; src:url('assets/font-82c13cbd13.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+      @font-face { font-family:"IBM Plex Sans Arabic"; font-weight:400; font-display:swap; src:url('assets/font-6010e7fd0d.woff2') format('woff2'); unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EEBB,U+1EEF0-1EEF1; }
+      @font-face { font-family:"IBM Plex Sans Arabic"; font-weight:400; font-display:swap; src:url('assets/font-9ed8dcb02e.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+      @font-face { font-family:"IBM Plex Sans Arabic"; font-weight:500; font-display:swap; src:url('assets/font-90aef64fea.woff2') format('woff2'); unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EEBB,U+1EEF0-1EEF1; }
+      @font-face { font-family:"IBM Plex Sans Arabic"; font-weight:500; font-display:swap; src:url('assets/font-be6a3b2e37.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+      @font-face { font-family:"IBM Plex Sans Arabic"; font-weight:600; font-display:swap; src:url('assets/font-16734a5adb.woff2') format('woff2'); unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EEBB,U+1EEF0-1EEF1; }
+      @font-face { font-family:"IBM Plex Sans Arabic"; font-weight:600; font-display:swap; src:url('assets/font-63f4757271.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+      @font-face { font-family:"IBM Plex Sans Arabic"; font-weight:700; font-display:swap; src:url('assets/font-04c730b429.woff2') format('woff2'); unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EEBB,U+1EEF0-1EEF1; }
+      @font-face { font-family:"IBM Plex Sans Arabic"; font-weight:700; font-display:swap; src:url('assets/font-ae2d59f91e.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+      :root{
+        --bg:#F7F3EB; --surface:#FFFFFF; --surface-2:#FBF8F0;
+        --ink:#182A3E; --navy:#13293F; --navy-2:#0C1E33;
+        --gold:#B08A3C; --gold-deep:#96712C; --gold-soft:#F1E7CB; --gold-line:#E3D5AE;
+        --muted:#68727E; --faint:#98A1AB;
+        --line:#E6DFCC; --line-soft:#EFE9D8;
+        --ok:#1C7A4D; --ok-bg:#E7F3EC;
+        --warn:#9C6B10; --warn-bg:#FAF0D7;
+        --bad:#B23A2C; --bad-bg:#FAECE8;
+        --wa:#075E54; --wa-head:#0B7A6B; --wa-bg:#E9E1D2; --wa-out:#D9F2C2;
+        --font-body:"IBM Plex Sans Arabic",'Cairo',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+        --font-head:'Cairo',"IBM Plex Sans Arabic",sans-serif;
+        --radius:14px; --radius-s:10px;
+        --shadow:0 1px 2px rgba(19,41,63,.05),0 8px 24px -18px rgba(19,41,63,.35);
+        /* Sticky tab-bar clearance: two tab rows on phones, one row on wide screens */
+        --tabs-offset:140px;
+      }
+      @media (min-width:720px){ :root{ --tabs-offset:92px; } }
+      /* ===== Structural anti-sway protection ===== */
+      *,*::before,*::after{ box-sizing:border-box; min-width:0; }
+      html{ overflow-x:clip; scroll-padding-top:var(--tabs-offset); }
+      body{
+        margin:0; overflow-x:clip; max-width:100%;
+        background:var(--bg); color:var(--ink);
+        font-family:var(--font-body);
+        font-size:14px; line-height:1.75;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+        -webkit-text-size-adjust:100%;
+      }
+      img{ max-width:100%; }
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){ min-height:2.5rem; }
+      input,select,textarea{ font:inherit; color:inherit; }
+      b,strong{ font-weight:500; }
+      .wrap{ max-width:1060px; margin:0 auto; padding:0 16px 28px; width:100%; }
+
+      /* ===== Header — the wide DREXONYX lockup sits on the ivory masthead
+         with no box around it: the logo file is the canonical transparent
+         master, so it blends straight into the ivory band, at a size with
+         the presence a header deserves — never a small stamp squeezed
+         beside the title. On phones it takes its own full row above the
+         title; on wide screens it shares the row, still large. ===== */
+      .site-head{
+        padding:20px; background:var(--bg);
+        border-bottom:1px solid var(--line);
+        display:flex; align-items:center; gap:12px 18px; flex-wrap:wrap;
+      }
+      .site-head .logo{ height:54px; width:auto; max-width:230px; object-fit:contain; display:block; flex:0 0 auto; }
+      @media (max-width:719px){
+        .site-head{ flex-direction:column; align-items:flex-start; gap:10px; }
+        .site-head .logo{ height:50px; max-width:210px; }
+        .head-titles{ flex:0 1 auto; width:100%; }
+      }
+      /* Row layout only: in the mobile column layout this basis would apply
+         vertically and inflate the header — the 220px belongs to width. */
+      @media (min-width:720px){
+        .head-titles{ flex:1 1 220px; }
+      }
+      .app-title{
+        margin:0; font-size:20px; line-height:1.5; font-weight:800; color:var(--navy);
+        font-family:var(--font-head);
+      }
+      html[lang="en"] .app-title{ font-weight:700; font-size:19px; }
+      .app-sub{ margin:2px 0 0; font-size:11.5px; line-height:1.7; color:var(--muted); }
+      .head-actions{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+      .demo-badge{
+        display:inline-flex; align-items:center; justify-content:center; line-height:1.6;
+        min-height:28px; padding:2px 12px; border-radius:999px;
+        background:var(--gold-soft); color:var(--gold-deep);
+        font-size:11px; font-weight:500; border:1px solid var(--gold-line);
+      }
+
+      /* ===== Buttons: text vertically centred ===== */
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:6px;
+        line-height:1.6; text-align:center; cursor:pointer; white-space:nowrap;
+        min-height:42px; padding:4px 16px; border-radius:999px;
+        border:1px solid var(--navy); background:var(--navy); color:#fff;
+        font-size:12.5px; font-weight:500; font-family:inherit;
+      }
+      .btn:active{ transform:translateY(1px); }
+      .btn.gold{ background:var(--gold); border-color:var(--gold); color:#fff; }
+      .btn.ghost{ background:var(--surface); color:var(--navy); border-color:#C9CFD6; }
+      .btn.soft{ background:var(--surface-2); color:var(--navy); border-color:var(--line); }
+      .btn.danger{ background:var(--surface); color:var(--bad); border-color:#E3B7AE; }
+      .btn.wa{ background:var(--wa-head); border-color:var(--wa-head); color:#fff; }
+      .btn.sm{ min-height:38px; padding:3px 13px; font-size:12px; }
+      .btn.block{ width:100%; }
+
+      /* ===== Demo note ===== */
+      .demo-note{
+        margin:16px 0 0; background:var(--warn-bg); border:1px solid #EBD9A8;
+        border-radius:var(--radius); padding:11px 14px;
+        font-size:11.5px; line-height:1.75; color:#6E520F; display:flex; gap:9px; align-items:flex-start;
+      }
+      .demo-note b{ font-weight:500; }
+      .demo-note .dot{ flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:var(--gold); margin-top:6px; }
+
+      /* ===== Section tabs (one section at a time — no long scroll) ===== */
+      .tabs{
+        position:sticky; top:8px; z-index:50;
+        display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; padding:9px;
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow);
+      }
+      .tab{
+        flex:1 1 30%; min-height:42px; padding:4px 12px; border-radius:999px; cursor:pointer;
+        border:1px solid var(--line); background:var(--surface-2); color:var(--navy);
+        /* Tab labels carry the EXACT computed font of the demo-note
+           text above them — the light, clean face the owner approved:
+           the body family, reached by inheritance (the same path the
+           .btn labels take, which the live render proves resolves to
+           true Plex), and weight 400, the note text's own weight.
+           Measured on the live render: with var(--font-body) + 500
+           here, the tab labels were drawn with the family's 700 face
+           while a .btn at the same nominal 500 drew true 500 — so the
+           tabs now inherit the family and take the note's 400. */
+        font-family:inherit; font-size:13px; font-weight:400; white-space:nowrap;
+        display:inline-flex; align-items:center; justify-content:center; line-height:1.75;
+        letter-spacing:0; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+      }
+      @media (min-width:720px){ .tab{ flex:1 1 auto; } }
+      .tab.active{ background:var(--navy); border-color:var(--navy); color:#fff; }
+      .tab:active{ transform:translateY(1px); }
+
+      /* ===== Sections ===== */
+      section{ margin-top:22px; }
+      .tab-panel,.form-card,.sec-head{ scroll-margin-top:var(--tabs-offset); }
+      .sec-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 10px; flex-wrap:wrap; }
+      .sec-title{ margin:0; font-size:15px; line-height:1.55; font-weight:600; color:var(--navy); display:flex; align-items:center; gap:8px; font-family:var(--font-head); }
+      .sec-title::before{ content:""; width:4px; height:18px; border-radius:2px; background:var(--gold); flex:0 0 auto; }
+      .sec-hint{ font-size:11.5px; line-height:1.7; color:var(--muted); }
+
+      /* ===== Dashboard ===== */
+      .dash{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+      @media (min-width:720px){ .dash{ grid-template-columns:repeat(4,1fr); } }
+      .stat{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        padding:12px 14px; box-shadow:var(--shadow);
+      }
+      .stat .lbl{ font-size:11.5px; color:var(--muted); font-weight:500; }
+      .stat .num{ font-size:24px; font-weight:700; color:var(--navy); line-height:1.35; font-variant-numeric:tabular-nums; font-family:var(--font-head); }
+      .stat .num small{ font-size:11px; font-weight:500; color:var(--faint); font-family:var(--font-body); }
+      .stat .sub{ font-size:11px; line-height:1.6; color:var(--faint); }
+      .stat.hero{ background:linear-gradient(150deg,var(--navy) 0%,var(--navy-2) 100%); border-color:var(--navy-2); }
+      .stat.hero .lbl{ color:#C9D4E0; } .stat.hero .num{ color:#fff; } .stat.hero .num small{ color:#A9BACB; } .stat.hero .sub{ color:#93A7BC; }
+      .stat .num.ok{ color:var(--ok); } .stat .num.bad{ color:var(--bad); } .stat .num.gold{ color:var(--gold-deep); }
+
+      /* ===== Visual analytics (professional charts) ===== */
+      .viz{
+        position:relative;
+        background:linear-gradient(180deg,#FFFFFF 0%,#FCFAF4 100%); border:1px solid var(--line); border-radius:20px;
+        box-shadow:0 1px 2px rgba(19,41,63,.04),0 24px 44px -28px rgba(19,41,63,.38);
+        padding:24px 22px; overflow:hidden;
+      }
+      .viz::before{
+        content:""; position:absolute; top:0; inset-inline:0; height:3px;
+        background:linear-gradient(90deg,var(--navy) 0%,var(--gold) 55%,#D3AE62 100%);
+      }
+      .viz-grid{ display:grid; grid-template-columns:1fr; gap:24px; }
+      @media (min-width:860px){ .viz-grid{ grid-template-columns:320px 1fr; gap:30px; } }
+      .viz-donuts{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+      @media (max-width:420px){ .viz-donuts{ grid-template-columns:1fr; } }
+      .donut-box{ text-align:center; padding:4px 2px 0; }
+      .donut-box .d-title{ font-size:11.5px; font-weight:500; color:var(--gold-deep); margin-bottom:12px; }
+      .donut-ring{ position:relative; width:148px; height:148px; margin:0 auto; }
+      .donut-ring::after{
+        content:""; position:absolute; inset:22px; border-radius:50%;
+        border:1px solid var(--line-soft); pointer-events:none;
+      }
+      .donut-ring svg{ display:block; transform:rotate(-90deg); }
+      .donut-center{
+        position:absolute; inset:0; padding:32px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; text-align:center;
+      }
+      .donut-center .dc-num{ font-size:16px; font-weight:600; color:var(--navy); line-height:1.3; font-variant-numeric:tabular-nums; font-family:var(--font-head); }
+      .donut-center .dc-num .dc-pct{ font-size:9.5px; font-weight:500; color:var(--gold-deep); font-family:var(--font-body); }
+      .donut-center .dc-lbl{ font-size:9.5px; color:var(--muted); font-weight:500; line-height:1.5; }
+      .donut-center .dc-sub{ font-size:9.5px; color:var(--navy); font-weight:500; font-variant-numeric:tabular-nums; margin-top:1px; line-height:1.5; }
+      .legend{ margin-top:14px; display:flex; flex-direction:column; align-items:flex-start; text-align:start; }
+      .legend .lg-row{ display:flex; align-items:center; gap:7px; font-size:11.5px; color:var(--muted); width:100%; padding:6px 0; border-top:1px solid var(--line-soft); }
+      .legend .lg-row:first-child{ border-top:none; }
+      .legend .lg-dot{ flex:0 0 auto; width:8px; height:8px; border-radius:50%; }
+      .legend .lg-val{ margin-inline-start:auto; font-weight:500; color:var(--navy); font-variant-numeric:tabular-nums; font-size:11.5px; }
+      .viz-fin{ border-inline-start:none; }
+      @media (min-width:860px){ .viz-fin{ border-inline-start:1px solid var(--line-soft); padding-inline-start:26px; } }
+      .viz-fin h3{ margin:0 0 2px; font-size:14px; line-height:1.55; font-weight:600; color:var(--navy); font-family:var(--font-head); }
+      .viz-fin .fin-sub{ font-size:11.5px; line-height:1.7; color:var(--muted); margin:0 0 14px; }
+      .fin-row{ margin-bottom:15px; }
+      .fin-row .fr-top{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px; }
+      .fin-row .fr-lbl{ font-size:11.5px; font-weight:500; color:var(--ink); display:flex; align-items:center; gap:7px; }
+      .fin-row .fr-lbl .lg-dot{ width:8px; height:8px; border-radius:50%; flex:0 0 auto; }
+      .fin-row .fr-val{ font-size:13px; font-weight:600; color:var(--navy); font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .fin-row .fr-val small{ font-size:10.5px; color:var(--faint); font-weight:500; }
+      .fin-track{ height:7px; border-radius:99px; background:#F0EAD9; overflow:hidden; }
+      .fin-fill{ height:100%; border-radius:99px; transition:width .6s ease; min-width:0; }
+      .stack-wrap{ margin-top:18px; padding-top:14px; border-top:1px solid var(--line-soft); }
+      .stack-lbl{ font-size:11px; font-weight:500; color:var(--navy); margin-bottom:7px; }
+      .stack-bar{ display:flex; height:12px; border-radius:99px; overflow:hidden; background:#F0EAD9; }
+      .stack-bar .seg{ height:100%; transition:width .5s ease; }
+      .stack-legend{ display:flex; gap:8px 16px; flex-wrap:wrap; margin-top:8px; font-size:11px; color:var(--muted); }
+      .stack-legend span{ display:inline-flex; align-items:center; gap:6px; }
+      .stack-legend .lg-dot{ width:9px; height:9px; border-radius:3px; }
+      .net-strip{
+        margin-top:18px; border-radius:14px; padding:14px 18px;
+        background:linear-gradient(150deg,#17334F 0%,var(--navy-2) 100%);
+        border-top:2px solid var(--gold);
+        display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      }
+      .net-strip .ns-lbl{ color:#C9D4E0; font-size:11.5px; font-weight:500; }
+      .net-strip .ns-lbl small{ display:block; color:#93A7BC; font-size:10.5px; font-weight:500; }
+      .net-strip .ns-val{ color:#EFDFAC; font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; font-family:var(--font-head); }
+      .net-strip .ns-val small{ font-size:11px; color:#A9BACB; font-weight:500; }
+      .kpi-strip{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px; }
+      @media (min-width:720px){ .kpi-strip{ grid-template-columns:repeat(4,1fr); } }
+
+      /* ===== Alert panels ===== */
+      .panels{ display:grid; grid-template-columns:1fr; gap:12px; }
+      @media (min-width:820px){ .panels{ grid-template-columns:1fr 1fr; } }
+      .panel{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px; box-shadow:var(--shadow); }
+      .panel h3{ margin:0 0 4px; font-size:14px; line-height:1.55; font-weight:600; color:var(--navy); font-family:var(--font-head); }
+      .panel .p-sub{ font-size:11.5px; line-height:1.7; color:var(--muted); margin:0 0 10px; }
+      .alert-row{ display:flex; align-items:center; gap:8px 10px; padding:9px 0; border-top:1px solid var(--line-soft); flex-wrap:wrap; }
+      .alert-row:first-of-type{ border-top:none; }
+      .alert-row .who{ flex:1 1 130px; }
+      .alert-row .who .nm{ font-weight:500; font-size:12px; }
+      .alert-row .who .mt{ font-size:11px; line-height:1.6; color:var(--muted); }
+      .amt{ font-weight:600; color:var(--navy); font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .amt.bad{ color:var(--bad); }
+      .due-chip{
+        flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; line-height:1.6;
+        min-height:26px; padding:2px 10px; border-radius:999px; font-size:11px; font-weight:500;
+        background:var(--warn-bg); color:var(--warn); border:1px solid #EBD9A8;
+      }
+      .due-chip.today{ background:var(--bad-bg); color:var(--bad); border-color:#EBC4BB; }
+      .empty-note{ font-size:11.5px; line-height:1.7; color:var(--muted); padding:8px 0 2px; }
+
+      /* ===== Room cards + unit map ===== */
+      .room{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:16px; margin-bottom:14px;
+      }
+      .room-top{ display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap; }
+      .room-name{ font-size:15.5px; line-height:1.55; font-weight:600; color:var(--navy); margin:0; font-family:var(--font-head); }
+      .room-meta{ font-size:11.5px; line-height:1.7; color:var(--muted); margin:2px 0 0; }
+      .type-chip{
+        display:inline-flex; align-items:center; justify-content:center; line-height:1.6;
+        min-height:26px; padding:2px 10px; border-radius:999px; font-size:11px; font-weight:500;
+        background:var(--gold-soft); color:var(--gold-deep); border:1px solid var(--gold-line);
+      }
+      .occ{ margin:12px 0 6px; }
+      .occ-bar{ height:9px; border-radius:99px; background:var(--line-soft); overflow:hidden; }
+      .occ-fill{ height:100%; background:linear-gradient(90deg,var(--gold),#D3AE62); border-radius:99px; transition:width .35s ease; }
+      .occ-txt{ font-size:11.5px; line-height:1.6; color:var(--muted); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+      .occ-txt b{ color:var(--navy); }
+
+      .unit-map{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
+      @media (min-width:720px){ .unit-map{ grid-template-columns:repeat(6,1fr); } }
+      .tile{
+        border-radius:var(--radius-s); padding:10px 8px 9px; min-height:82px; width:100%;
+        display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:2px;
+        cursor:pointer; font-family:inherit; text-align:start; transition:transform .12s ease, box-shadow .12s ease;
+      }
+      .tile:active{ transform:scale(.97); }
+      .tile .u-no{ font-size:11px; font-weight:500; }
+      .tile .u-name{ font-size:12px; font-weight:500; line-height:1.55; word-break:break-word; }
+      .tile .u-bal{ font-size:11px; line-height:1.55; font-variant-numeric:tabular-nums; }
+      .tile.occ{ background:linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 100%); border:1px solid var(--navy-2); color:#fff; }
+      .tile.occ .u-no{ color:#D9B96A; }
+      .tile.occ .u-bal{ color:#B9C9D9; } .tile.occ .u-bal.owes{ color:#F2B8A6; font-weight:500; }
+      .tile.free{ background:var(--surface-2); border:1.5px dashed #CDBd93; color:var(--muted); align-items:center; justify-content:center; text-align:center; }
+      .tile.free .u-no{ color:var(--gold-deep); }
+      .tile.free .u-free{ font-size:12px; line-height:1.55; font-weight:500; color:#A08c58; }
+      .tile.free .u-add{ font-size:11px; line-height:1.55; color:var(--faint); }
+      .tile.flash{ box-shadow:0 0 0 3px var(--gold-soft),0 0 0 4px var(--gold); }
+
+      .room-nums{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; }
+      .room-nums .rn{ background:var(--surface-2); border:1px solid var(--line-soft); border-radius:var(--radius-s); padding:8px 10px; }
+      .room-nums .rn .l{ font-size:11px; line-height:1.6; color:var(--muted); font-weight:500; }
+      .room-nums .rn .v{ font-size:15px; font-weight:600; color:var(--navy); font-variant-numeric:tabular-nums; }
+      .room-nums .rn .v.ok{ color:var(--ok); } .room-nums .rn .v.bad{ color:var(--bad); }
+
+      .exp-wrap{ margin-top:14px; border-top:1px solid var(--line-soft); padding-top:12px; }
+      .exp-wrap h4{ margin:0 0 6px; font-size:12.5px; line-height:1.55; font-weight:600; color:var(--navy); }
+      .exp-row{ display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px dashed var(--line-soft); font-size:11.5px; flex-wrap:wrap; }
+      .exp-row:first-of-type{ border-top:none; }
+      .exp-row .k{ flex:1 1 auto; } .exp-row .d{ color:var(--faint); font-size:11px; }
+      .exp-form{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+      .exp-form select,.exp-form input{ flex:1 1 110px; }
+
+      /* ===== Area sections → rooms in the area → one room's full detail ===== */
+      .area-grid{ display:grid; grid-template-columns:1fr; gap:10px; }
+      @media (min-width:640px){ .area-grid{ grid-template-columns:1fr 1fr; } }
+      .area-card{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:14px 16px; cursor:pointer; font-family:inherit;
+        text-align:start; width:100%; color:var(--ink);
+      }
+      .area-card:active{ transform:translateY(1px); }
+      .area-card .ac-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+      .area-card .ac-name{ font-size:15px; line-height:1.55; font-weight:600; color:var(--navy); font-family:var(--font-head); }
+      .area-card .ac-count{ margin-inline-start:auto; font-size:11px; font-weight:500; color:var(--gold-deep); background:var(--gold-soft); border:1px solid var(--gold-line); border-radius:999px; padding:2px 10px; line-height:1.6; }
+      .mini-stats{ display:flex; gap:5px 14px; flex-wrap:wrap; font-size:11.5px; line-height:1.65; color:var(--muted); margin-top:8px; }
+      .mini-stats b{ color:var(--navy); font-variant-numeric:tabular-nums; }
+      .mini-stats .ms-bad b{ color:var(--bad); }
+      .ac-go{ margin-top:10px; font-size:11.5px; font-weight:500; color:var(--gold-deep); }
+      .room-mini{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:14px 16px; margin-bottom:12px; cursor:pointer;
+      }
+      .room-mini:active{ transform:translateY(1px); }
+      .back-row{ margin-bottom:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+      .back-row .br-title{ font-size:14px; line-height:1.55; font-weight:600; color:var(--navy); font-family:var(--font-head); }
+      /* Register grouped by area → room (same structure as the rooms tab) */
+      .reg-area-head{
+        display:flex; align-items:center; gap:8px; margin:18px 0 8px;
+        font-size:14px; line-height:1.55; font-weight:600; color:var(--navy); font-family:var(--font-head);
+      }
+      .reg-area-head:first-child{ margin-top:2px; }
+      .reg-area-head::before{ content:""; width:4px; height:16px; border-radius:2px; background:var(--gold); flex:0 0 auto; }
+      .reg-area-head .rah-count{ margin-inline-start:auto; font-size:11px; font-weight:500; color:var(--gold-deep); }
+      .reg-room-head{
+        display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:12px 0 8px;
+        background:var(--surface-2); border:1px solid var(--line-soft); border-radius:var(--radius-s); padding:8px 12px;
+      }
+      .reg-room-head .rrh-name{ font-size:12px; line-height:1.6; font-weight:500; color:var(--navy); }
+      .reg-room-head .rrh-meta{ font-size:11px; line-height:1.6; color:var(--muted); }
+      .reg-room-head .btn{ margin-inline-start:auto; }
+
+      /* ===== Forms ===== */
+      .form-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); }
+      .f-grid{ display:grid; grid-template-columns:1fr; gap:10px; }
+      @media (min-width:640px){ .f-grid{ grid-template-columns:1fr 1fr; } .f-grid .span2{ grid-column:span 2; } }
+      label.f{ display:block; font-size:11.5px; line-height:1.6; font-weight:500; color:var(--navy); }
+      label.f span{ display:block; margin-bottom:5px; }
+      input.in,select.in{
+        width:100%; min-height:44px; padding:8px 11px; border-radius:var(--radius-s);
+        border:1px solid #CBD2D9; background:#fff; font-size:13.5px;
+      }
+      input.in:focus,select.in:focus{ outline:2px solid var(--gold-soft); border-color:var(--gold); }
+      .form-actions{ margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
+      .hidden{ display:none !important; }
+
+      /* ===== Residents register ===== */
+      .res-card{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        padding:13px 14px; box-shadow:var(--shadow); margin-bottom:10px;
+      }
+      .res-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+      .res-name{ font-size:13px; line-height:1.6; font-weight:500; color:var(--navy); }
+      .unit-chip{
+        display:inline-flex; align-items:center; justify-content:center; line-height:1.6; min-height:26px; padding:2px 10px;
+        border-radius:999px; background:var(--navy); color:#fff; font-size:11px; font-weight:500;
+      }
+      .bal-chip{
+        margin-inline-start:auto; display:inline-flex; align-items:center; justify-content:center; line-height:1.6;
+        min-height:28px; padding:2px 11px; border-radius:999px; font-size:12px; font-weight:600; font-variant-numeric:tabular-nums;
+      }
+      .bal-chip.owes{ background:var(--bad-bg); color:var(--bad); }
+      .bal-chip.clear{ background:var(--ok-bg); color:var(--ok); }
+      .res-meta{ font-size:11.5px; line-height:1.7; color:var(--muted); margin-top:5px; display:flex; gap:6px 14px; flex-wrap:wrap; }
+      .res-meta b{ color:var(--ink); font-weight:500; }
+      .calc-line{
+        margin-top:9px; background:var(--surface-2); border:1px solid var(--gold-line);
+        border-radius:var(--radius-s); padding:8px 11px; font-size:11.5px; line-height:1.7; color:var(--navy);
+        font-variant-numeric:tabular-nums;
+      }
+      .calc-line .cl-lbl{ font-weight:500; color:var(--gold-deep); }
+      .calc-line .cl-eq{ font-weight:600; }
+      .res-actions{ margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+      .pay-hist{ margin-top:9px; font-size:11px; line-height:1.65; color:var(--muted); }
+      .pay-hist div{ padding:3px 0; border-top:1px dashed var(--line-soft); }
+      .pay-hist div:first-child{ border-top:none; }
+
+      /* ===== Movement log ===== */
+      .log-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:6px 14px; box-shadow:var(--shadow); }
+      .log-row{ display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line-soft); flex-wrap:wrap; }
+      .log-row:first-child{ border-top:none; }
+      .log-ic{
+        flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+        display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600;
+      }
+      .log-ic.in{ background:var(--ok-bg); color:var(--ok); }
+      .log-ic.out{ background:var(--bad-bg); color:var(--bad); }
+      .log-row .who{ flex:1 1 auto; } .log-row .who .nm{ font-weight:500; font-size:12px; }
+      .log-row .who .mt{ font-size:11px; line-height:1.6; color:var(--muted); }
+      .log-row .dt{ font-size:11px; color:var(--faint); font-variant-numeric:tabular-nums; }
+
+      /* ===== Modal + WhatsApp phone mockup ===== */
+      .overlay{
+        position:fixed; inset:0; background:rgba(12,30,51,.55); z-index:60;
+        display:flex; align-items:flex-end; justify-content:center; padding:0;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      @media (min-width:640px){ .overlay{ align-items:center; padding:20px; } }
+      .sheet{
+        background:var(--surface); width:100%; max-width:520px; max-height:92vh; overflow-y:auto; overflow-x:clip;
+        border-radius:18px 18px 0 0; padding:18px;
+      }
+      @media (min-width:640px){ .sheet{ border-radius:18px; } }
+      .sheet h3{ margin:0 0 4px; font-size:15px; line-height:1.55; font-weight:600; color:var(--navy); font-family:var(--font-head); }
+
+      .sheet .s-sub{ font-size:11.5px; line-height:1.7; color:var(--muted); margin:0 0 12px; }
+      .sheet label.f{ font-size:11px; }
+      .sheet input.in,.sheet select.in{ font-size:13px; min-height:42px; }
+      .kv{ display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-top:1px solid var(--line-soft); font-size:12px; line-height:1.65; }
+      .kv:first-of-type{ border-top:none; } .kv .k{ color:var(--muted); } .kv .v{ font-weight:500; color:var(--navy); font-variant-numeric:tabular-nums; text-align:end; }
+      .sheet-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+      /* Modal buttons may wrap their label and shrink — a label never spills outside the sheet */
+      .sheet-actions .btn{ flex:1 1 130px; min-width:0; white-space:normal; line-height:1.35; padding:9px 12px; text-align:center; }
+      @media (max-width:430px){
+        .sheet-actions{ flex-direction:column; }
+        .sheet-actions .btn{ flex:none; width:100%; }
+      }
+
+      /* ===== Payment invoice document — a real, polished invoice ===== */
+      .invoice{ position:relative; border:1px solid var(--gold-line); border-radius:16px; background:#fff; overflow:hidden; max-width:400px; margin:0 auto; box-shadow:0 20px 40px -24px rgba(19,41,63,.5); }
+      .invoice::before{ content:""; display:block; height:5px; background:linear-gradient(90deg,var(--navy) 0%,var(--gold) 55%,#D3AE62 100%); }
+      .inv-head{ padding:13px 16px 9px; text-align:center; background:linear-gradient(180deg,#FDFBF6 0%,#F7F1E1 100%); }
+      .inv-head img{ height:25px; width:auto; max-width:150px; object-fit:contain; display:block; margin:0 auto; }
+      .inv-stamp{ position:relative; flex:0 0 auto; transform:rotate(-9deg); width:88px; height:88px; border:3px solid var(--ok); color:var(--ok); background:rgba(255,255,255,.92); border-radius:50%; padding:12px; font-size:11px; font-weight:600; line-height:1.5; display:flex; align-items:center; justify-content:center; text-align:center; font-family:var(--font-head); }
+      .inv-stamp::before{ content:""; position:absolute; inset:4.5px; border:1.5px solid currentColor; border-radius:50%; opacity:.85; pointer-events:none; }
+      .inv-stamp.partial{ border-color:var(--warn); color:var(--warn); background:rgba(250,240,215,.94); }
+      .inv-strip{ background:linear-gradient(150deg,#17334F 0%,var(--navy-2) 100%); border-bottom:3px solid var(--gold); color:#fff; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+      .inv-strip .inv-t{ font-size:15px; font-weight:600; line-height:1.5; font-family:var(--font-head); }
+      .inv-strip .inv-no{ font-size:10.5px; color:#C9D4E0; font-variant-numeric:tabular-nums; margin-top:1px; }
+      .inv-strip .inv-dt{ font-size:10.5px; color:#C9D4E0; text-align:end; line-height:1.6; flex:0 0 auto; }
+      .inv-body{ padding:4px 16px 0; }
+      .invoice .kv{ padding:6px 0; font-size:11.5px; line-height:1.65; }
+      .inv-paid-row{ display:flex; align-items:center; gap:12px; margin:10px 16px 0; }
+      .inv-paid{ flex:1 1 auto; margin:0; text-align:center; background:var(--surface-2); border:1px solid var(--gold-line); border-radius:12px; padding:9px 10px 11px; }
+      .inv-paid .pl{ font-size:11px; font-weight:500; color:var(--gold-deep); }
+      .inv-paid .pv{ font-size:23px; font-weight:700; color:var(--navy); line-height:1.35; font-variant-numeric:tabular-nums; font-family:var(--font-head); }
+      .inv-paid .pv small{ font-size:11px; font-weight:500; color:var(--muted); font-family:var(--font-body); }
+      .inv-total{ margin:2px 16px 0; }
+      .inv-foot{ text-align:center; font-size:10.5px; line-height:1.65; color:var(--muted); padding:8px 16px 12px; margin:0; }
+      .inv-foot .inv-brand{ display:block; margin-top:5px; font-size:9px; font-weight:600; letter-spacing:.28em; color:var(--gold-deep); }
+      /* Per-tenant invoice ledger */
+      .ledger-sum{ font-size:11px; line-height:1.65; color:var(--navy); font-weight:500; padding:3px 0 2px; }
+      .inv-row{ display:flex; align-items:center; gap:8px; padding:5px 0; border-top:1px dashed var(--line-soft); font-size:11px; line-height:1.6; color:var(--muted); flex-wrap:wrap; }
+      .inv-row .inv-no{ font-weight:500; color:var(--navy); font-variant-numeric:tabular-nums; }
+      .inv-row .amt{ margin-inline-start:auto; }
+      .btn.xs{ min-height:32px; padding:2px 11px; font-size:11px; }
+
+      .phone{
+        width:270px; max-width:86vw; margin:14px auto 4px; border:3px solid #22303E; border-radius:30px;
+        overflow:hidden; background:var(--wa-bg); box-shadow:0 18px 40px -18px rgba(12,30,51,.5);
+      }
+      .phone-head{ background:var(--wa); color:#fff; padding:10px 12px; display:flex; align-items:center; gap:9px; }
+      .phone-head .av{ width:32px; height:32px; border-radius:50%; background:#CFD8DC; color:#37474F; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:13px; flex:0 0 auto; }
+      .phone-head .pn{ font-size:12.5px; font-weight:500; line-height:1.5; }
+      .phone-head .ps{ font-size:11px; color:#BFE3D8; }
+      .phone-body{ padding:12px 10px 16px; min-height:170px; }
+      .bubble{
+        background:#fff; border-radius:10px; padding:12px 13px 9px;
+        font-family:var(--font-body); font-size:12px; font-weight:400; line-height:1.9;
+        color:#2C3A46; box-shadow:0 1px 1px rgba(0,0,0,.13); word-break:break-word;
+      }
+      .bubble.out{ background:var(--wa-out); margin-inline-start:26px; }
+      /* The message reads as calm paragraphs, not one dense block: the greeting
+         carries a touch more weight, the body stays light and airy, and
+         text-wrap:pretty keeps a phrase from stranding a lone word on a line */
+      .bubble .b-p{ margin:0 0 8px; text-wrap:pretty; }
+      .bubble .b-p:last-of-type{ margin-bottom:0; }
+      .bubble .b-greet{ font-size:12.5px; font-weight:500; color:var(--navy); }
+      .bubble .tm{ display:block; text-align:end; font-size:9.5px; color:#8A8F87; margin-top:5px; }
+      /* Address line at the foot of a WhatsApp message: italic, smaller, calmer,
+         set off like a signature — in the real wa.me text it is wrapped in _…_
+         so WhatsApp renders it italic too. Each • segment stays whole, so the
+         line only ever breaks at a separator, never mid-phrase. */
+      .bubble .b-addr{ display:block; margin-top:9px; padding-top:7px; border-top:1px solid rgba(90,75,40,.10); font-size:11px; font-style:italic; font-weight:400; color:#8A8272; line-height:1.7; text-align:start; }
+      .bubble .b-seg{ white-space:nowrap; }
+      .sim-note{ text-align:center; font-size:11px; color:var(--warn); font-weight:500; margin-top:10px; }
+
+      /* ===== Footer ===== */
+      .site-foot{
+        margin-top:30px; border-top:1px solid var(--line); padding:18px 20px 6px;
+        display:flex; flex-direction:column; align-items:center; gap:7px; text-align:center;
+      }
+      .site-foot .logo{ height:36px; width:auto; max-width:180px; object-fit:contain; display:block; }
+      .site-foot .credit{ font-size:11.5px; color:var(--muted); font-weight:500; }
+      .site-foot .credit b{ color:var(--navy); letter-spacing:.06em; }
+
+      @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+    </style>
+  </head>
+  <body>
+    <header class="site-head">
+      <img class="logo" src="assets/img-294ae2ff50.png" alt="DREXONYX" />
+      <div class="head-titles">
+        <h1 class="app-title" id="appTitle">نظام إدارة السكن المشترك — السراير</h1>
+        <p class="app-sub" id="appSub">سجلّك الرقمي بدل الدفتر: سكّان، دفعات، مصروفات، وصافي — محسوب لحظة بلحظة</p>
+      </div>
+      <div class="head-actions">
+        <span class="demo-badge" id="demoBadge">عرض تجريبي</span>
+        <button class="btn ghost sm" id="langBtn" type="button" onclick="toggleLang()">English</button>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="demo-note" role="note">
+        <span class="dot"></span>
+        <span id="demoNote"><b>محاكاة تجريبية:</b> كل الأسماء والأرقام في هذه الصفحة بيانات وهمية للعرض فقط، ومعاينات الواتساب مجرد محاكاة — لا تُرسل أي رسالة حقيقية ولا يُستلم أي مبلغ.</span>
+      </div>
+
+      <!-- Section tabs: tap a section to open it — no long scrolling -->
+      <nav class="tabs" id="tabBar" aria-label="sections">
+        <button type="button" class="tab active" id="tabBtn-rooms" onclick="showTab('rooms')">الغرف</button>
+        <button type="button" class="tab" id="tabBtn-add" onclick="showTab('add')">تسجيل ساكن</button>
+        <button type="button" class="tab" id="tabBtn-dash" onclick="showTab('dash')">لوحة الأرقام</button>
+        <button type="button" class="tab" id="tabBtn-alerts" onclick="showTab('alerts')">التنبيهات</button>
+        <button type="button" class="tab" id="tabBtn-reg" onclick="showTab('reg')">سجل السكان</button>
+        <button type="button" class="tab" id="tabBtn-log" onclick="showTab('log')">سجل الحركة</button>
+      </nav>
+
+      <!-- Rooms + unit maps -->
+      <section aria-label="rooms" class="tab-panel" id="panel-rooms">
+        <div class="sec-head">
+          <h2 class="sec-title" id="roomsTitle">غرف السراير — مين موجود الآن</h2>
+          <button class="btn gold sm" type="button" id="addRoomToggle" onclick="toggleRoomForm()">+ إضافة غرفة</button>
+        </div>
+        <form class="form-card hidden" id="roomForm" onsubmit="return addRoom(event)">
+          <div class="f-grid">
+            <p class="sec-hint span2" id="frNameHint" style="margin:0">الغرفة ما لها اسم جاهز تكتبه — اسمها يتكوّن تلقائيًا من اسم مالكها ومنطقتها وعمارتها وطابقها، مثال: «غرفة أبو سعد — فريج مرر، ديرة • عمارة النور • الطابق الثاني». اكتب اسم المالك وباقي البيانات، والاسم يتركّب وحده ويظهر بهذا الشكل في البطاقة والسجل والفاتورة.</p>
+            <label class="f"><span id="frOwner">اسم مالك الغرفة</span><input class="in" id="frOwnerIn" required /></label>
+            <label class="f"><span id="frArea">المنطقة داخل ديرة</span><select class="in" id="frAreaIn" onchange="toggleCustomArea()"></select></label>
+            <label class="f hidden" id="frAreaCustomWrap"><span id="frAreaCustom">منطقة أخرى — اكتب اسمها</span><input class="in" id="frAreaCustomIn" /></label>
+            <label class="f"><span id="frBuilding">اسم العمارة / المبنى</span><input class="in" id="frBuildingIn" /></label>
+            <label class="f"><span id="frFloor">الطابق</span><input class="in" id="frFloorIn" /></label>
+            <label class="f"><span id="frUnits">عدد السراير (الوحدات)</span><input class="in" id="frUnitsIn" type="number" min="1" max="60" value="10" required /></label>
+            <label class="f"><span id="frRent">إيجار الغرفة الشهري (درهم)</span><input class="in" id="frRentIn" type="number" min="0" step="1" value="2500" required /></label>
+            <label class="f"><span id="frStart">تاريخ بدء الإيجار</span><input class="in" id="frStartIn" type="date" required /></label>
+            <label class="f"><span id="frDue">تاريخ الاستحقاق</span><input class="in" id="frDueIn" type="date" required /></label>
+            <p class="sec-hint span2" id="frBillsHint" style="margin:0">فواتير الكهرباء والماء والإنترنت تُخصم من الإيجار كمصروفات — لا تُدخل عند إضافة الغرفة، أضف كل فاتورة من «مصروفات الغرفة» عند وصولها، وكذلك أي مصروفات أخرى.</p>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit" id="frSave">حفظ الغرفة</button>
+            <button class="btn ghost" type="button" id="frCancel" onclick="toggleRoomForm(true)">إلغاء</button>
+          </div>
+        </form>
+        <div id="roomsWrap" style="margin-top:12px"></div>
+      </section>
+
+      <!-- Add resident -->
+      <section aria-label="add resident" class="tab-panel hidden" id="panel-add">
+        <div class="sec-head"><h2 class="sec-title" id="addResTitle">تسجيل ساكن جديد</h2></div>
+        <form class="form-card" id="resForm" onsubmit="return addResident(event)">
+          <div class="f-grid">
+            <label class="f"><span id="faName">اسم الساكن</span><input class="in" id="faNameIn" required /></label>
+            <label class="f"><span id="faPhone">رقم الجوال / واتساب</span><input class="in" id="faPhoneIn" inputmode="tel" placeholder="05x xxx xxxx" /></label>
+            <label class="f"><span id="faArea">المنطقة</span><select class="in" id="faAreaIn" onchange="fillRoomSelect()"></select></label>
+            <label class="f"><span id="faRoom">الغرفة</span><select class="in" id="faRoomIn" onchange="fillUnitSelect()"></select></label>
+            <label class="f"><span id="faUnit">الوحدة الشاغرة</span><select class="in" id="faUnitIn"></select></label>
+            <label class="f"><span id="faEntry">تاريخ الدخول</span><input class="in" id="faEntryIn" type="date" required /></label>
+            <label class="f"><span id="faBasis">نوع الإقامة</span>
+              <select class="in" id="faBasisIn">
+                <option value="m" id="faBasisM">شهرية</option>
+                <option value="w" id="faBasisW">أسبوعية</option>
+                <option value="d" id="faBasisD">يومية</option>
+              </select></label>
+            <label class="f"><span id="faRent">الإيجار المتفق عليه (درهم)</span><input class="in" id="faRentIn" type="number" min="0" step="1" required oninput="syncFirstPay()" /></label>
+            <label class="f"><span id="faPay">أول دفعة مستلمة (درهم)</span><input class="in" id="faPayIn" type="number" min="0" step="1" oninput="markPayDirty()" /></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit" id="faSave">تسجيل الساكن وإشغال الوحدة</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Dashboard -->
+      <section aria-label="dashboard" class="tab-panel hidden" id="panel-dash">
+        <div class="sec-head">
+          <h2 class="sec-title" id="dashTitle">لوحة الأرقام الحية</h2>
+          <span class="sec-hint" id="dashDate"></span>
+        </div>
+        <div id="dashGrid"></div>
+      </section>
+
+      <!-- Alerts -->
+      <section aria-label="alerts" class="tab-panel hidden" id="panel-alerts">
+        <div class="sec-head"><h2 class="sec-title" id="alertsTitle">التنبيهات والمتابعة</h2></div>
+        <div class="panels">
+          <div class="panel">
+            <h3 id="dueTitle">يستحق الدفع خلال 5 أيام</h3>
+            <p class="p-sub" id="dueSub">اضغط «تذكير» لمعاينة رسالة الواتساب قبل إرسالها في النظام الحقيقي.</p>
+            <div id="dueList"></div>
+          </div>
+          <div class="panel">
+            <h3 id="unpaidTitle">مين ما دفع؟</h3>
+            <p class="p-sub" id="unpaidSub">سكان موجودون وعليهم رصيد مستحق حتى اليوم.</p>
+            <div id="unpaidList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live register -->
+      <section aria-label="register" class="tab-panel hidden" id="panel-reg">
+        <div class="sec-head">
+          <h2 class="sec-title" id="regTitle">سجل السكان — الموجودون الآن</h2>
+          <span class="sec-hint" id="regCount"></span>
+        </div>
+        <div class="form-card" style="padding:12px 14px;margin-bottom:6px">
+          <label class="f"><span id="regSearchLbl">بحث بالاسم</span><input class="in" id="regSearchIn" type="search" autocomplete="off" oninput="renderRegister()" /></label>
+          <p class="sec-hint" id="regSearchHint" style="margin:6px 0 0"></p>
+        </div>
+        <div id="resList"></div>
+      </section>
+
+      <!-- Movement log -->
+      <section aria-label="log" class="tab-panel hidden" id="panel-log">
+        <div class="sec-head"><h2 class="sec-title" id="logTitle">سجل الحركة — الدخول والمغادرة</h2></div>
+        <div class="log-card" id="logList"></div>
+      </section>
+
+      <footer class="site-foot">
+        <img class="logo" src="assets/img-294ae2ff50.png" alt="DREXONYX" />
+        <div class="credit" id="footCredit">مشغّل بتقنية <b>DREXONYX</b></div>
+      </footer>
+    </div>
+
+    <div id="modalRoot"></div>
+
+<script>
+/* ================= Language ================= */
+var LANG = 'ar';
+try { var savedLang = localStorage.getItem('shm-lang'); if (savedLang === 'ar' || savedLang === 'en') LANG = savedLang; } catch (e) {}
+
+var I = {
+  ar: {
+    appTitle: 'نظام إدارة السكن المشترك — السراير',
+    appSub: 'سجلّك الرقمي بدل الدفتر: سكّان، دفعات، مصروفات، وصافي — محسوب لحظة بلحظة',
+    demoBadge: 'عرض تجريبي',
+    langBtn: 'English',
+    demoNote: '<b>محاكاة تجريبية:</b> كل الأسماء والأرقام في هذه الصفحة بيانات وهمية للعرض فقط، ومعاينات الواتساب مجرد محاكاة. الفاتورة لا تُرسل من تلقاء نفسها — تُرسل فقط عندما تضغط «إرسال واتساب».',
+    tabRooms: 'الغرف', tabAdd: 'تسجيل ساكن', tabDash: 'لوحة الأرقام', tabAlerts: 'التنبيهات', tabReg: 'سجل السكان', tabLog: 'سجل الحركة',
+    frBillsHint: 'فواتير الكهرباء والماء والإنترنت تُخصم من الإيجار كمصروفات — لا تُدخل عند إضافة الغرفة، أضف كل فاتورة من «مصروفات الغرفة» عند وصولها، وكذلك أي مصروفات أخرى.',
+    dashTitle: 'لوحة الأرقام الحية',
+    vizOcc: 'نسبة الإشغال', vizOccLbl: 'مشغول',
+    vizColl: 'نسبة التحصيل', vizCollLbl: 'محصّل', vizDueTotal: 'إجمالي المستحق',
+    vizFin: 'الصورة المالية', vizFinSub: 'كل شريط متناسب مع أكبر رقم — والأرقام الدقيقة مكتوبة بجانبه.',
+    vizStack: 'المحصّل مقابل المصروفات',
+    frOwner: 'اسم مالك الغرفة', frStart: 'تاريخ بدء الإيجار', frDue: 'تاريخ الاستحقاق',
+    frElec: 'فاتورة الكهرباء (درهم)', frWater: 'فاتورة الماء (درهم)', frNet: 'فاتورة الإنترنت (درهم)',
+    ownerLbl: 'المالك', leaseStartLbl: 'بدء الإيجار', dueDateLbl: 'الاستحقاق',
+    today: 'اليوم',
+    stUnits: 'إجمالي الوحدات', stUnitsSub: 'سرير',
+    stOcc: 'مشغول', stFree: 'فاضي',
+    stExpected: 'الدخل المتوقع شهريًا', stExpectedSub: 'من الوحدات المشغولة الآن',
+    stCollected: 'المحصّل', stRemaining: 'المتبقّي على السكان',
+    stExpenses: 'المصروفات', stNet: 'الصافي', stNetSub: 'المحصّل − المصروفات',
+    aed: 'درهم',
+    alertsTitle: 'التنبيهات والمتابعة',
+    dueTitle: 'يستحق الدفع خلال 5 أيام',
+    dueSub: 'اضغط «تذكير» لمعاينة رسالة الواتساب كما ستصل الساكن.',
+    unpaidTitle: 'مين ما دفع؟',
+    unpaidSub: 'سكان موجودون وعليهم رصيد مستحق حتى اليوم.',
+    dueToday: 'يستحق اليوم', dueTomorrow: 'يستحق غدًا', dueIn: 'بعد {n} أيام',
+    nextPayment: 'الدفعة القادمة', balanceWord: 'الرصيد المستحق',
+    remind: 'تذكير', pay: 'تسجيل دفعة', noDue: 'لا أحد يستحق الدفع خلال 5 أيام.',
+    noUnpaid: 'ممتاز — كل السكان مسدّدون حتى اليوم.',
+    roomsTitle: 'غرف السراير — مين موجود الآن',
+    areasHint: 'اختر المنطقة أولًا، ثم اختر الغرفة — وبتشوف تفاصيلها كاملة في شاشة واحدة: كم سرير فاضي، كم ساكن موجود، وكم باقي عليهم من الإيجار.',
+    areaRoomsCount: '{n} غرفة',
+    viewAreaRooms: 'عرض غرف المنطقة ←',
+    viewRoomDetails: 'التفاصيل الكاملة',
+    backToAreas: '→ كل المناطق',
+    backToArea: '→ رجوع إلى غرف المنطقة',
+    roomsInArea: 'غرف {area}',
+    statTotalBeds: 'إجمالي السراير',
+    statNowOcc: 'مشغول — سكان موجودون',
+    statFreeBeds: 'سراير فاضية متبقية',
+    statOutstanding: 'المتبقي على سكان الغرفة',
+    roomTenantsTitle: 'سكان الغرفة الآن',
+    noTenantsInRoom: 'لا سكان في هذه الغرفة بعد — كل سرايرها فاضية.',
+    regSearchPh: 'ابحث باسم الساكن…',
+    regSearchLbl: 'بحث بالاسم',
+    regSearchHint: 'اكتب اسم الساكن وبتوصل له مباشرة — مع غرفته ومنطقته وسجل فواتيره.',
+    regNoMatch: 'لا ساكن موجود بهذا الاسم.',
+    regClearSearch: 'مسح البحث',
+    regOpenRoom: 'فتح الغرفة',
+    addRoom: '+ إضافة غرفة',
+    bedsRoom: 'غرفة سراير',
+    bed: 'سرير',
+    vacant: 'فاضي', addHere: '+ سجّل ساكنًا',
+    occOf: '{occ} من {total} مشغول', freeCount: '{n} فاضي',
+    baseRentLbl: 'الإيجار الأصلي',
+    roomCollected: 'محصّل الغرفة', roomExpenses: 'مصروفات الغرفة', roomNet: 'صافي الغرفة',
+    expenses: 'المصروفات',
+    expRent: 'الإيجار الأصلي', expElec: 'كهرباء', expWater: 'موية', expNet: 'إنترنت', expOther: 'أخرى',
+    expAmountPh: 'المبلغ', expAdd: 'إضافة',
+    frNameHint: 'الغرفة ما لها اسم جاهز تكتبه — اسمها يتكوّن تلقائيًا من اسم مالكها ومنطقتها وعمارتها وطابقها، مثال: «غرفة أبو سعد — فريج مرر، ديرة • عمارة النور • الطابق الثاني». اكتب اسم المالك وباقي البيانات، والاسم يتركّب وحده ويظهر بهذا الشكل في البطاقة والسجل والفاتورة.',
+    frArea: 'المنطقة داخل ديرة',
+    areaOther: 'أخرى — منطقة غير موجودة في القائمة', frAreaCustom: 'منطقة أخرى — اكتب اسمها',
+    frBuilding: 'اسم العمارة / المبنى', frFloor: 'الطابق',
+    frUnits: 'عدد السراير (الوحدات)', frRent: 'إيجار الغرفة الشهري (درهم)',
+    frSave: 'حفظ الغرفة', frCancel: 'إلغاء',
+    addResTitle: 'تسجيل ساكن جديد',
+    faName: 'اسم الساكن', faPhone: 'رقم الجوال / واتساب', faArea: 'المنطقة', faRoom: 'الغرفة', faUnit: 'الوحدة الشاغرة',
+    faEntry: 'تاريخ الدخول', faBasis: 'نوع الإقامة',
+    faBasisM: 'شهرية', faBasisW: 'أسبوعية', faBasisD: 'يومية',
+    faRent: 'الإيجار المتفق عليه (درهم)', faSave: 'تسجيل الساكن وإشغال الوحدة',
+    faPay: 'أول دفعة مستلمة (درهم)',
+    noFreeUnit: 'لا توجد وحدة شاغرة في هذه الغرفة',
+    regTitle: 'سجل السكان — الموجودون الآن', regCount: '{n} ساكن موجود',
+    entered: 'دخل', dueOn: 'الاستحقاق', paidW: 'دفع', owesW: 'عليه', clearW: 'مسدّد بالكامل',
+    perMonth: '/ شهر', perWeek: '/ أسبوع', perDay: '/ يوم',
+    calc: 'الحساب', days: 'يوم', daysWord: 'أيام',
+    depart: 'تعليم «غادر»', histTitle: 'دفعات مسجلة', noHist: 'لا دفعات مسجلة بعد.',
+    logTitle: 'سجل الحركة — الدخول والمغادرة',
+    logIn: 'دخول', logOut: 'مغادرة', finalCharge: 'الحساب النهائي',
+    tRecord: 'سجل الساكن',
+    tPhone: 'الجوال / واتساب', tUnit: 'الوحدة', tRoom: 'الغرفة', tEntry: 'تاريخ الدخول',
+    tRent: 'الإيجار المتفق', tAccrued: 'المستحق حتى اليوم', tPaid: 'المدفوع', tBalance: 'الرصيد المتبقي',
+    tDue: 'موعد الاستحقاق القادم', tStatus: 'الحالة', tPresent: 'موجود',
+    payTitle: 'تسجيل دفعة', payAmount: 'المبلغ (درهم)', payDate: 'تاريخ الدفع', paySave: 'حفظ الدفعة وإصدار الفاتورة',
+    depTitle: 'تعليم «غادر»', depDate: 'تاريخ الخروج', depCalc: 'الحساب النهائي عند هذا التاريخ',
+    depConfirm: 'تأكيد المغادرة وتحرير الوحدة', cancel: 'إلغاء', close: 'إغلاق',
+    receiptT: 'معاينة إيصال الواتساب', remindT: 'معاينة تذكير الواتساب',
+    simNote: 'معاينة محاكاة فقط — لا تُرسل أي رسالة حقيقية',
+    online: 'متصل الآن',
+    receiptMsg: 'إيصال دفع — {room}\nالاسم: {name}\nالوحدة: {unit}\nالمبلغ المستلم: {amount} درهم\nبتاريخ: {date}\nالرصيد المتبقي: {balance} درهم\nشكرًا لك.',
+    invTitle: 'فاتورة دفع', invNo: 'رقم الفاتورة', invDate: 'تاريخ الإصدار', invOwner: 'مالك الغرفة',
+    invArea: 'المنطقة', invTenant: 'الساكن', invPeriod: 'فترة الإقامة', invRange: 'من {from} إلى {to}',
+    invPeriodRent: 'إيجار الفترة المتفق', invPaid: 'المبلغ المدفوع', invRemaining: 'المتبقي',
+    invThanks: 'شكرًا لك — هذه الفاتورة إثبات باستلام المبلغ الموضّح أعلاه.',
+    invSendWa: 'إرسال واتساب',
+    invStampFull: 'مدفوع بالكامل', invStampPartial: 'مدفوع جزئيًا', invStatusLbl: 'حالة السداد',
+    invLedger: 'سجل الفواتير', invView: 'عرض الفاتورة',
+    stayFmt: '{d} يوم (حوالي {m} شهر)',
+    ledgerSummary: 'مدة الإقامة: {stay} • عدد الفواتير: {n} • إجمالي المدفوع: {total}',
+    invDownload: 'حفظ صورة الفاتورة',
+    invPreparing: 'جارٍ تجهيز صورة الفاتورة…',
+    invSaved: 'تم حفظ صورة الفاتورة على جهازك — افتح واتساب وأرفقها في محادثة الساكن.',
+    invWaNote: '«إرسال واتساب» يفتح محادثة الساكن نفسه والفاتورة مكتوبة فيها جاهزة للإرسال — رقمه:',
+    invNoPhone: 'لا يوجد رقم جوال مسجّل لهذا الساكن — سجّل رقمه أولًا ليُفتح واتسابه مباشرة، أو احفظ صورة الفاتورة وحوّلها له بنفسك من جوالك.',
+    remindMsg: 'مرحبًا {name}،\nتذكير ودي من إدارة السكن:\nنودّ تذكيركم بلطف بأن دفعة الإيجار المتأخرة بقيمة {amount} درهم — {bed} — مستحقة الدفع بتاريخ {date}.\nيرجى التكرّم بالسداد، ولكم جزيل الشكر.\n_{addr}_',
+    footCredit: 'مشغّل بتقنية <b>DREXONYX</b>'
+  },
+  en: {
+    appTitle: 'Shared Housing Manager — Beds',
+    appSub: 'Your digital register instead of the notebook: tenants, payments, expenses and net — calculated live',
+    demoBadge: 'Demo',
+    langBtn: 'العربية',
+    demoNote: '<b>Demo simulation:</b> every name and figure on this page is fictional sample data, and the WhatsApp previews are simulations only. The invoice is never sent on its own — it is sent only when you tap “Send on WhatsApp”.',
+    tabRooms: 'Rooms', tabAdd: 'Add tenant', tabDash: 'Dashboard', tabAlerts: 'Alerts', tabReg: 'Tenants', tabLog: 'Movement log',
+    frBillsHint: 'Electricity, water and internet bills are deducted from the rent as expenses — do not enter them when adding a room; add each bill from the room expenses when it arrives, along with any other expenses.',
+    dashTitle: 'Live numbers dashboard',
+    vizOcc: 'Occupancy rate', vizOccLbl: 'occupied',
+    vizColl: 'Collection rate', vizCollLbl: 'collected', vizDueTotal: 'Total due',
+    vizFin: 'Financial picture', vizFinSub: 'Each bar is proportional to the largest figure — exact numbers are written beside it.',
+    vizStack: 'Collected vs expenses',
+    frOwner: 'Room owner name', frStart: 'Lease start date', frDue: 'Due date',
+    frElec: 'Electricity bill (AED)', frWater: 'Water bill (AED)', frNet: 'Internet bill (AED)',
+    ownerLbl: 'Owner', leaseStartLbl: 'Lease start', dueDateLbl: 'Due date',
+    today: 'Today',
+    stUnits: 'Total units', stUnitsSub: 'beds',
+    stOcc: 'Occupied', stFree: 'Vacant',
+    stExpected: 'Expected monthly income', stExpectedSub: 'from currently occupied units',
+    stCollected: 'Collected', stRemaining: 'Outstanding from tenants',
+    stExpenses: 'Expenses', stNet: 'Net', stNetSub: 'collected − expenses',
+    aed: 'AED',
+    alertsTitle: 'Alerts & follow-up',
+    dueTitle: 'Due within 5 days',
+    dueSub: 'Tap “Remind” to preview the WhatsApp message exactly as the tenant would receive it.',
+    unpaidTitle: "Who hasn't paid?",
+    unpaidSub: 'Tenants currently present with a balance due as of today.',
+    dueToday: 'Due today', dueTomorrow: 'Due tomorrow', dueIn: 'In {n} days',
+    nextPayment: 'Next payment', balanceWord: 'Balance due',
+    remind: 'Remind', pay: 'Record payment', noDue: 'Nobody is due within 5 days.',
+    noUnpaid: 'Excellent — every tenant is settled as of today.',
+    roomsTitle: "Bed rooms — who's here now",
+    areasHint: 'Pick the area first, then pick the room — and see its full details on one screen: how many beds are free, how many tenants are in, and how much rent is still outstanding.',
+    areaRoomsCount: '{n} rooms',
+    viewAreaRooms: 'View the area’s rooms ←',
+    viewRoomDetails: 'Full details',
+    backToAreas: '→ All areas',
+    backToArea: '→ Back to the area’s rooms',
+    roomsInArea: 'Rooms in {area}',
+    statTotalBeds: 'Total beds',
+    statNowOcc: 'Occupied — tenants in',
+    statFreeBeds: 'Beds still free',
+    statOutstanding: 'Outstanding from this room’s tenants',
+    roomTenantsTitle: 'Tenants in this room now',
+    noTenantsInRoom: 'No tenants in this room yet — every bed is free.',
+    regSearchPh: 'Search by tenant name…',
+    regSearchLbl: 'Search by name',
+    regSearchHint: 'Type a tenant’s name to reach them directly — with their room, its area and their invoice ledger.',
+    regNoMatch: 'No present tenant with this name.',
+    regClearSearch: 'Clear search',
+    regOpenRoom: 'Open room',
+    addRoom: '+ Add room',
+    bedsRoom: 'Bed room',
+    bed: 'Bed',
+    vacant: 'Vacant', addHere: '+ Add tenant',
+    occOf: '{occ} of {total} occupied', freeCount: '{n} vacant',
+    baseRentLbl: 'Base rent',
+    roomCollected: 'Room collected', roomExpenses: 'Room expenses', roomNet: 'Room net',
+    expenses: 'Expenses',
+    expRent: 'Base rent', expElec: 'Electricity', expWater: 'Water', expNet: 'Internet', expOther: 'Other',
+    expAmountPh: 'Amount', expAdd: 'Add',
+    frNameHint: 'A room has no ready-made name to type — its name is built automatically from its owner, area, building and floor, e.g. “Abu Saad Room — Fareej Murar, Deira • Al Noor Building • 2nd floor”. Enter the owner and the rest, and the name assembles itself and appears that way on the card, the register and the invoice.',
+    frArea: 'Area within Deira',
+    areaOther: 'Other — an area not in the list', frAreaCustom: 'Other area — type its name',
+    frBuilding: 'Building name', frFloor: 'Floor',
+    frUnits: 'Number of beds (units)', frRent: 'Monthly room rent (AED)',
+    frSave: 'Save room', frCancel: 'Cancel',
+    addResTitle: 'Register a new tenant',
+    faName: 'Tenant name', faPhone: 'Mobile / WhatsApp', faArea: 'Area', faRoom: 'Room', faUnit: 'Vacant unit',
+    faEntry: 'Entry date', faBasis: 'Stay type',
+    faBasisM: 'Monthly', faBasisW: 'Weekly', faBasisD: 'Daily',
+    faRent: 'Agreed rent (AED)', faSave: 'Register tenant & occupy unit',
+    faPay: 'First payment received (AED)',
+    noFreeUnit: 'No vacant unit in this room',
+    regTitle: 'Tenant register — currently present', regCount: '{n} tenants present',
+    entered: 'Entered', dueOn: 'Due', paidW: 'Paid', owesW: 'Owes', clearW: 'Fully settled',
+    perMonth: '/ month', perWeek: '/ week', perDay: '/ day',
+    calc: 'Calculation', days: 'days', daysWord: 'days',
+    depart: 'Mark “Departed”', histTitle: 'Recorded payments', noHist: 'No payments recorded yet.',
+    logTitle: 'Movement log — entries & departures',
+    logIn: 'Entry', logOut: 'Departure', finalCharge: 'Final charge',
+    tRecord: 'Tenant record',
+    tPhone: 'Mobile / WhatsApp', tUnit: 'Unit', tRoom: 'Room', tEntry: 'Entry date',
+    tRent: 'Agreed rent', tAccrued: 'Accrued to date', tPaid: 'Paid', tBalance: 'Remaining balance',
+    tDue: 'Next due date', tStatus: 'Status', tPresent: 'Present',
+    payTitle: 'Record a payment', payAmount: 'Amount (AED)', payDate: 'Payment date', paySave: 'Save payment & issue invoice',
+    depTitle: 'Mark “Departed”', depDate: 'Departure date', depCalc: 'Final charge at this date',
+    depConfirm: 'Confirm departure & free the unit', cancel: 'Cancel', close: 'Close',
+    receiptT: 'WhatsApp receipt preview', remindT: 'WhatsApp reminder preview',
+    simNote: 'Simulation preview only — no real message is sent',
+    online: 'online',
+    receiptMsg: 'Payment receipt — {room}\nName: {name}\nUnit: {unit}\nAmount received: AED {amount}\nDate: {date}\nRemaining balance: AED {balance}\nThank you.',
+    invTitle: 'Payment Invoice', invNo: 'Invoice no.', invDate: 'Issue date', invOwner: 'Room owner',
+    invArea: 'Area', invTenant: 'Tenant', invPeriod: 'Stay period', invRange: '{from} — {to}',
+    invPeriodRent: 'Agreed period rent', invPaid: 'Amount paid', invRemaining: 'Remaining',
+    invThanks: 'Thank you — this invoice confirms receipt of the amount shown above.',
+    invSendWa: 'Send on WhatsApp',
+    invStampFull: 'PAID IN FULL', invStampPartial: 'PARTIAL PAYMENT', invStatusLbl: 'Payment status',
+    invLedger: 'Invoice ledger', invView: 'View invoice',
+    stayFmt: '{d} days (≈ {m} months)',
+    ledgerSummary: 'Stay: {stay} • Invoices: {n} • Total paid: {total}',
+    invDownload: 'Save invoice image',
+    invPreparing: 'Preparing the invoice image…',
+    invSaved: 'The invoice image was saved to your device — open WhatsApp and attach it in the tenant’s chat.',
+    invWaNote: '“Send on WhatsApp” opens the tenant’s own chat with the invoice written in, ready to send — their number:',
+    invNoPhone: 'No mobile number is registered for this tenant — register their number first so their WhatsApp opens directly, or save the invoice image and forward it yourself from your phone.',
+    remindMsg: 'Hello {name},\nA friendly reminder from the housing management:\nWe would like to kindly remind you that your overdue rent payment of AED {amount} — {bed} — is due on {date}.\nKindly arrange payment — with our sincere thanks.\n_{addr}_',
+    footCredit: 'Powered by <b>DREXONYX</b>'
+  }
+};
+function t(k) { return I[LANG][k] || k; }
+function fill(str, map) { return str.replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; }); }
+
+/* ================= Dates ================= */
+function dISO(d) { var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+function todayD() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+function isoOff(days) { var d = todayD(); d.setDate(d.getDate() + days); return dISO(d); }
+function parseISO(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function daysBetween(a, b) { return Math.round((parseISO(b) - parseISO(a)) / 86400000); }
+function addDaysISO(s, n) { var d = parseISO(s); d.setDate(d.getDate() + n); return dISO(d); }
+function fmtDate(s) {
+  try { return new Intl.DateTimeFormat(LANG === 'ar' ? 'ar' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(parseISO(s)); }
+  catch (e) { return s; }
+}
+function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+/* ================= Demo data (fictional) ================= */
+var roomSeq = 5, resSeq = 20, expSeq = 30;
+var rooms = [
+  { id: 1, type: 'beds', nameAr: 'غرفة سراير', nameEn: 'Bed Room', areaAr: 'نايف، ديرة', areaEn: 'Naif, Deira', buildingAr: 'عمارة النور', buildingEn: 'Al Noor Building', floorAr: 'الطابق الثاني', floorEn: '2nd floor', dupNo: 1, units: 12, baseRent: 2200, ownerAr: 'أبو سعيد', ownerEn: 'Abu Saeed', leaseStart: isoOff(-24), dueDate: isoOff(6) },
+  { id: 2, type: 'beds', nameAr: 'غرفة سراير', nameEn: 'Bed Room', areaAr: 'فريج مرر، ديرة', areaEn: 'Frij Murar, Deira', buildingAr: 'عمارة الخليج', buildingEn: 'Al Khaleej Building', floorAr: 'الطابق الأول', floorEn: '1st floor', dupNo: 1, units: 10, baseRent: 2000, ownerAr: 'أبو سعد', ownerEn: 'Abu Saad', leaseStart: isoOff(-40), dueDate: isoOff(3) },
+  { id: 3, type: 'beds', nameAr: 'غرفة سراير', nameEn: 'Bed Room', areaAr: 'فريج مرر، ديرة', areaEn: 'Frij Murar, Deira', buildingAr: 'عمارة النور', buildingEn: 'Al Noor Building', floorAr: 'الطابق الثالث', floorEn: '3rd floor', dupNo: 1, units: 8, baseRent: 1800, ownerAr: 'أبو سعد', ownerEn: 'Abu Saad', leaseStart: isoOff(-40), dueDate: isoOff(3) },
+  { id: 4, type: 'beds', nameAr: 'غرفة سراير', nameEn: 'Bed Room', areaAr: 'بني ياس، ديرة', areaEn: 'Baniyas, Deira', buildingAr: 'عمارة الشام', buildingEn: 'Al Sham Building', floorAr: 'الطابق الأرضي', floorEn: 'Ground floor', dupNo: 1, units: 10, baseRent: 2100, ownerAr: 'أبو خالد', ownerEn: 'Abu Khaled', leaseStart: isoOff(-30), dueDate: isoOff(9) }
+];
+var residents = [
+  { id: 1, roomId: 1, unit: 1, nameAr: 'أحمد حسن', nameEn: 'Ahmed Hassan', phone: '050 214 8890', entry: isoOff(-26), exit: null, basis: 'm', rent: 450, payments: [] },
+  { id: 2, roomId: 1, unit: 2, nameAr: 'محمد علي', nameEn: 'Mohammed Ali', phone: '055 730 2214', entry: isoOff(-58), exit: null, basis: 'm', rent: 400, payments: [{ amount: 400, date: isoOff(-30) }, { amount: 400, date: isoOff(-2) }] },
+  { id: 3, roomId: 1, unit: 3, nameAr: 'راجيش كومار', nameEn: 'Rajesh Kumar', phone: '052 908 4417', entry: isoOff(-13), exit: null, basis: 'm', rent: 350, payments: [] },
+  { id: 4, roomId: 1, unit: 4, nameAr: 'سوريش باتيل', nameEn: 'Suresh Patel', phone: '050 661 9032', entry: isoOff(-9), exit: null, basis: 'm', rent: 500, payments: [{ amount: 100, date: isoOff(-4) }] },
+  { id: 5, roomId: 1, unit: 5, nameAr: 'عمران خان', nameEn: 'Imran Khan', phone: '056 412 7758', entry: isoOff(-30), exit: null, basis: 'm', rent: 375, payments: [{ amount: 375, date: isoOff(-30) }] },
+  { id: 6, roomId: 1, unit: 6, nameAr: 'جوزيف ماثيو', nameEn: 'Joseph Mathew', phone: '054 335 1206', entry: isoOff(-16), exit: null, basis: 'w', rent: 120, payments: [{ amount: 120, date: isoOff(-16) }, { amount: 120, date: isoOff(-9) }] },
+  { id: 7, roomId: 1, unit: 7, nameAr: 'دانيال أوسي', nameEn: 'Daniel Osei', phone: '050 927 6641', entry: isoOff(-6), exit: null, basis: 'd', rent: 25, payments: [{ amount: 150, date: isoOff(-3) }] },
+  { id: 8, roomId: 1, unit: 8, nameAr: 'خالد رحمن', nameEn: 'Khalid Rahman', phone: '055 188 3097', entry: isoOff(-44), exit: null, basis: 'm', rent: 425, payments: [{ amount: 425, date: isoOff(-44) }, { amount: 213, date: isoOff(-14) }] },
+  { id: 9, roomId: 1, unit: 10, nameAr: 'بيتر نجوروغي', nameEn: 'Peter Njoroge', phone: '052 470 5519', entry: isoOff(-3), exit: null, basis: 'm', rent: 475, payments: [] },
+  { id: 10, roomId: 1, unit: 9, nameAr: 'سانجاي فيرما', nameEn: 'Sanjay Verma', phone: '050 743 2281', entry: isoOff(-40), exit: isoOff(-11), basis: 'm', rent: 400, payments: [{ amount: 400, date: isoOff(-12) }] },
+  { id: 11, roomId: 1, unit: 11, nameAr: 'أرجون ميهتا', nameEn: 'Arjun Mehta', phone: '056 209 8873', entry: isoOff(-70), exit: isoOff(-39), basis: 'm', rent: 350, payments: [{ amount: 373, date: isoOff(-39) }] },
+  { id: 12, roomId: 2, unit: 1, nameAr: 'سامي حداد', nameEn: 'Sami Haddad', phone: '050 111 2233', entry: isoOff(-20), exit: null, basis: 'm', rent: 420, payments: [{ amount: 420, date: isoOff(-20) }] },
+  { id: 13, roomId: 2, unit: 2, nameAr: 'جون موانغي', nameEn: 'John Mwangi', phone: '055 222 3344', entry: isoOff(-35), exit: null, basis: 'm', rent: 380, payments: [{ amount: 380, date: isoOff(-35) }] },
+  { id: 14, roomId: 2, unit: 3, nameAr: 'رافي شاندرا', nameEn: 'Ravi Chandra', phone: '052 333 4455', entry: isoOff(-8), exit: null, basis: 'm', rent: 450, payments: [] },
+  { id: 15, roomId: 2, unit: 5, nameAr: 'كريم سيد', nameEn: 'Karim Syed', phone: '056 444 5566', entry: isoOff(-50), exit: null, basis: 'm', rent: 400, payments: [{ amount: 400, date: isoOff(-50) }, { amount: 200, date: isoOff(-20) }] },
+  { id: 16, roomId: 4, unit: 1, nameAr: 'طارق عزيز', nameEn: 'Tariq Aziz', phone: '050 555 6677', entry: isoOff(-15), exit: null, basis: 'm', rent: 430, payments: [{ amount: 430, date: isoOff(-15) }] },
+  { id: 17, roomId: 4, unit: 2, nameAr: 'نيتين راو', nameEn: 'Nitin Rao', phone: '055 666 7788', entry: isoOff(-28), exit: null, basis: 'm', rent: 390, payments: [] },
+  { id: 18, roomId: 4, unit: 4, nameAr: 'مايكل أوتينو', nameEn: 'Michael Otieno', phone: '052 777 8899', entry: isoOff(-5), exit: null, basis: 'w', rent: 110, payments: [{ amount: 110, date: isoOff(-5) }] }
+];
+var expenses = [
+  { id: 1, roomId: 1, kind: 'rent', amount: 2200, date: isoOff(-24) },
+  { id: 2, roomId: 1, kind: 'elec', amount: 385, date: isoOff(-12) },
+  { id: 3, roomId: 1, kind: 'water', amount: 142, date: isoOff(-12) },
+  { id: 4, roomId: 1, kind: 'net', amount: 199, date: isoOff(-6) },
+  { id: 5, roomId: 2, kind: 'rent', amount: 2000, date: isoOff(-40) },
+  { id: 6, roomId: 2, kind: 'elec', amount: 310, date: isoOff(-10) },
+  { id: 7, roomId: 3, kind: 'rent', amount: 1800, date: isoOff(-40) },
+  { id: 8, roomId: 4, kind: 'rent', amount: 2100, date: isoOff(-30) },
+  { id: 9, roomId: 4, kind: 'net', amount: 199, date: isoOff(-6) }
+];
+
+/* ================= Calculations ================= */
+/* Invoice numbers: sequential per year across every recorded payment.
+   The seeded demo payments are numbered oldest-first, so every invoice
+   ever issued — old or new — carries its own number in its tenant's ledger. */
+var invCounters = {};
+(function assignSeedInvoices() {
+  var all = [];
+  residents.forEach(function (r) { r.payments.forEach(function (p) { all.push(p); }); });
+  all.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  all.forEach(function (p) {
+    var y = p.date.slice(0, 4);
+    invCounters[y] = (invCounters[y] || 0) + 1;
+    if (!p.inv) p.inv = 'INV-' + y + '-' + ('0000' + invCounters[y]).slice(-4);
+  });
+})();
+function nextInvNo(dateISO) {
+  var y = (dateISO || dISO(todayD())).slice(0, 4);
+  invCounters[y] = (invCounters[y] || 0) + 1;
+  return 'INV-' + y + '-' + ('0000' + invCounters[y]).slice(-4);
+}
+/* First-payment field mirrors the agreed rent until the owner edits it */
+var payDirty = false;
+function syncFirstPay() {
+  if (payDirty) return;
+  var p = document.getElementById('faPayIn'), r = document.getElementById('faRentIn');
+  if (p && r) p.value = r.value;
+}
+function markPayDirty() { payDirty = true; }
+function resetFirstPay() {
+  payDirty = false;
+  var p = document.getElementById('faPayIn');
+  if (p) p.value = '';
+}
+var PERIOD = { m: 30, w: 7, d: 1 };
+function roomById(id) { for (var i = 0; i < rooms.length; i++) if (rooms[i].id === id) return rooms[i]; return null; }
+function resById(id) { for (var i = 0; i < residents.length; i++) if (residents[i].id === id) return residents[i]; return null; }
+function rName(r) { return LANG === 'ar' ? r.nameAr : r.nameEn; }
+function roomName(rm) { return LANG === 'ar' ? rm.nameAr : rm.nameEn; }
+function roomArea(rm) { return LANG === 'ar' ? rm.areaAr : rm.areaEn; }
+function roomBuilding(rm) { return LANG === 'ar' ? (rm.buildingAr || '') : (rm.buildingEn || rm.buildingAr || ''); }
+function roomFloor(rm) { return LANG === 'ar' ? (rm.floorAr || '') : (rm.floorEn || rm.floorAr || ''); }
+/* Full identifying name used everywhere a room is named — room cards, the
+   tenant register, tenant record, alerts, movement log, the invoice (screen,
+   PNG and WhatsApp text): the base name — built automatically in addRoom
+   from the owner's name («غرفة أبو سعد») — + its Deira area + the
+   building and floor, e.g. «غرفة أبو سعد — فريج مرر، ديرة • عمارة النور •
+   الطابق الثاني». Rooms are told apart by their building: only rooms in
+   the SAME area AND the SAME building get a distinguishing number (dupNo)
+   from addRoom — فريج مرر (2)، (3)، (4) — while a different building, or
+   no building given, keeps the plain name with no number. */
+function roomDisplayName(rm) {
+  if (!rm) return '';
+  var base = roomName(rm);
+  var area = roomArea(rm) || '';
+  var disp = base;
+  if (area) {
+    var loc = area.split(/[،,]/)[0].trim();
+    if (loc && base.indexOf(loc) === -1) disp = base + ' — ' + area;
+  }
+  var bld = roomBuilding(rm);
+  if (bld) disp += ' • ' + bld;
+  var flr = roomFloor(rm);
+  if (flr) disp += ' • ' + flr;
+  if (rm.dupNo && rm.dupNo > 1) disp += ' (' + rm.dupNo + ')';
+  return disp;
+}
+function unitWord(rm) { return t('bed'); }
+function unitLabel(r) { var rm = roomById(r.roomId); return unitWord(rm) + ' ' + r.unit; }
+function paidTotal(r) { var s = 0; r.payments.forEach(function (p) { s += p.amount; }); return s; }
+/* Per-tenant invoice ledger: how long the tenant has stayed, how many
+   invoices they have been issued and the total they have paid. Every
+   invoice stays filed under the tenant's name and can be re-opened —
+   and re-saved or re-sent — at any time. */
+function stayText(r) {
+  var d = stayDays(r);
+  var m = Math.round(d / 30 * 10) / 10;
+  var ms = ('' + m).replace(/\.0$/, '');
+  return fill(t('stayFmt'), { d: fmt(d), m: ms });
+}
+function ledgerHTML(r) {
+  var sum = '<div class="ledger-sum">' + fill(t('ledgerSummary'), { stay: stayText(r), n: fmt(r.payments.length), total: fmt(paidTotal(r)) + ' ' + t('aed') }) + '</div>';
+  if (!r.payments.length) return '<div class="pay-hist"><b>' + t('invLedger') + ':</b>' + sum + '<div>' + t('noHist') + '</div></div>';
+  var rows = r.payments.map(function (p) {
+    return '<div class="inv-row"><span class="inv-no" dir="ltr">' + esc(p.inv || '—') + '</span><span>' + fmtDate(p.date) + '</span>' +
+      '<span class="amt">' + fmt(p.amount) + ' ' + t('aed') + '</span>' +
+      '<button class="btn soft xs" type="button" onclick="viewInvoice(' + r.id + ',\'' + esc(p.inv || '') + '\')">' + t('invView') + '</button></div>';
+  }).join('');
+  return '<div class="pay-hist"><b>' + t('invLedger') + ':</b>' + sum + rows + '</div>';
+}
+function viewInvoice(resId, invNo) {
+  var r = resById(resId); if (!r) return;
+  for (var i = 0; i < r.payments.length; i++) if (r.payments[i].inv === invNo) { openInvoice(r, r.payments[i]); return; }
+}
+function stayDays(r, endISO) { if (!endISO) endISO = dISO(todayD()); return Math.max(1, daysBetween(r.entry, endISO) + 1); }
+function accrued(r, endISO) {
+  var days = stayDays(r, endISO || dISO(todayD()));
+  return { days: days, amount: Math.round(r.rent / PERIOD[r.basis] * days) };
+}
+function balance(r) { return accrued(r).amount - paidTotal(r); }
+function nextDue(r) {
+  var pd = PERIOD[r.basis];
+  var days = stayDays(r);
+  var k = Math.floor((days - 1) / pd);
+  return addDaysISO(r.entry, (k + 1) * pd);
+}
+function monthlyEquiv(r) { return Math.round(r.rent / PERIOD[r.basis] * 30); }
+function calcLine(r, endISO) {
+  var a = accrued(r, endISO);
+  var per = r.basis === 'm' ? t('perMonth') : (r.basis === 'w' ? t('perWeek') : t('perDay'));
+  var formula;
+  if (r.basis === 'd') formula = fmt(r.rent) + ' × ' + a.days + ' ' + t('days');
+  else formula = fmt(r.rent) + ' ÷ ' + PERIOD[r.basis] + ' × ' + a.days + ' ' + t('days');
+  return { formula: formula, amount: a.amount, per: per, days: a.days };
+}
+function presentResidents() { return residents.filter(function (r) { return !r.exit; }); }
+function roomResidents(roomId) { return presentResidents().filter(function (r) { return r.roomId === roomId; }); }
+function freeUnits(rm) {
+  var taken = {}; roomResidents(rm.id).forEach(function (r) { taken[r.unit] = true; });
+  var out = []; for (var u = 1; u <= rm.units; u++) if (!taken[u]) out.push(u); return out;
+}
+function roomExpenses(roomId) { return expenses.filter(function (e) { return e.roomId === roomId; }); }
+function roomCollected(roomId) {
+  var s = 0; residents.forEach(function (r) { if (r.roomId === roomId) s += paidTotal(r); }); return s;
+}
+function totals() {
+  var units = 0, occ = 0, expected = 0, collected = 0, remaining = 0, exp = 0;
+  rooms.forEach(function (rm) { units += rm.units; });
+  presentResidents().forEach(function (r) { occ++; expected += monthlyEquiv(r); var b = balance(r); if (b > 0) remaining += b; });
+  residents.forEach(function (r) { collected += paidTotal(r); });
+  expenses.forEach(function (e) { exp += e.amount; });
+  return { units: units, occ: occ, free: units - occ, expected: expected, collected: collected, remaining: remaining, expenses: exp, net: collected - exp };
+}
+
+/* ================= Rendering ================= */
+function donutSVG(pct, gradId, c1, c2) {
+  var r = 62, c = 2 * Math.PI * r;
+  var p = Math.max(0, Math.min(100, pct));
+  var off = c * (1 - p / 100);
+  return '<svg width="148" height="148" viewBox="0 0 148 148" role="img">' +
+    '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0%" stop-color="' + c1 + '"/><stop offset="100%" stop-color="' + c2 + '"/></linearGradient></defs>' +
+    '<circle cx="74" cy="74" r="' + r + '" fill="none" stroke="#EFE9D8" stroke-width="7"/>' +
+    '<circle cx="74" cy="74" r="' + r + '" fill="none" stroke="url(#' + gradId + ')" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>';
+}
+function renderDash() {
+  var T = totals();
+  var occPct = T.units ? Math.round(T.occ / T.units * 100) : 0;
+  var dueTotal = T.collected + T.remaining;
+  var collPct = dueTotal > 0 ? Math.round(T.collected / dueTotal * 100) : 0;
+  var maxFin = Math.max(T.expected, T.collected, T.expenses, T.remaining, 1);
+  var bar = function (lbl, val, color, grad) {
+    var w = Math.max(0, Math.round(val / maxFin * 100));
+    return '<div class="fin-row"><div class="fr-top"><span class="fr-lbl"><span class="lg-dot" style="background:' + color + '"></span>' + lbl + '</span>' +
+      '<span class="fr-val">' + fmt(val) + ' <small>' + t('aed') + '</small></span></div>' +
+      '<div class="fin-track"><div class="fin-fill" style="width:' + w + '%;background:' + grad + '"></div></div></div>';
+  };
+  var totSeg = Math.max(T.collected + T.expenses, 1);
+  var segC = Math.round(T.collected / totSeg * 100);
+  var cell = function (lbl, num, cls, sub) {
+    return '<div class="stat"><div class="lbl">' + lbl + '</div><div class="num ' + (cls || '') + '">' + num + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>';
+  };
+  document.getElementById('dashGrid').innerHTML =
+    '<div class="viz"><div class="viz-grid">' +
+      '<div class="viz-donuts">' +
+        '<div class="donut-box"><div class="d-title">' + t('vizOcc') + '</div>' +
+          '<div class="donut-ring">' + donutSVG(occPct, 'gOcc', '#13293F', '#46688C') +
+          '<div class="donut-center"><span class="dc-num">' + occPct + '<span class="dc-pct">%</span></span><span class="dc-lbl">' + t('vizOccLbl') + '</span><span class="dc-sub">' + fill(t('occOf'), { occ: fmt(T.occ), total: fmt(T.units) }) + '</span></div></div>' +
+          '<div class="legend">' +
+            '<div class="lg-row"><span class="lg-dot" style="background:var(--navy)"></span>' + t('stOcc') + '<span class="lg-val">' + fmt(T.occ) + '</span></div>' +
+            '<div class="lg-row"><span class="lg-dot" style="background:#E3D5AE"></span>' + t('stFree') + '<span class="lg-val">' + fmt(T.free) + '</span></div>' +
+            '<div class="lg-row"><span class="lg-dot" style="background:var(--faint)"></span>' + t('stUnits') + '<span class="lg-val">' + fmt(T.units) + '</span></div>' +
+          '</div></div>' +
+        '<div class="donut-box"><div class="d-title">' + t('vizColl') + '</div>' +
+          '<div class="donut-ring">' + donutSVG(collPct, 'gColl', '#96712C', '#D3AE62') +
+          '<div class="donut-center"><span class="dc-num">' + collPct + '<span class="dc-pct">%</span></span><span class="dc-lbl">' + t('vizCollLbl') + '</span><span class="dc-sub">' + fmt(T.collected) + ' ' + t('aed') + '</span></div></div>' +
+          '<div class="legend">' +
+            '<div class="lg-row"><span class="lg-dot" style="background:var(--gold)"></span>' + t('stCollected') + '<span class="lg-val">' + fmt(T.collected) + '</span></div>' +
+            '<div class="lg-row"><span class="lg-dot" style="background:#E3D5AE"></span>' + t('stRemaining') + '<span class="lg-val">' + fmt(T.remaining) + '</span></div>' +
+            '<div class="lg-row"><span class="lg-dot" style="background:var(--faint)"></span>' + t('vizDueTotal') + '<span class="lg-val">' + fmt(dueTotal) + '</span></div>' +
+          '</div></div>' +
+      '</div>' +
+      '<div class="viz-fin"><h3>' + t('vizFin') + '</h3><p class="fin-sub">' + t('vizFinSub') + '</p>' +
+        bar(t('stExpected'), T.expected, '#13293F', 'linear-gradient(90deg,#13293F,#46688C)') +
+        bar(t('stCollected'), T.collected, '#1C7A4D', 'linear-gradient(90deg,#14603C,#2E9E66)') +
+        bar(t('stExpenses'), T.expenses, '#B23A2C', 'linear-gradient(90deg,#933024,#C05A49)') +
+        bar(t('stRemaining'), T.remaining, '#B08A3C', 'linear-gradient(90deg,#96712C,#D3AE62)') +
+        '<div class="stack-wrap"><div class="stack-lbl">' + t('vizStack') + '</div>' +
+          '<div class="stack-bar"><div class="seg" style="width:' + segC + '%;background:linear-gradient(90deg,#14603C,#2E9E66)"></div><div class="seg" style="width:' + (100 - segC) + '%;background:linear-gradient(90deg,#933024,#C05A49)"></div></div>' +
+          '<div class="stack-legend"><span><span class="lg-dot" style="background:#1C7A4D"></span>' + t('stCollected') + ' ' + fmt(T.collected) + ' ' + t('aed') + '</span>' +
+          '<span><span class="lg-dot" style="background:#B23A2C"></span>' + t('stExpenses') + ' ' + fmt(T.expenses) + ' ' + t('aed') + '</span></div></div>' +
+        '<div class="net-strip"><span class="ns-lbl">' + t('stNet') + '<small>' + t('stNetSub') + '</small></span>' +
+          '<span class="ns-val">' + fmt(T.net) + ' <small>' + t('aed') + '</small></span></div>' +
+      '</div>' +
+    '</div></div>' +
+    '<div class="kpi-strip">' +
+      cell(t('stUnits'), fmt(T.units), '', t('stUnitsSub')) +
+      cell(t('stOcc') + ' / ' + t('stFree'), fmt(T.occ) + ' / ' + fmt(T.free), 'ok', '') +
+      cell(t('stExpected'), fmt(T.expected) + ' <small>' + t('aed') + '</small>', '', t('stExpectedSub')) +
+      cell(t('stRemaining'), fmt(T.remaining) + ' <small>' + t('aed') + '</small>', T.remaining > 0 ? 'bad' : '', '') +
+    '</div>';
+  document.getElementById('dashDate').textContent = t('today') + ': ' + fmtDate(dISO(todayD()));
+}
+
+function renderAlerts() {
+  var today = dISO(todayD());
+  var due = [], unpaid = [];
+  presentResidents().forEach(function (r) {
+    var nd = nextDue(r), dd = daysBetween(today, nd), b = balance(r);
+    if (dd >= 0 && dd <= 5) due.push({ r: r, nd: nd, dd: dd, b: b });
+    if (b > 0) unpaid.push({ r: r, b: b });
+  });
+  due.sort(function (a, b2) { return a.dd - b2.dd; });
+  unpaid.sort(function (a, b2) { return b2.b - a.b; });
+
+  var dueHTML = '';
+  if (!due.length) dueHTML = '<div class="empty-note">' + t('noDue') + '</div>';
+  due.forEach(function (d) {
+    var chip = d.dd === 0 ? '<span class="due-chip today">' + t('dueToday') + '</span>'
+      : d.dd === 1 ? '<span class="due-chip">' + t('dueTomorrow') + '</span>'
+      : '<span class="due-chip">' + fill(t('dueIn'), { n: d.dd }) + '</span>';
+    var amt = d.b > 0 ? d.b : d.r.rent;
+    var amtLbl = d.b > 0 ? t('balanceWord') : t('nextPayment');
+    dueHTML += '<div class="alert-row"><div class="who"><div class="nm">' + esc(rName(d.r)) + '</div>' +
+      '<div class="mt">' + esc(unitLabel(d.r)) + ' • ' + esc(roomDisplayName(roomById(d.r.roomId))) + ' • ' + fmtDate(d.nd) + '</div></div>' +
+      '<div style="text-align:end"><div class="amt">' + fmt(amt) + ' ' + t('aed') + '</div><div class="mt" style="font-size:11px;color:var(--muted)">' + amtLbl + '</div></div>' +
+      chip + '<button class="btn wa sm" type="button" onclick="openReminder(' + d.r.id + ')">' + t('remind') + '</button></div>';
+  });
+  document.getElementById('dueList').innerHTML = dueHTML;
+
+  var unHTML = '';
+  if (!unpaid.length) unHTML = '<div class="empty-note">' + t('noUnpaid') + '</div>';
+  unpaid.forEach(function (u) {
+    unHTML += '<div class="alert-row"><div class="who"><div class="nm">' + esc(rName(u.r)) + '</div>' +
+      '<div class="mt">' + esc(unitLabel(u.r)) + ' • ' + esc(roomDisplayName(roomById(u.r.roomId))) + '</div></div>' +
+      '<div class="amt bad">' + fmt(u.b) + ' ' + t('aed') + '</div>' +
+      '<button class="btn sm" type="button" onclick="openPayment(' + u.r.id + ')">' + t('pay') + '</button></div>';
+  });
+  document.getElementById('unpaidList').innerHTML = unHTML;
+}
+
+var flashUnit = null; // {roomId, unit}
+/* ===== Rooms navigation: area sections -> rooms in the area -> one room's
+   full detail. The owner picks the area section (Naif, Frij Murar...), then
+   the room inside it, and sees everything about that room on one screen:
+   beds remaining, rent still outstanding, free beds, tenants in. No long
+   dashboard scrolling as rooms multiply across areas and buildings. ===== */
+var selAreaKey = null;  // areaAr of the open area section
+var selRoomId = null;   // room open in full detail
+function gotoRoom(id) { showTab('rooms', true); openRoomDetail(id); }
+function roomOutstanding(roomId) {
+  var s = 0;
+  roomResidents(roomId).forEach(function (r) { var b = balance(r); if (b > 0) s += b; });
+  return s;
+}
+function areaGroups() {
+  var order = [], byKey = {};
+  rooms.forEach(function (rm) {
+    var k = rm.areaAr || '';
+    if (!byKey[k]) { byKey[k] = { key: k, label: roomArea(rm), rooms: [] }; order.push(byKey[k]); }
+    byKey[k].rooms.push(rm);
+  });
+  return order;
+}
+function scrollRoomsTop() {
+  var head = document.querySelector('#panel-rooms .sec-head');
+  if (head) head.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+function selectAreaIdx(i) { var g = areaGroups()[i]; if (!g) return; selAreaKey = g.key; selRoomId = null; renderRooms(); scrollRoomsTop(); }
+function openRoomDetail(id) { var rm = roomById(id); if (!rm) return; selAreaKey = rm.areaAr || ''; selRoomId = id; renderRooms(); scrollRoomsTop(); }
+function backToAreas() { selAreaKey = null; selRoomId = null; renderRooms(); scrollRoomsTop(); }
+function backToAreaRooms() { selRoomId = null; renderRooms(); scrollRoomsTop(); }
+function miniStatsHTML(beds, occ, out) {
+  return '<div class="mini-stats"><span>' + t('stOcc') + ' <b>' + fmt(occ) + '</b></span>' +
+    '<span>' + t('statFreeBeds') + ' <b>' + fmt(beds - occ) + '</b></span>' +
+    '<span class="' + (out > 0 ? 'ms-bad' : '') + '">' + t('statOutstanding') + ' <b>' + fmt(out) + ' ' + t('aed') + '</b></span></div>';
+}
+function areaCardHTML(g, idx) {
+  var beds = 0, occ = 0, out = 0;
+  g.rooms.forEach(function (rm) { beds += rm.units; occ += roomResidents(rm.id).length; out += roomOutstanding(rm.id); });
+  return '<button type="button" class="area-card" onclick="selectAreaIdx(' + idx + ')">' +
+    '<span class="ac-top"><span class="ac-name">' + esc(g.label) + '</span>' +
+    '<span class="ac-count">' + fill(t('areaRoomsCount'), { n: g.rooms.length }) + '</span></span>' +
+    miniStatsHTML(beds, occ, out) +
+    '<span class="ac-go">' + t('viewAreaRooms') + '</span></button>';
+}
+function roomMiniHTML(rm) {
+  var pres = roomResidents(rm.id);
+  var pct = rm.units ? Math.round(pres.length / rm.units * 100) : 0;
+  var out = roomOutstanding(rm.id);
+  var owner = LANG === 'ar' ? rm.ownerAr : (rm.ownerEn || rm.ownerAr);
+  return '<article class="room-mini" onclick="openRoomDetail(' + rm.id + ')">' +
+    '<div class="room-top"><div style="flex:1 1 200px"><h3 class="room-name">' + esc(roomDisplayName(rm)) + '</h3>' +
+    '<p class="room-meta">' + t('ownerLbl') + ': <b style="color:var(--navy)">' + esc(owner || '—') + '</b> • ' + t('baseRentLbl') + ' ' + fmt(rm.baseRent) + ' ' + t('aed') + '</p></div>' +
+    '<span class="type-chip">' + t('bedsRoom') + '</span></div>' +
+    '<div class="occ"><div class="occ-bar"><div class="occ-fill" style="width:' + pct + '%"></div></div>' +
+    '<div class="occ-txt"><span>' + fill(t('occOf'), { occ: pres.length, total: rm.units }) + '</span><span><b>' + fill(t('freeCount'), { n: rm.units - pres.length }) + '</b></span></div></div>' +
+    miniStatsHTML(rm.units, pres.length, out) +
+    '<div style="margin-top:10px"><span class="btn gold sm">' + t('viewRoomDetails') + '</span></div></article>';
+}
+function roomCardHTML(rm) {
+  var pres = roomResidents(rm.id);
+  var pct = rm.units ? Math.round(pres.length / rm.units * 100) : 0;
+  var byUnit = {}; pres.forEach(function (r) { byUnit[r.unit] = r; });
+  var tiles = '';
+  for (var u = 1; u <= rm.units; u++) {
+    var r = byUnit[u];
+    if (r) {
+      var b = balance(r);
+      var balTxt = b > 0 ? t('owesW') + ' ' + fmt(b) : t('clearW');
+      var flash = (flashUnit && flashUnit.roomId === rm.id && flashUnit.unit === u) ? ' flash' : '';
+      tiles += '<button type="button" class="tile occ' + flash + '" onclick="openTenant(' + r.id + ')">' +
+        '<span class="u-no">' + unitWord(rm) + ' ' + u + '</span>' +
+        '<span class="u-name">' + esc(rName(r)) + '</span>' +
+        '<span class="u-bal' + (b > 0 ? ' owes' : '') + '">' + balTxt + '</span></button>';
+    } else {
+      tiles += '<button type="button" class="tile free" onclick="addTenantAt(' + rm.id + ',' + u + ')">' +
+        '<span class="u-no">' + unitWord(rm) + ' ' + u + '</span>' +
+        '<span class="u-free">' + t('vacant') + '</span>' +
+        '<span class="u-add">' + t('addHere') + '</span></button>';
+    }
+  }
+  flashUnit = null;
+  var rc = roomCollected(rm.id);
+  var re = roomExpenses(rm.id).reduce(function (s, e) { return s + e.amount; }, 0);
+  var expRows = '';
+  roomExpenses(rm.id).forEach(function (e) {
+    expRows += '<div class="exp-row"><span class="k">' + t('exp' + (e.kind === 'rent' ? 'Rent' : e.kind === 'elec' ? 'Elec' : e.kind === 'water' ? 'Water' : e.kind === 'net' ? 'Net' : 'Other')) + '</span>' +
+      '<span class="d">' + fmtDate(e.date) + '</span><span class="amt">' + fmt(e.amount) + ' ' + t('aed') + '</span></div>';
+  });
+  var owner = LANG === 'ar' ? rm.ownerAr : (rm.ownerEn || rm.ownerAr);
+  return '<article class="room">' +
+    '<div class="room-top"><div style="flex:1 1 200px"><h3 class="room-name">' + esc(roomDisplayName(rm)) + '</h3>' +
+    '<p class="room-meta">' + t('baseRentLbl') + ' ' + fmt(rm.baseRent) + ' ' + t('aed') + '</p>' +
+    (rm.ownerAr ? '<p class="room-meta">' + t('ownerLbl') + ': <b style="color:var(--navy)">' + esc(owner) + '</b>' +
+      (rm.leaseStart ? ' • ' + t('leaseStartLbl') + ': ' + fmtDate(rm.leaseStart) : '') +
+      (rm.dueDate ? ' • ' + t('dueDateLbl') + ': ' + fmtDate(rm.dueDate) : '') + '</p>' : '') + '</div>' +
+    '<span class="type-chip">' + t('bedsRoom') + '</span></div>' +
+    '<div class="occ"><div class="occ-bar"><div class="occ-fill" style="width:' + pct + '%"></div></div>' +
+    '<div class="occ-txt"><span>' + fill(t('occOf'), { occ: pres.length, total: rm.units }) + '</span><span><b>' + fill(t('freeCount'), { n: rm.units - pres.length }) + '</b></span></div></div>' +
+    '<div class="unit-map">' + tiles + '</div>' +
+    '<div class="room-nums">' +
+      '<div class="rn"><div class="l">' + t('roomCollected') + '</div><div class="v ok">' + fmt(rc) + '</div></div>' +
+      '<div class="rn"><div class="l">' + t('roomExpenses') + '</div><div class="v">' + fmt(re) + '</div></div>' +
+      '<div class="rn"><div class="l">' + t('roomNet') + '</div><div class="v ' + (rc - re >= 0 ? 'ok' : 'bad') + '">' + fmt(rc - re) + '</div></div>' +
+    '</div>' +
+    '<div class="exp-wrap"><h4>' + t('expenses') + '</h4>' + expRows +
+      '<form class="exp-form" onsubmit="return addExpense(event,' + rm.id + ')">' +
+        '<select class="in" name="kind"><option value="elec">' + t('expElec') + '</option><option value="water">' + t('expWater') + '</option><option value="net">' + t('expNet') + '</option><option value="rent">' + t('expRent') + '</option><option value="other">' + t('expOther') + '</option></select>' +
+        '<input class="in" name="amount" type="number" min="1" step="1" required placeholder="' + t('expAmountPh') + '" />' +
+        '<button class="btn soft sm" type="submit">' + t('expAdd') + '</button></form>' +
+    '</div></article>';
+}
+function roomDetailHTML(rm) {
+  var pres = roomResidents(rm.id);
+  var free = rm.units - pres.length;
+  var out = roomOutstanding(rm.id);
+  var stat = function (lbl, val, cls) { return '<div class="stat"><div class="lbl">' + lbl + '</div><div class="num ' + (cls || '') + '">' + val + '</div></div>'; };
+  var html = '<div class="back-row"><button class="btn ghost sm" type="button" onclick="backToAreaRooms()">' + t('backToArea') + '</button>' +
+    '<button class="btn ghost sm" type="button" onclick="backToAreas()">' + t('backToAreas') + '</button></div>';
+  html += '<div class="dash" style="margin-bottom:12px">' +
+    stat(t('statTotalBeds'), fmt(rm.units)) +
+    stat(t('statNowOcc'), fmt(pres.length), 'ok') +
+    stat(t('statFreeBeds'), fmt(free), free > 0 ? 'gold' : '') +
+    stat(t('statOutstanding'), fmt(out) + ' <small>' + t('aed') + '</small>', out > 0 ? 'bad' : 'ok') +
+    '</div>';
+  html += roomCardHTML(rm);
+  var rows = '';
+  pres.slice().sort(function (a, b) { return a.unit - b.unit; }).forEach(function (r) {
+    var b = balance(r);
+    rows += '<div class="alert-row"><div class="who"><div class="nm">' + esc(rName(r)) + '</div>' +
+      '<div class="mt">' + esc(unitLabel(r)) + ' • ' + t('entered') + ': ' + fmtDate(r.entry) + ' • ' + t('dueOn') + ': ' + fmtDate(nextDue(r)) + '</div></div>' +
+      (b > 0 ? '<span class="bal-chip owes">' + t('owesW') + ' ' + fmt(b) + ' ' + t('aed') + '</span>' : '<span class="bal-chip clear">' + t('clearW') + '</span>') +
+      '<button class="btn sm" type="button" onclick="openPayment(' + r.id + ')">' + t('pay') + '</button>' +
+      '<button class="btn wa sm" type="button" onclick="openReminder(' + r.id + ')">' + t('remind') + '</button></div>';
+  });
+  html += '<div class="panel"><h3>' + t('roomTenantsTitle') + ' — ' + fmt(pres.length) + '</h3>' +
+    (rows || '<div class="empty-note">' + t('noTenantsInRoom') + '</div>') + '</div>';
+  return html;
+}
+function renderRooms() {
+  var wrap = document.getElementById('roomsWrap');
+  if (selRoomId) {
+    var rmD = roomById(selRoomId);
+    if (rmD) { wrap.innerHTML = roomDetailHTML(rmD); return; }
+    selRoomId = null;
+  }
+  if (selAreaKey) {
+    var g = null;
+    areaGroups().forEach(function (x) { if (x.key === selAreaKey) g = x; });
+    if (g) {
+      var html = '<div class="back-row"><button class="btn ghost sm" type="button" onclick="backToAreas()">' + t('backToAreas') + '</button>' +
+        '<span class="br-title">' + fill(t('roomsInArea'), { area: esc(g.label) }) + '</span></div>';
+      g.rooms.forEach(function (rm) { html += roomMiniHTML(rm); });
+      wrap.innerHTML = html;
+      return;
+    }
+    selAreaKey = null;
+  }
+  var gs = areaGroups();
+  var html2 = '<p class="sec-hint" style="margin:0 0 10px">' + t('areasHint') + '</p><div class="area-grid">';
+  gs.forEach(function (g2, i) { html2 += areaCardHTML(g2, i); });
+  html2 += '</div>';
+  wrap.innerHTML = html2;
+}
+
+function tenantCardHTML(r) {
+  var rm = roomById(r.roomId);
+  var cl = calcLine(r);
+  var b = balance(r);
+  var per = r.basis === 'm' ? t('perMonth') : (r.basis === 'w' ? t('perWeek') : t('perDay'));
+  var hist = ledgerHTML(r);
+  return '<article class="res-card">' +
+    '<div class="res-top"><span class="res-name">' + esc(rName(r)) + '</span>' +
+    '<span class="unit-chip">' + esc(unitLabel(r)) + '</span>' +
+    (b > 0 ? '<span class="bal-chip owes">' + t('owesW') + ' ' + fmt(b) + ' ' + t('aed') + '</span>' : '<span class="bal-chip clear">' + t('clearW') + '</span>') + '</div>' +
+    '<div class="res-meta"><span>' + t('tPhone') + ': <b dir="ltr">' + esc(r.phone || '—') + '</b></span>' +
+    '<span>' + t('entered') + ': <b>' + fmtDate(r.entry) + '</b></span>' +
+    '<span>' + esc(roomDisplayName(rm)) + '</span>' +
+    '<span>' + t('tRent') + ': <b>' + fmt(r.rent) + ' ' + t('aed') + per + '</b></span>' +
+    '<span>' + t('dueOn') + ': <b>' + fmtDate(nextDue(r)) + '</b></span></div>' +
+    '<div class="calc-line"><span class="cl-lbl">' + t('calc') + ':</span> ' + cl.formula + ' = <span class="cl-eq">' + fmt(cl.amount) + ' ' + t('aed') + '</span> • ' + t('paidW') + ' ' + fmt(paidTotal(r)) + ' ' + t('aed') + '</div>' +
+    hist +
+    '<div class="res-actions">' +
+      '<button class="btn sm" type="button" onclick="openPayment(' + r.id + ')">' + t('pay') + '</button>' +
+      '<button class="btn wa sm" type="button" onclick="openReminder(' + r.id + ')">' + t('remind') + '</button>' +
+      '<button class="btn danger sm" type="button" onclick="openDepart(' + r.id + ')">' + t('depart') + '</button>' +
+    '</div></article>';
+}
+/* The register follows the same structure as the rooms tab — a tenant is
+   never a row in one flat general list: tenants are grouped by area, then
+   by the room inside that area, and the name search reaches a tenant
+   directly with their room, its area and their invoice ledger. */
+function renderRegister() {
+  var inp = document.getElementById('regSearchIn');
+  var q = inp ? inp.value.trim().toLowerCase() : '';
+  var pres = presentResidents();
+  document.getElementById('regCount').textContent = fill(t('regCount'), { n: pres.length });
+  var listEl = document.getElementById('resList');
+  if (q) {
+    var hits = pres.filter(function (r) {
+      return (r.nameAr || '').toLowerCase().indexOf(q) !== -1 || (r.nameEn || '').toLowerCase().indexOf(q) !== -1;
+    });
+    hits.sort(function (a, b) { return a.roomId - b.roomId || a.unit - b.unit; });
+    if (!hits.length) { listEl.innerHTML = '<div class="empty-note">' + t('regNoMatch') + '</div>'; return; }
+    var hh = '';
+    hits.forEach(function (r) { hh += tenantCardHTML(r); });
+    listEl.innerHTML = hh;
+    return;
+  }
+  var html = '';
+  areaGroups().forEach(function (g) {
+    var inner = '', groupTenants = 0;
+    g.rooms.forEach(function (rm) {
+      var rs = roomResidents(rm.id).slice().sort(function (a, b) { return a.unit - b.unit; });
+      if (!rs.length) return;
+      groupTenants += rs.length;
+      inner += '<div class="reg-room-head"><span class="rrh-name">' + esc(roomDisplayName(rm)) + '</span>' +
+        '<span class="rrh-meta">' + fill(t('regCount'), { n: rs.length }) + '</span>' +
+        '<button class="btn soft xs" type="button" onclick="gotoRoom(' + rm.id + ')">' + t('regOpenRoom') + '</button></div>';
+      rs.forEach(function (r) { inner += tenantCardHTML(r); });
+    });
+    if (!inner) return;
+    html += '<div class="reg-area-head">' + esc(g.label) + '<span class="rah-count">' + fill(t('regCount'), { n: groupTenants }) + '</span></div>' + inner;
+  });
+  listEl.innerHTML = html || '<div class="empty-note">—</div>';
+}
+
+function renderLog() {
+  var ev = [];
+  residents.forEach(function (r) {
+    ev.push({ kind: 'in', r: r, date: r.entry });
+    if (r.exit) ev.push({ kind: 'out', r: r, date: r.exit });
+  });
+  ev.sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : (a.kind === b.kind ? 0 : (a.kind === 'out' ? -1 : 1))); });
+  var html = '';
+  ev.forEach(function (e) {
+    var r = e.r, rm = roomById(r.roomId);
+    var extra = '';
+    if (e.kind === 'out') { var cl = calcLine(r, r.exit); extra = ' • ' + t('finalCharge') + ': ' + cl.formula + ' = ' + fmt(cl.amount) + ' ' + t('aed'); }
+    html += '<div class="log-row"><span class="log-ic ' + e.kind + '">' + (e.kind === 'in' ? 'IN' : 'OUT') + '</span>' +
+      '<div class="who"><div class="nm">' + (e.kind === 'in' ? t('logIn') : t('logOut')) + ' — ' + esc(rName(r)) + '</div>' +
+      '<div class="mt">' + esc(unitLabel(r)) + ' • ' + esc(roomDisplayName(rm)) + extra + '</div></div>' +
+      '<span class="dt">' + fmtDate(e.date) + '</span></div>';
+  });
+  document.getElementById('logList').innerHTML = html;
+}
+
+function renderAll() { renderDash(); renderAlerts(); renderRooms(); renderRegister(); renderLog(); fillRoomSelect(); }
+
+/* ================= Section tabs ================= */
+var TABNAMES = ['rooms', 'add', 'dash', 'alerts', 'reg', 'log'];
+function showTab(name, skipScroll) {
+  TABNAMES.forEach(function (n) {
+    var p = document.getElementById('panel-' + n);
+    if (p) p.classList.toggle('hidden', n !== name);
+    var b = document.getElementById('tabBtn-' + n);
+    if (b) b.classList.toggle('active', n === name);
+  });
+  if (!skipScroll) {
+    /* Land with the tab bar at its sticky spot and the section heading fully
+       below it — never tucked behind the bar. */
+    var bar = document.getElementById('tabBar');
+    var y = bar ? Math.max(0, bar.getBoundingClientRect().top + window.pageYOffset - 8) : 0;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+}
+
+/* ================= Forms ================= */
+/* Deira areas: "غرف سراير" and "ديرة" are fixed — the owner only picks the area inside Deira. */
+var AREAS = [
+  { ar: 'نايف', en: 'Naif' },
+  { ar: 'بني ياس', en: 'Baniyas' },
+  { ar: 'المطينة', en: 'Al Mateena' },
+  { ar: 'الرقة', en: 'Al Rigga' },
+  { ar: 'المرقبات', en: 'Al Muraqqabat' },
+  { ar: 'الصبخة', en: 'Al Sabkha' },
+  { ar: 'فريج مرر', en: 'Frij Murar' },
+  { ar: 'سوق الذهب', en: 'Gold Souk' },
+  { ar: 'مترو الاتحاد', en: 'Union Metro' },
+  { ar: 'شارع نايف', en: 'Naif St.' },
+  { ar: 'شارع صلاح الدين', en: 'Salah Al Din St.' },
+  { ar: 'شارع أبو بكر الصديق', en: 'Abu Baker Al Siddique St.' },
+  { ar: 'شارع بورسعيد', en: 'Port Saeed St.' },
+  { ar: 'شارع المكتوم', en: 'Al Maktoum St.' },
+  { ar: 'ديرة سيتي سنتر', en: 'Deira City Centre' },
+  { ar: 'الراس', en: 'Al Ras' },
+  { ar: 'البراحة', en: 'Al Baraha' },
+  { ar: 'أبو هيل', en: 'Abu Hail' },
+  { ar: 'هور العنز', en: 'Hor Al Anz' },
+  { ar: 'الخبيصي', en: 'Al Khabaisi' },
+  { ar: 'كورنيش ديرة', en: 'Corniche Deira' }
+];
+function fillAreaSelect() {
+  var sel = document.getElementById('frAreaIn');
+  if (!sel) return;
+  var cur = sel.value;
+  sel.innerHTML = AREAS.map(function (a, i) {
+    return '<option value="' + i + '">' + esc(LANG === 'ar' ? a.ar : a.en) + '</option>';
+  }).join('') + '<option value="__other">' + esc(t('areaOther')) + '</option>';
+  if (cur && (cur === '__other' || AREAS[+cur])) sel.value = cur;
+  toggleCustomArea();
+}
+function toggleCustomArea() {
+  var sel = document.getElementById('frAreaIn');
+  var wrap = document.getElementById('frAreaCustomWrap');
+  if (!sel || !wrap) return;
+  if (sel.value === '__other') wrap.classList.remove('hidden'); else wrap.classList.add('hidden');
+}
+/* Cascading place pickers for a new tenant: area first, then ONLY that
+   area's rooms (each identified by building, floor and repeat number via
+   roomDisplayName), then the vacant bed inside the chosen room. A room
+   from another area never appears after an area is picked. */
+function fillResAreaSelect() {
+  var aSel = document.getElementById('faAreaIn');
+  if (!aSel) return;
+  var cur = aSel.value;
+  var seen = {}, opts = '';
+  rooms.forEach(function (rm) {
+    var k = rm.areaAr || '';
+    if (seen[k]) return; seen[k] = true;
+    opts += '<option value="' + esc(k) + '">' + esc(roomArea(rm)) + '</option>';
+  });
+  aSel.innerHTML = opts;
+  if (cur && seen[cur]) aSel.value = cur;
+}
+function fillRoomSelect() {
+  fillResAreaSelect();
+  var aSel = document.getElementById('faAreaIn');
+  var areaKey = aSel ? aSel.value : '';
+  var sel = document.getElementById('faRoomIn');
+  var cur = sel.value;
+  var list = rooms.filter(function (rm) { return (rm.areaAr || '') === areaKey; });
+  if (!list.length) list = rooms;
+  sel.innerHTML = list.map(function (rm) { return '<option value="' + rm.id + '">' + esc(roomDisplayName(rm)) + '</option>'; }).join('');
+  var curRm = cur ? roomById(+cur) : null;
+  if (curRm && (curRm.areaAr || '') === areaKey) sel.value = cur;
+  fillUnitSelect();
+}
+function fillUnitSelect() {
+  var roomSel = document.getElementById('faRoomIn');
+  var unitSel = document.getElementById('faUnitIn');
+  var rm = roomById(+roomSel.value) || rooms[0];
+  if (!rm) { unitSel.innerHTML = ''; return; }
+  var free = freeUnits(rm);
+  unitSel.innerHTML = free.length
+    ? free.map(function (u) { return '<option value="' + u + '">' + unitWord(rm) + ' ' + u + '</option>'; }).join('')
+    : '<option value="">' + t('noFreeUnit') + '</option>';
+}
+function toggleRoomForm(forceHide) {
+  var f = document.getElementById('roomForm');
+  if (forceHide === true) f.classList.add('hidden'); else f.classList.toggle('hidden');
+  if (!f.classList.contains('hidden')) {
+    var sIn = document.getElementById('frStartIn'), dIn = document.getElementById('frDueIn');
+    if (sIn && !sIn.value) sIn.value = dISO(todayD());
+    if (dIn && !dIn.value) dIn.value = addDaysISO(dISO(todayD()), 30);
+    /* Land the section head (title + gold button) fully BELOW the sticky tab
+       bar — its scroll-margin-top clears the bar — instead of letting the
+       focus scroll shove the button half underneath it. */
+    var head = document.querySelector('#panel-rooms .sec-head');
+    if (head) head.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    var ownerIn = document.getElementById('frOwnerIn');
+    try { ownerIn.focus({ preventScroll: true }); } catch (e) { ownerIn.focus(); }
+  }
+}
+function addRoom(ev) {
+  ev.preventDefault();
+  /* There is no free-text room name: the owner is confused by being asked
+     for one. The room's name is built from its owner — «غرفة أبو سعد» /
+     "Abu Saad Room" — and roomDisplayName() appends the area, building
+     and floor, so the full identity assembles itself. */
+  var owner = document.getElementById('frOwnerIn').value.trim();
+  if (!owner) return false;
+  var nameAr = 'غرفة ' + owner;
+  var nameEn = owner + ' Room';
+  var areaSel = document.getElementById('frAreaIn').value;
+  var areaAr, areaEn;
+  if (areaSel === '__other') {
+    var custom = document.getElementById('frAreaCustomIn').value.trim();
+    areaAr = custom; areaEn = custom;
+  } else {
+    var picked = AREAS[+areaSel] || AREAS[0];
+    areaAr = picked.ar + '، ديرة'; areaEn = picked.en + ', Deira';
+  }
+  var units = Math.max(1, +document.getElementById('frUnitsIn').value || 1);
+  var rent = Math.max(0, +document.getElementById('frRentIn').value || 0);
+  var building = document.getElementById('frBuildingIn').value.trim();
+  var floor = document.getElementById('frFloorIn').value.trim();
+  var startD = document.getElementById('frStartIn').value || dISO(todayD());
+  var dueD = document.getElementById('frDueIn').value || addDaysISO(startD, 30);
+  /* Rooms are told apart by their building: only a room in the SAME area
+     AND the SAME building as an existing one gets the next distinguishing
+     number — the first stays plain, the next ones become (2), (3)… A
+     different building (or no building given) keeps the plain name. */
+  var dupNo = 1;
+  if (building) {
+    var sameBld = 0;
+    rooms.forEach(function (x) { if (x.areaAr === areaAr && (x.buildingAr || '').trim() === building) sameBld++; });
+    dupNo = sameBld + 1;
+  }
+  var rm = { id: roomSeq++, type: 'beds', nameAr: nameAr, nameEn: nameEn, areaAr: areaAr, areaEn: areaEn, buildingAr: building, buildingEn: building, floorAr: floor, floorEn: floor, dupNo: dupNo, units: units, baseRent: rent, ownerAr: owner, ownerEn: owner, leaseStart: startD, dueDate: dueD };
+  rooms.push(rm);
+  if (rent > 0) expenses.push({ id: expSeq++, roomId: rm.id, kind: 'rent', amount: rent, date: startD });
+  document.getElementById('roomForm').reset();
+  toggleCustomArea();
+  toggleRoomForm(true);
+  renderAll();
+  return false;
+}
+function addResident(ev) {
+  ev.preventDefault();
+  var name = document.getElementById('faNameIn').value.trim();
+  var roomId = +document.getElementById('faRoomIn').value;
+  var unit = +document.getElementById('faUnitIn').value;
+  var rm = roomById(roomId);
+  if (!name || !rm || !unit) return false;
+  var entry = document.getElementById('faEntryIn').value || dISO(todayD());
+  var rent = Math.max(0, +document.getElementById('faRentIn').value || 0);
+  var firstPay = Math.max(0, +document.getElementById('faPayIn').value || 0);
+  var r = {
+    id: resSeq++, roomId: roomId, unit: unit,
+    nameAr: name, nameEn: name,
+    phone: document.getElementById('faPhoneIn').value.trim(),
+    entry: entry, exit: null, basis: document.getElementById('faBasisIn').value,
+    rent: rent, payments: []
+  };
+  var payRec = null;
+  if (firstPay > 0) {
+    payRec = { amount: firstPay, date: entry, inv: nextInvNo(entry) };
+    r.payments.push(payRec);
+  }
+  residents.push(r);
+  flashUnit = { roomId: roomId, unit: unit };
+  selAreaKey = rm.areaAr || ''; selRoomId = roomId;
+  document.getElementById('resForm').reset();
+  document.getElementById('faEntryIn').value = dISO(todayD());
+  resetFirstPay();
+  renderAll();
+  showTab('rooms', true);
+  if (payRec) {
+    /* A recorded first payment issues a formal payment invoice on the spot */
+    openInvoice(r, payRec);
+  } else {
+    var el = document.querySelector('.tile.flash');
+    if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  return false;
+}
+function addTenantAt(roomId, unit) {
+  showTab('add', true);
+  var rmAt = roomById(roomId);
+  var aSel = document.getElementById('faAreaIn');
+  if (aSel && rmAt) aSel.value = rmAt.areaAr || '';
+  fillRoomSelect();
+  document.getElementById('faRoomIn').value = roomId;
+  fillUnitSelect();
+  document.getElementById('faUnitIn').value = unit;
+  document.getElementById('faRentIn').value = '';
+  resetFirstPay();
+  document.getElementById('resForm').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  var faName = document.getElementById('faNameIn');
+  try { faName.focus({ preventScroll: true }); } catch (e) { faName.focus(); }
+}
+function addExpense(ev, roomId) {
+  ev.preventDefault();
+  var f = ev.target;
+  var amount = Math.max(0, +f.amount.value || 0);
+  if (!amount) return false;
+  expenses.push({ id: expSeq++, roomId: roomId, kind: f.kind.value, amount: amount, date: dISO(todayD()) });
+  renderAll();
+  return false;
+}
+
+/* ================= Modal ================= */
+function openModal(html) {
+  document.getElementById('modalRoot').innerHTML =
+    '<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="sheet" role="dialog">' + html + '</div></div>';
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() { document.getElementById('modalRoot').innerHTML = ''; document.body.style.overflow = ''; }
+
+function phoneMock(r, msg, outgoing) {
+  var nm = esc(rName(r));
+  var initial = nm.charAt(0) || '?';
+  /* A trailing _…_ line is the message's address line: WhatsApp renders it
+     italic from the underscores; the preview renders it as styled italic
+     text instead of showing the underscores literally. */
+  var main = msg, addr = null;
+  var ui = msg.lastIndexOf('\n_');
+  if (ui !== -1 && msg.slice(-1) === '_') { main = msg.slice(0, ui); addr = msg.slice(ui + 2, -1); }
+  /* Render the message as separate calm paragraphs — greeting first, a touch
+     stronger than the body — instead of one dense pre-line block, and keep
+     each • segment of the address line whole so it only ever wraps at its
+     natural separators, never mid-phrase. */
+  var paras = main.split('\n').filter(function (s) { return s.trim() !== ''; });
+  var bodyHtml = paras.map(function (p, i) {
+    return '<p class="b-p' + (i === 0 ? ' b-greet' : '') + '">' + esc(p) + '</p>';
+  }).join('');
+  if (addr) {
+    bodyHtml += '<span class="b-addr">' + addr.split(' • ').map(function (s) {
+      return '<span class="b-seg">' + esc(s) + '</span>';
+    }).join(' • ') + '</span>';
+  }
+  return '<div class="phone"><div class="phone-head"><span class="av">' + initial + '</span>' +
+    '<span><span class="pn">' + nm + '</span><br /><span class="ps">' + esc(r.phone || '') + ' • ' + t('online') + '</span></span></div>' +
+    '<div class="phone-body"><div class="bubble' + (outgoing ? ' out' : '') + '">' + bodyHtml + '<span class="tm">' + new Date().toTimeString().slice(0, 5) + ' ✓✓</span></div></div></div>' +
+    '<div class="sim-note">' + t('simNote') + '</div>';
+}
+
+function openTenant(id) {
+  var r = resById(id); if (!r) return;
+  var rm = roomById(r.roomId);
+  var cl = calcLine(r);
+  var b = balance(r);
+  var per = r.basis === 'm' ? t('perMonth') : (r.basis === 'w' ? t('perWeek') : t('perDay'));
+  openModal(
+    '<h3>' + t('tRecord') + ' — ' + esc(rName(r)) + '</h3>' +
+    '<p class="s-sub">' + esc(roomDisplayName(rm)) + ' • ' + esc(unitLabel(r)) + '</p>' +
+    '<div class="kv"><span class="k">' + t('tPhone') + '</span><span class="v" dir="ltr">' + esc(r.phone || '—') + '</span></div>' +
+    '<div class="kv"><span class="k">' + t('tEntry') + '</span><span class="v">' + fmtDate(r.entry) + '</span></div>' +
+    '<div class="kv"><span class="k">' + t('tRent') + '</span><span class="v">' + fmt(r.rent) + ' ' + t('aed') + per + '</span></div>' +
+    '<div class="kv"><span class="k">' + t('tAccrued') + '</span><span class="v">' + fmt(cl.amount) + ' ' + t('aed') + '</span></div>' +
+    '<div class="kv"><span class="k">' + t('tPaid') + '</span><span class="v">' + fmt(paidTotal(r)) + ' ' + t('aed') + '</span></div>' +
+    '<div class="kv"><span class="k">' + t('tBalance') + '</span><span class="v" style="color:' + (b > 0 ? 'var(--bad)' : 'var(--ok)') + '">' + (b > 0 ? fmt(b) : '0') + ' ' + t('aed') + '</span></div>' +
+    '<div class="kv"><span class="k">' + t('tDue') + '</span><span class="v">' + fmtDate(nextDue(r)) + '</span></div>' +
+    '<div class="kv"><span class="k">' + t('tStatus') + '</span><span class="v">' + t('tPresent') + '</span></div>' +
+    '<div class="calc-line"><span class="cl-lbl">' + t('calc') + ':</span> ' + cl.formula + ' = <span class="cl-eq">' + fmt(cl.amount) + ' ' + t('aed') + '</span></div>' +
+    ledgerHTML(r) +
+    '<div class="sheet-actions">' +
+      '<button class="btn" type="button" onclick="openPayment(' + r.id + ')">' + t('pay') + '</button>' +
+      '<button class="btn wa" type="button" onclick="openReminder(' + r.id + ')">' + t('remind') + '</button>' +
+      '<button class="btn danger" type="button" onclick="openDepart(' + r.id + ')">' + t('depart') + '</button>' +
+      '<button class="btn ghost" type="button" onclick="closeModal()">' + t('close') + '</button>' +
+    '</div>'
+  );
+}
+
+function openPayment(id) {
+  var r = resById(id); if (!r) return;
+  var b = balance(r);
+  var suggested = b > 0 ? b : r.rent;
+  openModal(
+    '<h3>' + t('payTitle') + ' — ' + esc(rName(r)) + '</h3>' +
+    '<p class="s-sub">' + esc(unitLabel(r)) + ' • ' + esc(roomDisplayName(roomById(r.roomId))) + ' • ' + t('balanceWord') + ': ' + fmt(Math.max(b, 0)) + ' ' + t('aed') + '</p>' +
+    '<form onsubmit="return savePayment(event,' + r.id + ')">' +
+      '<label class="f"><span>' + t('payAmount') + '</span><input class="in" id="payAmt" type="number" min="1" step="1" value="' + suggested + '" required /></label>' +
+      '<label class="f" style="margin-top:10px"><span>' + t('payDate') + '</span><input class="in" id="payDate" type="date" value="' + dISO(todayD()) + '" required /></label>' +
+      '<div class="sheet-actions">' +
+        '<button class="btn" type="submit">' + t('paySave') + '</button>' +
+        '<button class="btn ghost" type="button" onclick="closeModal()">' + t('cancel') + '</button>' +
+      '</div></form>'
+  );
+  var a = document.getElementById('payAmt'); if (a) a.focus();
+}
+function savePayment(ev, id) {
+  ev.preventDefault();
+  var r = resById(id); if (!r) return false;
+  var amount = Math.max(0, +document.getElementById('payAmt').value || 0);
+  var date = document.getElementById('payDate').value || dISO(todayD());
+  if (!amount) return false;
+  var payRec = { amount: amount, date: date, inv: nextInvNo(date) };
+  r.payments.push(payRec);
+  renderAll();
+  /* Every recorded payment issues the formal invoice, filed under the
+     tenant's name in their invoice ledger. */
+  openInvoice(r, payRec);
+  return false;
+}
+
+/* Normalize a stored mobile into an international wa.me number (UAE default) */
+function waNumber(phone) {
+  var d = String(phone || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.indexOf('00') === 0) d = d.slice(2);
+  if (d.charAt(0) === '0') d = '971' + d.slice(1);
+  return d;
+}
+
+/* Invoice payment status — derived from the amounts on the invoice itself:
+   the stamp says «مدفوع بالكامل» only when this payment covers the full
+   agreed period rent; any shortfall makes it «مدفوع جزئيًا» (amber). */
+function invStampInfo(r, p) {
+  var remaining = Math.max(0, (r ? r.rent : 0) - (p ? p.amount : 0));
+  var full = remaining <= 0;
+  return { full: full, remaining: remaining, text: t(full ? 'invStampFull' : 'invStampPartial') };
+}
+
+/* Formal payment invoice — issued when a payment is recorded at registration */
+function openInvoice(r, p) {
+  var rm = roomById(r.roomId); if (!rm || !p) return;
+  var owner = LANG === 'ar' ? rm.ownerAr : (rm.ownerEn || rm.ownerAr);
+  var perEnd = addDaysISO(r.entry, PERIOD[r.basis] - 1);
+  var basisWord = r.basis === 'm' ? t('faBasisM') : (r.basis === 'w' ? t('faBasisW') : t('faBasisD'));
+  var remaining = Math.max(0, r.rent - p.amount);
+  var stamp = invStampInfo(r, p);
+  var kv = function (k, v, big) {
+    return '<div class="kv"><span class="k">' + k + '</span><span class="v' + (big ? ' big' : '') + '">' + v + '</span></div>';
+  };
+  var periodTxt = basisWord + ' • ' + fill(t('invRange'), { from: fmtDate(r.entry), to: fmtDate(perEnd) });
+  var remTxt = remaining > 0 ? fmt(remaining) + ' ' + t('aed') : t('clearW');
+  var waNum = waNumber(r.phone);
+  /* Keep the invoice context: «إرسال واتساب» opens the tenant's own chat
+     with the invoice text written in ready to send, and the PNG is
+     pre-rendered so «حفظ صورة الفاتورة» saves it instantly. */
+  window._invCtx = { r: r, p: p, blob: null, file: null, name: 'invoice-' + (p.inv || 'payment') + '.png' };
+  var waBtn = '<button class="btn wa" type="button" onclick="sendInvoiceWhatsApp()">' + t('invSendWa') + '</button>' +
+    '<button class="btn soft" type="button" onclick="downloadInvoiceImage()">' + t('invDownload') + '</button>';
+  var waNote = waNum
+    ? '<div class="sim-note" style="color:var(--muted)">' + t('invWaNote') + ' <span dir="ltr">' + esc(r.phone) + '</span></div>'
+    : '<div class="sim-note">' + t('invNoPhone') + '</div>';
+  openModal(
+    '<div class="invoice">' +
+      '<div class="inv-head"><img src="assets/img-294ae2ff50.png" alt="DREXONYX" /></div>' +
+      '<div class="inv-strip"><div><div class="inv-t">' + t('invTitle') + '</div>' +
+        '<div class="inv-no">' + t('invNo') + ': <span dir="ltr">' + esc(p.inv || '') + '</span></div></div>' +
+        '<div class="inv-dt">' + t('invDate') + '<br />' + fmtDate(p.date) + '</div></div>' +
+      '<div class="inv-body">' +
+        kv(t('invOwner'), esc(owner || '—')) +
+        kv(t('tRoom'), esc(roomDisplayName(rm))) +
+        kv(t('invTenant'), esc(rName(r))) +
+        kv(t('tUnit'), esc(unitLabel(r))) +
+        kv(t('invPeriod'), esc(periodTxt)) +
+      '</div>' +
+      '<div class="inv-paid-row"><div class="inv-paid"><div class="pl">' + t('invPaid') + '</div><div class="pv">' + fmt(p.amount) + ' <small>' + t('aed') + '</small></div></div>' +
+      '<span class="inv-stamp' + (stamp.full ? '' : ' partial') + '">' + stamp.text + '</span></div>' +
+      '<div class="inv-total">' +
+        kv(t('invPeriodRent'), fmt(r.rent) + ' ' + t('aed')) +
+        kv(t('invRemaining'), remTxt) +
+      '</div>' +
+      '<p class="inv-foot">' + t('invThanks') + '<span class="inv-brand">DREXONYX</span></p>' +
+    '</div>' +
+    waNote +
+    '<div class="sim-note" id="invStatus" style="color:var(--ok)"></div>' +
+    '<div class="sheet-actions">' + waBtn +
+      '<button class="btn ghost" type="button" onclick="closeModal()">' + t('close') + '</button>' +
+    '</div>'
+  );
+  /* Pre-render the invoice PNG now, so the share tap attaches it instantly */
+  buildInvoiceCanvas(r, p, function (cv) {
+    if (!cv.toBlob) return;
+    cv.toBlob(function (b) {
+      if (!b || !window._invCtx) return;
+      window._invCtx.blob = b;
+      try { window._invCtx.file = new File([b], window._invCtx.name, { type: 'image/png' }); } catch (e) {}
+    }, 'image/png');
+  });
+}
+
+/* ===== Invoice image (PNG) — saved by «حفظ صورة الفاتورة» for the owner to forward himself ===== */
+function invWrapLines(c, text, maxWidth) {
+  var words = String(text).split(/\s+/), lines = [], cur = '';
+  words.forEach(function (w) {
+    var test = cur ? cur + ' ' + w : w;
+    if (cur && c.measureText(test).width > maxWidth) { lines.push(cur); cur = w; }
+    else cur = test;
+  });
+  if (cur) lines.push(cur);
+  return lines.length ? lines : [''];
+}
+function buildInvoiceCanvas(r, p, done) {
+  var rm = roomById(r.roomId); if (!rm) return;
+  var owner = LANG === 'ar' ? rm.ownerAr : (rm.ownerEn || rm.ownerAr);
+  var perEnd = addDaysISO(r.entry, PERIOD[r.basis] - 1);
+  var basisWord = r.basis === 'm' ? t('faBasisM') : (r.basis === 'w' ? t('faBasisW') : t('faBasisD'));
+  var periodTxt = basisWord + ' • ' + fill(t('invRange'), { from: fmtDate(r.entry), to: fmtDate(perEnd) });
+  var remaining = Math.max(0, r.rent - p.amount);
+  var remTxt = remaining > 0 ? fmt(remaining) + ' ' + t('aed') : t('clearW');
+  var rows = [
+    [t('invOwner'), owner || '—'],
+    [t('tRoom'), roomDisplayName(rm)],
+    [t('invTenant'), rName(r)],
+    [t('tUnit'), unitLabel(r)],
+    [t('invPeriod'), periodTxt]
+  ];
+  var W = 920, PAD = 64, rtl = LANG === 'ar';
+  /* Measure pass on a scratch canvas so the PNG height fits its content exactly */
+  var scratch = document.createElement('canvas').getContext('2d');
+  var layout = rows.map(function (row) {
+    scratch.font = '600 26px "IBM Plex Sans Arabic", sans-serif';
+    var labelW = scratch.measureText(row[0]).width;
+    scratch.font = '700 27px "IBM Plex Sans Arabic", sans-serif';
+    var lines = invWrapLines(scratch, row[1], Math.max(280, W - PAD * 2 - labelW - 30));
+    return { label: row[0], lines: lines, h: Math.max(64, lines.length * 37 + 24) };
+  });
+  var headerH = 246, heroH = 126, totalsH = 138, footH = 116, gap = 12;
+  var rowsH = layout.reduce(function (s, x) { return s + x.h; }, 0);
+  var H = headerH + rowsH + gap + heroH + totalsH + footH;
+  var canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  var drawn = false;
+  function draw() {
+    if (drawn) return; drawn = true;
+    var c = canvas.getContext('2d');
+    try { c.direction = rtl ? 'rtl' : 'ltr'; } catch (e) {}
+    var startX = rtl ? W - PAD : PAD, endX = rtl ? PAD : W - PAD;
+    var startA = rtl ? 'right' : 'left', endA = rtl ? 'left' : 'right';
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
+    var grad = c.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, '#13293F'); grad.addColorStop(.55, '#B08A3C'); grad.addColorStop(1, '#D3AE62');
+    c.fillStyle = grad; c.fillRect(0, 0, W, 12);
+    c.fillStyle = '#FDFBF6'; c.fillRect(0, 12, W, 108);
+    c.textAlign = 'center';
+    c.fillStyle = '#13293F'; c.font = '800 32px Cairo, sans-serif';
+    c.fillText('D R E X O N Y X', W / 2, 66);
+    c.fillStyle = '#B08A3C'; c.fillRect(W / 2 - 34, 84, 68, 3);
+    /* Navy title strip: invoice title, number and date */
+    var sg = c.createLinearGradient(0, 120, 0, 224);
+    sg.addColorStop(0, '#17334F'); sg.addColorStop(1, '#0C1E33');
+    c.fillStyle = sg; c.fillRect(0, 120, W, 104);
+    c.fillStyle = '#B08A3C'; c.fillRect(0, 220, W, 4);
+    c.textAlign = startA;
+    c.fillStyle = '#FFFFFF'; c.font = '800 40px Cairo, sans-serif';
+    c.fillText(t('invTitle'), startX, 168);
+    c.fillStyle = '#C9D4E0'; c.font = '600 24px "IBM Plex Sans Arabic", sans-serif';
+    c.fillText(t('invNo') + ': ' + (p.inv || '') + '  •  ' + fmtDate(p.date), startX, 204);
+    var y = headerH;
+    layout.forEach(function (row, idx) {
+      var base = y + 42;
+      c.textAlign = startA; c.fillStyle = '#68727E'; c.font = '600 26px "IBM Plex Sans Arabic", sans-serif';
+      c.fillText(row.label, startX, base);
+      c.textAlign = endA; c.fillStyle = '#13293F'; c.font = '700 27px "IBM Plex Sans Arabic", sans-serif';
+      row.lines.forEach(function (ln, i) { c.fillText(ln, endX, base + i * 37); });
+      if (idx < layout.length - 1) {
+        c.strokeStyle = '#EFE9D8'; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(PAD, y + row.h - 6); c.lineTo(W - PAD, y + row.h - 6); c.stroke();
+      }
+      y += row.h;
+    });
+    y += gap;
+    /* Paid-amount hero — the box leaves an empty lane beside it, and the
+       payment-status stamp sits in that lane: a real round hand stamp with a
+       double circular ring, tilted slightly, wording centred inside. Green
+       «مدفوع بالكامل» when the payment covers the full period rent,
+       gold/amber «مدفوع جزئيًا» otherwise. It never touches the date above. */
+    var stampLane = 150;
+    var heroW = W - PAD * 2 - stampLane;
+    var heroX = rtl ? PAD + stampLane : PAD;
+    var heroCx = heroX + heroW / 2;
+    c.beginPath();
+    if (c.roundRect) c.roundRect(heroX, y, heroW, heroH - 14, 14); else c.rect(heroX, y, heroW, heroH - 14);
+    c.fillStyle = '#FBF8F0'; c.fill();
+    c.strokeStyle = '#E3D5AE'; c.lineWidth = 2; c.stroke();
+    c.textAlign = 'center';
+    c.fillStyle = '#96712C'; c.font = '700 24px "IBM Plex Sans Arabic", sans-serif';
+    c.fillText(t('invPaid'), heroCx, y + 42);
+    c.fillStyle = '#13293F'; c.font = '800 46px Cairo, sans-serif';
+    c.fillText(fmt(p.amount) + ' ' + t('aed'), heroCx, y + 92);
+    var stampInfo = invStampInfo(r, p);
+    var stampCol = stampInfo.full ? '#1C7A4D' : '#9C6B10';
+    c.save();
+    c.translate(rtl ? PAD + stampLane / 2 : W - PAD - stampLane / 2, y + (heroH - 14) / 2); c.rotate(-0.16);
+    c.strokeStyle = stampCol;
+    c.lineWidth = 5; c.beginPath(); c.arc(0, 0, 56, 0, Math.PI * 2); c.stroke();
+    c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 45, 0, Math.PI * 2); c.stroke();
+    var sWords = stampInfo.text.split(' ');
+    var sLines = sWords.length > 1
+      ? [sWords.slice(0, Math.ceil(sWords.length / 2)).join(' '), sWords.slice(Math.ceil(sWords.length / 2)).join(' ')]
+      : [stampInfo.text];
+    var stampFs = 24;
+    c.font = '800 ' + stampFs + 'px Cairo, sans-serif';
+    var sMax = Math.max.apply(null, sLines.map(function (ln) { return c.measureText(ln).width; }));
+    if (sMax > 74) {
+      stampFs = Math.max(16, Math.floor(stampFs * 74 / sMax));
+      c.font = '800 ' + stampFs + 'px Cairo, sans-serif';
+    }
+    c.fillStyle = stampCol; c.textAlign = 'center';
+    var sLh = stampFs * 1.18;
+    var sY0 = -((sLines.length - 1) * sLh) / 2 + stampFs * 0.37;
+    sLines.forEach(function (ln, i) { c.fillText(ln, 0, sY0 + i * sLh); });
+    c.restore();
+    y += heroH;
+    /* Totals box: period rent and remaining */
+    c.beginPath();
+    if (c.roundRect) c.roundRect(PAD, y, W - PAD * 2, totalsH - 16, 14); else c.rect(PAD, y, W - PAD * 2, totalsH - 16);
+    c.fillStyle = '#FFFFFF'; c.fill();
+    c.strokeStyle = '#EFE9D8'; c.lineWidth = 2; c.stroke();
+    var tot = [
+      [t('invPeriodRent'), fmt(r.rent) + ' ' + t('aed'), '600 27px "IBM Plex Sans Arabic", sans-serif', '#13293F'],
+      [t('invRemaining'), remTxt, '700 27px "IBM Plex Sans Arabic", sans-serif', remaining > 0 ? '#B23A2C' : '#1C7A4D']
+    ];
+    tot.forEach(function (tr, i) {
+      var by = y + 52 + i * 58;
+      c.textAlign = startA; c.fillStyle = '#68727E'; c.font = '600 26px "IBM Plex Sans Arabic", sans-serif';
+      c.fillText(tr[0], startX + (rtl ? -18 : 18), by);
+      c.textAlign = endA; c.fillStyle = tr[3]; c.font = tr[2];
+      c.fillText(tr[1], endX + (rtl ? 18 : -18), by);
+    });
+    y += totalsH;
+    c.textAlign = 'center'; c.fillStyle = '#68727E'; c.font = '500 24px "IBM Plex Sans Arabic", sans-serif';
+    invWrapLines(c, t('invThanks'), W - PAD * 2).forEach(function (ln, i) { c.fillText(ln, W / 2, y + 44 + i * 34); });
+    c.fillStyle = '#96712C'; c.font = '700 20px "IBM Plex Sans Arabic", sans-serif';
+    c.fillText('DREXONYX', W / 2, H - 26);
+    done(canvas);
+  }
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(draw); setTimeout(draw, 800); }
+  else draw();
+}
+function downloadBlob(blob, name) {
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+}
+function invSetStatus(msg) { var el = document.getElementById('invStatus'); if (el) el.textContent = msg || ''; }
+/* «إرسال واتساب» — the normal way: open the tenant's own WhatsApp chat
+   (their registered number) with the invoice text written in, ready to send.
+   No generic share button and no system share sheet. */
+function sendInvoiceWhatsApp() {
+  var ctxv = window._invCtx; if (!ctxv) return;
+  var r = ctxv.r, p = ctxv.p;
+  var waNum = waNumber(r.phone);
+  if (!waNum) { invSetStatus(t('invNoPhone')); return; }
+  var rm = roomById(r.roomId); if (!rm) return;
+  var owner = LANG === 'ar' ? rm.ownerAr : (rm.ownerEn || rm.ownerAr);
+  var perEnd = addDaysISO(r.entry, PERIOD[r.basis] - 1);
+  var basisWord = r.basis === 'm' ? t('faBasisM') : (r.basis === 'w' ? t('faBasisW') : t('faBasisD'));
+  var periodTxt = basisWord + ' • ' + fill(t('invRange'), { from: fmtDate(r.entry), to: fmtDate(perEnd) });
+  var remaining = Math.max(0, r.rent - p.amount);
+  var remTxt = remaining > 0 ? fmt(remaining) + ' ' + t('aed') : t('clearW');
+  var lines = [
+    t('invTitle'),
+    t('invNo') + ': ' + (p.inv || ''),
+    t('invDate') + ': ' + fmtDate(p.date),
+    t('invStatusLbl') + ': ' + invStampInfo(r, p).text,
+    t('invOwner') + ': ' + (owner || '—'),
+    t('tRoom') + ': ' + roomDisplayName(rm),
+    t('invTenant') + ': ' + rName(r),
+    t('tUnit') + ': ' + unitLabel(r),
+    t('invPeriod') + ': ' + periodTxt,
+    t('invPeriodRent') + ': ' + fmt(r.rent) + ' ' + t('aed'),
+    t('invPaid') + ': ' + fmt(p.amount) + ' ' + t('aed'),
+    t('invRemaining') + ': ' + remTxt,
+    t('invThanks')
+  ];
+  invSetStatus('');
+  window.open('https://wa.me/' + waNum + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+}
+function downloadInvoiceImage() {
+  var ctxv = window._invCtx; if (!ctxv) return;
+  if (ctxv.blob) { downloadBlob(ctxv.blob, ctxv.name); invSetStatus(t('invSaved')); return; }
+  invSetStatus(t('invPreparing'));
+  buildInvoiceCanvas(ctxv.r, ctxv.p, function (cv) {
+    if (!cv.toBlob) return;
+    cv.toBlob(function (b) {
+      if (!b) return;
+      ctxv.blob = b;
+      try { ctxv.file = new File([b], ctxv.name, { type: 'image/png' }); } catch (e) {}
+      downloadBlob(b, ctxv.name);
+      invSetStatus(t('invSaved'));
+    }, 'image/png');
+  });
+}
+
+function openReminder(id) {
+  var r = resById(id); if (!r) return;
+  var b = balance(r);
+  var nd = nextDue(r);
+  var amt = b > 0 ? b : r.rent;
+  var rm2 = roomById(r.roomId);
+  var areaDash = (LANG === 'ar' ? rm2.areaAr : (rm2.areaEn || rm2.areaAr)).replace(/،\s*|,\s*/g, ' — ');
+  var addrParts = [roomBuilding(rm2), roomFloor(rm2), areaDash].filter(function (x) { return !!x; });
+  var msg = fill(t('remindMsg'), {
+    name: rName(r), amount: fmt(amt), date: fmtDate(nd),
+    bed: (LANG === 'ar' ? 'سرير رقم ' : 'Bed No. ') + r.unit,
+    addr: addrParts.join(' • ')
+  });
+  openModal(
+    '<h3>' + t('remindT') + '</h3>' +
+    '<p class="s-sub">' + esc(rName(r)) + ' • ' + t('dueOn') + ' ' + fmtDate(nd) + '</p>' +
+    phoneMock(r, msg, true) +
+    '<div class="sheet-actions"><button class="btn block" type="button" onclick="closeModal()">' + t('close') + '</button></div>'
+  );
+}
+
+function openDepart(id) {
+  var r = resById(id); if (!r) return;
+  var today = dISO(todayD());
+  var cl = calcLine(r, today);
+  openModal(
+    '<h3>' + t('depTitle') + ' — ' + esc(rName(r)) + '</h3>' +
+    '<p class="s-sub">' + esc(unitLabel(r)) + ' • ' + esc(roomDisplayName(roomById(r.roomId))) + '</p>' +
+    '<form onsubmit="return saveDepart(event,' + r.id + ')">' +
+      '<label class="f"><span>' + t('depDate') + '</span><input class="in" id="depDate" type="date" value="' + today + '" min="' + r.entry + '" onchange="refreshDepCalc(' + r.id + ')" required /></label>' +
+      '<div class="calc-line" id="depCalcBox"><span class="cl-lbl">' + t('depCalc') + ':</span> <span id="depCalcTxt">' + cl.formula + ' = ' + fmt(cl.amount) + ' ' + t('aed') + '</span></div>' +
+      '<div class="sheet-actions">' +
+        '<button class="btn danger" type="submit" style="background:var(--bad);color:#fff;border-color:var(--bad)">' + t('depConfirm') + '</button>' +
+        '<button class="btn ghost" type="button" onclick="closeModal()">' + t('cancel') + '</button>' +
+      '</div></form>'
+  );
+}
+function refreshDepCalc(id) {
+  var r = resById(id); if (!r) return;
+  var d = document.getElementById('depDate').value || dISO(todayD());
+  var cl = calcLine(r, d);
+  document.getElementById('depCalcTxt').textContent = cl.formula + ' = ' + fmt(cl.amount) + ' ' + t('aed');
+}
+function saveDepart(ev, id) {
+  ev.preventDefault();
+  var r = resById(id); if (!r) return false;
+  var d = document.getElementById('depDate').value || dISO(todayD());
+  if (d < r.entry) d = r.entry;
+  r.exit = d;
+  closeModal();
+  renderAll();
+  showTab('log', true);
+  var log = document.getElementById('logList');
+  if (log) log.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  return false;
+}
+
+/* ================= Language ================= */
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('appTitle');
+  var set = function (id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; };
+  var setT = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+  setT('appTitle', t('appTitle')); setT('appSub', t('appSub'));
+  setT('demoBadge', t('demoBadge')); setT('langBtn', t('langBtn'));
+  set('demoNote', t('demoNote'));
+  setT('dashTitle', t('dashTitle')); setT('alertsTitle', t('alertsTitle'));
+  setT('dueTitle', t('dueTitle')); setT('dueSub', t('dueSub'));
+  setT('unpaidTitle', t('unpaidTitle')); setT('unpaidSub', t('unpaidSub'));
+  setT('roomsTitle', t('roomsTitle')); setT('addRoomToggle', t('addRoom'));
+  setT('frNameHint', t('frNameHint')); setT('frArea', t('frArea')); setT('frAreaCustom', t('frAreaCustom'));
+  fillAreaSelect();
+  setT('frBuilding', t('frBuilding')); setT('frFloor', t('frFloor'));
+  setT('frUnits', t('frUnits')); setT('frRent', t('frRent'));
+  setT('frOwner', t('frOwner')); setT('frStart', t('frStart')); setT('frDue', t('frDue'));
+  setT('frBillsHint', t('frBillsHint'));
+  setT('tabBtn-rooms', t('tabRooms')); setT('tabBtn-add', t('tabAdd')); setT('tabBtn-dash', t('tabDash'));
+  setT('tabBtn-alerts', t('tabAlerts')); setT('tabBtn-reg', t('tabReg')); setT('tabBtn-log', t('tabLog'));
+  setT('frSave', t('frSave')); setT('frCancel', t('frCancel'));
+  setT('addResTitle', t('addResTitle'));
+  setT('faName', t('faName')); setT('faPhone', t('faPhone')); setT('faArea', t('faArea')); setT('faRoom', t('faRoom')); setT('faUnit', t('faUnit'));
+  setT('faEntry', t('faEntry')); setT('faBasis', t('faBasis'));
+  setT('faBasisM', t('faBasisM')); setT('faBasisW', t('faBasisW')); setT('faBasisD', t('faBasisD'));
+  setT('faRent', t('faRent')); setT('faSave', t('faSave')); setT('faPay', t('faPay'));
+  setT('regTitle', t('regTitle')); setT('logTitle', t('logTitle'));
+  setT('regSearchLbl', t('regSearchLbl')); setT('regSearchHint', t('regSearchHint'));
+  var rsi = document.getElementById('regSearchIn'); if (rsi) rsi.placeholder = t('regSearchPh');
+  set('footCredit', t('footCredit'));
+  renderAll();
+}
+function toggleLang() {
+  LANG = LANG === 'ar' ? 'en' : 'ar';
+  try { localStorage.setItem('shm-lang', LANG); } catch (e) {}
+  applyLang();
+}
+
+/* ================= Init ================= */
+document.getElementById('faEntryIn').value = dISO(todayD());
+applyLang();
+</script>
+  </body>
+</html>

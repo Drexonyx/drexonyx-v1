@@ -25,10 +25,11 @@ const ASSET_MIME = {
 
 async function clientAssetResponse(req, slug, file) {
   const cache = caches.default;
-  // v3 key: v2 entries hold the pre-refinement bedspace icons under an
-  // immutable year-long TTL. (v2 existed because v1 pinned the pre-fix
+  // v4 key: v3 entries hold the pre-swap bedspace page assets and the
+  // 62%-emblem icons under an immutable year-long TTL. (v3 existed because
+  // v2 pinned the pre-refinement icons; v2 because v1 pinned the pre-fix
   // bedspace manifest the same way.)
-  const cacheKey = new Request('https://drexonyx.com/demo/' + slug + '/assets/' + file + '?v=3');
+  const cacheKey = new Request('https://drexonyx.com/demo/' + slug + '/assets/' + file + '?v=4');
   const ext = file.split('.').pop().toLowerCase();
   // Manifests are small and DO change: never pin them in the edge cache.
   const cacheable = ext !== 'webmanifest';
@@ -490,6 +491,19 @@ export default {
       }
       if (u.pathname === '/demo/bedspace-native/sw.js') {
         return new Response(await fetchText('demo/bedspace-native/sw.js'), {
+          headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache' }
+        });
+      }
+      /* The native bed-space build now also serves at the main
+         /demo/bedspace/ address (owner-approved swap, 2026-12-27): same
+         installable-app plumbing at the new base path. */
+      if (u.pathname === '/demo/bedspace/manifest.webmanifest') {
+        return new Response(await fetchText('demo/bedspace/manifest.webmanifest'), {
+          headers: { 'content-type': 'application/manifest+json; charset=utf-8', 'cache-control': 'public, max-age=300' }
+        });
+      }
+      if (u.pathname === '/demo/bedspace/sw.js') {
+        return new Response(await fetchText('demo/bedspace/sw.js'), {
           headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache' }
         });
       }
