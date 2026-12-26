@@ -18,7 +18,8 @@ const CLIENT_ASSET_RE = /^\/demo\/(lymme|savoury|bedspace)\/assets\/([A-Za-z0-9.
 const ASSET_MIME = {
   jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
   gif: 'image/gif', svg: 'image/svg+xml', woff2: 'font/woff2', woff: 'font/woff',
-  ttf: 'font/ttf', ico: 'image/x-icon'
+  ttf: 'font/ttf', ico: 'image/x-icon',
+  webmanifest: 'application/manifest+json', json: 'application/json'
 };
 
 async function clientAssetResponse(req, slug, file) {
