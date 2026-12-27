@@ -225,9 +225,9 @@ async function homeHtml() {
 
   // New i18n keys for the three new cards, appended to both dicts.
   html = html.replace('pr3T:"حجوزات صالون وحلاقة"',
-    'pr3T:"حجوزات صالون وحلاقة",prWebTag:"مواقع أعمال",prWebT:"موقع أعمال بسيط ومتكامل",prWebD:"موقع شركتك كاملًا كما سيراه عميلك: أقسام وخدمات وحجز استشارة يعمل فعليًا داخل الموقع — وتأتي معه صفحة هبوط ورابط بايو ضمن الباقة دون تكلفة إضافية.",prWebF1:"حجز استشارة يعمل داخل الموقع نفسه",prWebF2:"صفحة هبوط ورابط بايو مدمجة في الباقة",prWebF3:"عربي / إنجليزي كاملان بخط عربي فاخر",pfAskCtaW:"اطلب موقع عملك على واتساب",pfWebAlt:"مكتب حديث مضيء بأثاث أنيق وإطلالة مدينة",prInvTag:"متابعة وتحصيل",prInvT:"نظام متابعة وتحصيل الفواتير",prInvD:"نظام يتابع فواتيرك التي أصدرتها بنفسك ويرتّب تحصيلها: يسجّل كل فاتورة قائمة، ويوضح مين دفع ومين تأخّر، ويرسل تذكيرات واتساب متدرّجة مع روابط دفع حتى تُحصَّل — يسجّل الفواتير ويتابعها، ولا يصدرها.",prInvF1:"تذكيرات واتساب متدرجة: لطيفة ثم حازمة ثم أخيرة",prInvF2:"لوحة أعمار ديون ومتابعة لكل فاتورة",prInvF3:"تسجيل فواتيرك القائمة ومتابعتها حتى التحصيل الكامل",pfAskCtaI:"اطلب نظام الفواتير على واتساب",pfInvAlt:"آلة حاسبة ومستندات مالية على مكتب",prCliTag:"أنظمة عيادات",prCliT:"مواعيد العيادات وتذكير عدم الحضور",prCliD:"حجز مواعيد عيادتك في رابط واحد، مع تذكيرات واتساب قبل الموعد بأربع وعشرين ساعة وساعتين، وتأكيد أو إعادة جدولة بضغطة واحدة — مواعيد وتذكيرات فقط، وليس نظام ملفات طبية.",prCliF1:"تذكير واتساب قبل الموعد بـ ٢٤ ساعة وساعتين",prCliF2:"تأكيد أو إعادة جدولة من داخل الرسالة",prCliF3:"سجل مواعيد يومي لكل طبيب في العيادة",pfAskCtaC:"اطلب نظام مواعيد عيادتك على واتساب",pfCliAlt:"طبيبة شقراء مبتسمة بالمعطف الأبيض تحمل سماعة طبية",prHsTag:"إدارة السكن",prHsT:"نظام إدارة السكن المشترك وسكن الموظفين",prHsD:"نظام إدارة سكن متكامل لمشغّلي السكن المرخّص والشركات التي تسكّن موظفيها: سجلّ سكان وغرف وأسرّة، ومتابعة إيجارات، وفواتير دفع مرقّمة، وتذكيرات استحقاق على واتساب، ولوحة مصروفات وصافي دخل — كل سكنك في نظام واحد يعمل على الجوال.",prHsF1:"سجلّ سكان وغرف وأسرّة مع حالة كل سرير",prHsF2:"فواتير دفع مرقّمة وتذكيرات واتساب عند الاستحقاق",prHsF3:"لوحة مصروفات وصافي دخل لكل غرفة وسكن",pfAskCtaH:"اطلب نظام إدارة السكن على واتساب",pfHsAlt:"مبنى سكني حديث بشرفات زجاجية"');
+    'pr3T:"حجوزات صالون وحلاقة",prWebTag:"مواقع أعمال",prWebT:"موقع أعمال بسيط ومتكامل",prWebD:"موقع شركتك كاملًا كما سيراه عميلك: أقسام وخدمات وحجز استشارة يعمل فعليًا داخل الموقع — وتأتي معه صفحة هبوط ورابط بايو ضمن الباقة دون تكلفة إضافية.",prWebF1:"حجز استشارة يعمل داخل الموقع نفسه",prWebF2:"صفحة هبوط ورابط بايو مدمجة في الباقة",prWebF3:"عربي / إنجليزي كاملان بخط عربي فاخر",pfAskCtaW:"اطلب موقع عملك على واتساب",pfWebAlt:"مكتب حديث مضيء بأثاث أنيق وإطلالة مدينة",prInvTag:"متابعة وتحصيل",prInvT:"نظام متابعة وتحصيل الفواتير",prInvD:"نظام يتابع فواتيرك التي أصدرتها بنفسك ويرتّب تحصيلها: يسجّل كل فاتورة قائمة، ويوضح مين دفع ومين تأخّر، ويرسل تذكيرات واتساب متدرّجة مع روابط دفع حتى تُحصَّل — يسجّل الفواتير ويتابعها، ولا يصدرها.",prInvF1:"تذكيرات واتساب متدرجة: لطيفة ثم حازمة ثم أخيرة",prInvF2:"لوحة أعمار ديون ومتابعة لكل فاتورة",prInvF3:"تسجيل فواتيرك القائمة ومتابعتها حتى التحصيل الكامل",pfAskCtaI:"اطلب نظام الفواتير على واتساب",pfInvAlt:"آلة حاسبة ومستندات مالية على مكتب",prCliTag:"أنظمة عيادات",prCliT:"مواعيد العيادات وتذكير عدم الحضور",prCliD:"حجز مواعيد عيادتك في رابط واحد، مع تذكيرات واتساب قبل الموعد بأربع وعشرين ساعة وساعتين، وتأكيد أو إعادة جدولة بضغطة واحدة — مواعيد وتذكيرات فقط، وليس نظام ملفات طبية.",prCliF1:"تذكير واتساب قبل الموعد بـ ٢٤ ساعة وساعتين",prCliF2:"تأكيد أو إعادة جدولة من داخل الرسالة",prCliF3:"سجل مواعيد يومي لكل طبيب في العيادة",pfAskCtaC:"اطلب نظام مواعيد عيادتك على واتساب",pfCliAlt:"موظفة استقبال بسماعة تبتسم عند مكتب استقبال العيادة",pfCliCreditPre:"عمل بصري أصلي من",prHsTag:"إدارة السكن",prHsT:"نظام إدارة السكن المشترك وسكن الموظفين",prHsD:"نظام إدارة سكن متكامل لمشغّلي السكن المرخّص والشركات التي تسكّن موظفيها: سجلّ سكان وغرف وأسرّة، ومتابعة إيجارات، وفواتير دفع مرقّمة، وتذكيرات استحقاق على واتساب، ولوحة مصروفات وصافي دخل — كل سكنك في نظام واحد يعمل على الجوال.",prHsF1:"سجلّ سكان وغرف وأسرّة مع حالة كل سرير",prHsF2:"فواتير دفع مرقّمة وتذكيرات واتساب عند الاستحقاق",prHsF3:"لوحة مصروفات وصافي دخل لكل غرفة وسكن",pfAskCtaH:"اطلب نظام إدارة السكن على واتساب",pfHsAlt:"مبنى سكني حديث بشرفات زجاجية"');
   html = html.replace('pr3T:"Salon & Barber Booking"',
-    'pr3T:"Salon & Barber Booking",prWebTag:"Business Websites",prWebT:"Simple Business Website",prWebD:"The complete company website, exactly as your customer will see it: sections, services and a consultation booking that actually works inside the site — with a landing page and bio link included in the package at no extra cost.",prWebF1:"Consultation booking that works inside the site",prWebF2:"Landing page and bio link included in the package",prWebF3:"Fully Arabic / English with premium Arabic typography",pfAskCtaW:"Order your business website on WhatsApp",pfWebAlt:"A bright modern office with elegant furniture and a city view",prInvTag:"Invoice Collection",prInvT:"Invoice Follow-Up & Collection System",prInvD:"A system that follows up the invoices you already issued and organises their collection: it records every outstanding invoice, shows who paid and who is late, and sends stepped WhatsApp reminders with payment links until each one is collected. It records and chases invoices — it does not issue them.",prInvF1:"Stepped WhatsApp reminders: polite, firm, then final",prInvF2:"An ageing dashboard with tracking for every invoice",prInvF3:"Records your existing invoices and tracks them to full collection",pfAskCtaI:"Order the invoice system on WhatsApp",pfInvAlt:"Calculator and financial documents on a desk",prCliTag:"Clinic Systems",prCliT:"Clinic Appointments and No-Show Reminders",prCliD:"Your clinic appointment booking in one link, with WhatsApp reminders 24 hours and 2 hours before each visit and one-tap confirm or reschedule — appointments and reminders only, not a medical-records system.",prCliF1:"WhatsApp reminders 24 hours and 2 hours ahead",prCliF2:"Confirm or reschedule from inside the message",prCliF3:"A daily appointment book for every doctor",pfAskCtaC:"Order your clinic appointment system on WhatsApp",pfCliAlt:"A smiling blonde doctor in a white coat holding a stethoscope",prHsTag:"Accommodation Systems",prHsT:"Shared Housing & Staff Accommodation Management",prHsD:"A complete accommodation management system for licensed housing operators and companies that house their staff: a resident, room and bed register, rent tracking, serial-numbered payment invoices, WhatsApp due-date reminders, and an expenses and net-income dashboard — your whole accommodation in one system that runs on the phone.",prHsF1:"Resident, room and bed register with the status of every bed",prHsF2:"Serial-numbered payment invoices and WhatsApp due reminders",prHsF3:"Expenses and net-income dashboard per room and property",pfAskCtaH:"Order the accommodation system on WhatsApp",pfHsAlt:"A modern residential building with glass balconies"');
+    'pr3T:"Salon & Barber Booking",prWebTag:"Business Websites",prWebT:"Simple Business Website",prWebD:"The complete company website, exactly as your customer will see it: sections, services and a consultation booking that actually works inside the site — with a landing page and bio link included in the package at no extra cost.",prWebF1:"Consultation booking that works inside the site",prWebF2:"Landing page and bio link included in the package",prWebF3:"Fully Arabic / English with premium Arabic typography",pfAskCtaW:"Order your business website on WhatsApp",pfWebAlt:"A bright modern office with elegant furniture and a city view",prInvTag:"Invoice Collection",prInvT:"Invoice Follow-Up & Collection System",prInvD:"A system that follows up the invoices you already issued and organises their collection: it records every outstanding invoice, shows who paid and who is late, and sends stepped WhatsApp reminders with payment links until each one is collected. It records and chases invoices — it does not issue them.",prInvF1:"Stepped WhatsApp reminders: polite, firm, then final",prInvF2:"An ageing dashboard with tracking for every invoice",prInvF3:"Records your existing invoices and tracks them to full collection",pfAskCtaI:"Order the invoice system on WhatsApp",pfInvAlt:"Calculator and financial documents on a desk",prCliTag:"Clinic Systems",prCliT:"Clinic Appointments and No-Show Reminders",prCliD:"Your clinic appointment booking in one link, with WhatsApp reminders 24 hours and 2 hours before each visit and one-tap confirm or reschedule — appointments and reminders only, not a medical-records system.",prCliF1:"WhatsApp reminders 24 hours and 2 hours ahead",prCliF2:"Confirm or reschedule from inside the message",prCliF3:"A daily appointment book for every doctor",pfAskCtaC:"Order your clinic appointment system on WhatsApp",pfCliAlt:"A clinic receptionist with a headset smiling at the front desk",pfCliCreditPre:"Original artwork by",prHsTag:"Accommodation Systems",prHsT:"Shared Housing & Staff Accommodation Management",prHsD:"A complete accommodation management system for licensed housing operators and companies that house their staff: a resident, room and bed register, rent tracking, serial-numbered payment invoices, WhatsApp due-date reminders, and an expenses and net-income dashboard — your whole accommodation in one system that runs on the phone.",prHsF1:"Resident, room and bed register with the status of every bed",prHsF2:"Serial-numbered payment invoices and WhatsApp due reminders",prHsF3:"Expenses and net-income dashboard per room and property",pfAskCtaH:"Order the accommodation system on WhatsApp",pfHsAlt:"A modern residential building with glass balconies"');
 
   const cardWeb = `<article class="pf-card flagship live10 reveal">
           <div class="pf-media-link">
@@ -263,7 +263,7 @@ async function homeHtml() {
         </article>`;
   const cardCli = `<article class="pf-card flagship live13 reveal">
           <div class="pf-media-link">
-            <span class="pf-media pf-photo img-shell" data-img-shell><img src="https://images.pexels.com/photos/7108255/pexels-photo-7108255.jpeg?auto=compress&cs=tinysrgb&w=1000" data-i18n-alt="pfCliAlt" loading="lazy" alt="طبيبة شقراء مبتسمة بالمعطف الأبيض تحمل سماعة طبية" width="500" height="750" /><span class="img-fallback" data-i18n="imgFallback">تعذّر تحميل الصورة — لكن الشعار والعنوان أعلاه يقولان كل شيء.</span></span>
+            <span class="pf-media pf-photo img-shell" data-img-shell><img src="/assets/drexonyx-clinic-receptionist.jpg" data-i18n-alt="pfCliAlt" loading="lazy" alt="موظفة استقبال بسماعة تبتسم عند مكتب استقبال العيادة" width="1280" height="960" /><span class="img-fallback" data-i18n="imgFallback">تعذّر تحميل الصورة — لكن الشعار والعنوان أعلاه يقولان كل شيء.</span></span>
           </div>
           <div class="pf-body">
             <span class="c-meta"><span class="d-no">5</span><span class="tag flagship-tag" data-i18n="prCliTag">أنظمة عيادات</span></span>
@@ -274,7 +274,7 @@ async function homeHtml() {
               <button type="button" class="open" data-demo-open="drexonyx-clinic-appointments-no-show-reminders-demo" data-demo-title="Clinic Appointments &amp; No-Show Reminders" data-demo-title-ar="مواعيد العيادات وتذكير عدم الحضور" data-demo-title-en="Clinic Appointments &amp; No-Show Reminders"><span data-i18n="demoTry">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D9%88%D8%AA%D8%B0%D9%83%D9%8A%D8%B1%D8%A7%D8%AA%20%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%8A."><span data-i18n="pfAskCtaC">اطلب نظام مواعيد عيادتك على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </span>
-            <span class="pf-credit pf-credit-solo"><span data-i18n="pfCreditPre">الصورة مرخّصة من</span> <a href="https://www.pexels.com/photo/7108255/">Pexels</a></span>
+            <span class="pf-credit pf-credit-solo"><span data-i18n="pfCliCreditPre">عمل بصري أصلي من</span> <a href="/assets/drexonyx-clinic-receptionist.jpg">DREXONYX</a></span>
           </div>
         </article>`;
   html = html.replace(/(<article class="pf-card flagship live3[\s\S]*?<\/article>)/, '$1\n        ' + cardWeb + '\n        ' + cardInv + '\n        ' + cardCli + '\n        ' + cardHs);
@@ -387,7 +387,7 @@ async function homeHtml() {
 @media (min-width:1081px){.hero-visual{padding-top:168px}.logo-object{width:min(205px,46%);top:-24px}}
 @media (min-width:1241px){.hero-visual{padding-top:182px}.logo-object{width:min(222px,48%)}}
 .pf-card.flagship.live2 .pf-photo img{object-position:center 46%}
-.pf-card.flagship.live13 .pf-photo img{object-position:center 5%}
+.pf-card.flagship.live13 .pf-photo img{object-position:38% 30%}
 /* 2026-12-27 owner: ONE button treatment on all six cards = card 1 (live2) gold,
    i.e. the base .open style itself: color var(--gold-dark), border var(--line-gold).
    Dark scheme: text #dcb96f, border rgba(220,185,111,.55).
@@ -490,6 +490,30 @@ async function deliveryImageResponse() {
   return res;
 }
 
+// Clinic card (live13) photo: original artwork generated for DREXONYX
+// (owner-approved 2026-12-27) — a receptionist with a headset at a
+// clinic front desk. NOT licensed stock; the card credit says so.
+// Served by this Worker from assets/drexonyx-clinic-receptionist.jpg.b64.
+async function clinicImageResponse() {
+  const cache = caches.default;
+  const cacheKey = new Request('https://drexonyx.com/assets/drexonyx-clinic-receptionist.jpg');
+  let res = await cache.match(cacheKey);
+  if (!res) {
+    const b64 = await fetchText('assets/drexonyx-clinic-receptionist.jpg.b64');
+    const bin = atob(b64.replace(/\s/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    res = new Response(bytes, {
+      headers: {
+        'content-type': 'image/jpeg',
+        'cache-control': 'public, max-age=31536000, immutable'
+      }
+    });
+    await cache.put(cacheKey, res.clone());
+  }
+  return res;
+}
+
 export default {
   async fetch(req) {
     const u = new URL(req.url);
@@ -505,6 +529,7 @@ export default {
       }
       if (u.pathname === '/intro-film.mp4') return filmResponse(req);
       if (u.pathname === '/assets/drexonyx-delivery-dubai.jpg') return deliveryImageResponse();
+      if (u.pathname === '/assets/drexonyx-clinic-receptionist.jpg') return clinicImageResponse();
       const demoPath = DEMOS[u.pathname] || DEMOS[u.pathname + '/'];
       if (demoPath) {
         if (!u.pathname.endsWith('/')) return Response.redirect(u.origin + u.pathname + '/' + u.search, 301);
