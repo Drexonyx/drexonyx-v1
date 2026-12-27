@@ -390,14 +390,17 @@ async function homeHtml() {
 .pf-card.flagship.live13 .pf-photo img{object-position:center 10%}
 .pf-card.flagship.live3 .open{color:#eecfe9;border-color:rgba(238,207,233,.55)}
 .pf-card.flagship.live3 .open:hover{background:#3b1d3a;border-color:#eecfe9;color:#f7eeda}
-.pf-card.flagship.live10 .open{color:#f7eeda;border-color:rgba(198,161,91,.65)}
+.pf-card.flagship.live10 .open{color:#0a2148;border-color:rgba(198,161,91,.65)}
 .pf-card.flagship.live10 .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
-.pf-card.flagship.live12 .open{color:#f7eeda;border-color:rgba(198,161,91,.65)}
+.pf-card.flagship.live12 .open{color:#0a2148;border-color:rgba(198,161,91,.65)}
 .pf-card.flagship.live12 .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
-.pf-card.flagship.live13 .open{color:#f7eeda;border-color:rgba(198,161,91,.65)}
+.pf-card.flagship.live13 .open{color:#0a2148;border-color:rgba(198,161,91,.65)}
 .pf-card.flagship.live13 .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
-.pf-card.flagship.liveHousing .open{color:#f7eeda;border-color:rgba(198,161,91,.65)}
+.pf-card.flagship.liveHousing .open{color:#0a2148;border-color:rgba(198,161,91,.65)}
 .pf-card.flagship.liveHousing .open:hover{background:#0a2148;border-color:#0a2148;color:#f7eeda}
+@media (prefers-color-scheme:dark){
+.pf-card.flagship.live10 .open,.pf-card.flagship.live12 .open,.pf-card.flagship.live13 .open,.pf-card.flagship.liveHousing .open{color:#f7eeda}
+}
 </style>`;
   html = html.replace('</head>', desktopCss + '</head>');
 
