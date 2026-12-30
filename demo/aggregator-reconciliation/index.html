@@ -37,7 +37,6 @@
       html{scrollbar-gutter:stable;background:var(--paper)}
       @media (max-width:480px){
         .brand-name{font-size:12.5px}
-        .brand-sub{font-size:10px}
         .top-actions{margin-inline-start:auto}
       }
       body{
@@ -55,16 +54,20 @@
 
       /* ── Top bar ─────────────────────────── */
       .topbar{position:relative;background:linear-gradient(155deg,var(--midnight-2),var(--midnight) 72%);overflow:hidden;
-        padding-bottom:26px;border-bottom:2px solid rgba(201,169,97,.8)}
-      /* Flowing wave lines confined to the reserved 26px strip BELOW the band content
-         (the .topbar padding-bottom area), so no stroke ever reaches the brand row or
-         the DEMO/language pills in EN or AR (owner's notes, 2026-12-30). Every stroke
-         undulates between the same y=10 and y=30 across the full width — identical max
-         height and density on both sides, LTR and RTL alike. Decorative only,
-         behind the band content, pointer-events off. */
-      .topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;pointer-events:none;
-        background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M-20 20 C160 10 320 30 480 20 C640 10 800 30 960 20 C1120 10 1280 30 1460 20' fill='none' stroke='%232FA873' stroke-opacity='.18' stroke-width='1.6'/%3E%3Cpath d='M-20 20 C160 30 320 10 480 20 C640 30 800 10 960 20 C1120 30 1280 10 1460 20' fill='none' stroke='%238FE3C0' stroke-opacity='.16' stroke-width='1.4'/%3E%3Cpath d='M-20 20 C220 10 460 30 720 20 C980 10 1220 30 1460 20' fill='none' stroke='%2334C98E' stroke-opacity='.12' stroke-width='1.2'/%3E%3Cpath d='M-20 22 C160 14 320 30 480 22 C640 14 800 30 960 22 C1120 14 1280 30 1460 22' fill='none' stroke='%23D9F5E7' stroke-opacity='.09' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat bottom center/100% 100%}
-      .topbar-in{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:10px 2px;flex-wrap:wrap}
+        padding-bottom:34px}
+      /* The band's art, per the owner's reference sidebar (2026-12-30):
+         layered flowing wave lines sweep across the LOWER part of the band, and ONE
+         stroke is fine gold (#C9A961) phase-shifted against the emerald strokes so
+         it weaves over and under them like a thread — a deliberate design line, not
+         a straight border (the old gold hairline border is removed). The layer is
+         58px tall anchored to the bottom; every stroke undulates between y=27 and
+         y=54 of that layer, which keeps all art at least 12px below the brand row,
+         so no stroke ever touches the chip, the name or the buttons in EN or AR.
+         Identical height and density on both sides, LTR and RTL alike. Decorative
+         only, behind the band content, pointer-events off. */
+      .topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58px;pointer-events:none;
+        background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 58' preserveAspectRatio='none'%3E%3Cpath d='M-20 41 C240 29 480 51 720 41 C960 31 1200 51 1460 39' fill='none' stroke='%23D9F5E7' stroke-opacity='.08' stroke-width='1'/%3E%3Cpath d='M-20 35 C200 51 440 27 700 39 C960 51 1220 29 1460 43' fill='none' stroke='%238FE3C0' stroke-opacity='.15' stroke-width='1.3'/%3E%3Cpath d='M-20 45 C260 33 520 53 780 43 C1040 33 1240 49 1460 37' fill='none' stroke='%232FA873' stroke-opacity='.20' stroke-width='1.5'/%3E%3Cpath d='M-20 39 C180 27 420 53 680 41 C940 29 1200 51 1460 35' fill='none' stroke='%23C9A961' stroke-opacity='.55' stroke-width='1.6'/%3E%3Cpath d='M-20 49 C300 41 560 55 820 47 C1080 39 1280 53 1460 45' fill='none' stroke='%2334C98E' stroke-opacity='.12' stroke-width='1.2'/%3E%3Cpath d='M-20 31 C280 43 540 29 800 35 C1060 41 1260 31 1460 39' fill='none' stroke='%238FE3C0' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E") no-repeat bottom center/100% 100%}
+      .topbar-in{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:10px 2px;flex-wrap:nowrap}
       .brandmark{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto;
         padding-inline-start:2px}
       .brand-sq{width:36px;height:36px;flex:0 0 36px;background:linear-gradient(150deg,#12805A,var(--emerald-deep));color:var(--ivory);
@@ -72,14 +75,57 @@
         font-family:"Playfair Display",serif;font-weight:700;font-size:17px;line-height:1;
         margin-inline-start:2px;box-shadow:inset 0 0 0 1px rgba(246,242,231,.22)}
       .brand-name{font-weight:800;font-size:13.5px;letter-spacing:.01em;line-height:1.2;color:var(--on-dark)}
-      .brand-sub{font-size:10.5px;color:var(--on-dark-sub);line-height:1.25}
       .top-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
       .demo-badge{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
         color:var(--amber);background:var(--amber-bg);border:1px solid rgba(250,240,215,.4);
         padding:4px 8px;border-radius:999px;white-space:nowrap}
-      .lang-btn{border:1px solid rgba(242,239,227,.38);background:transparent;color:var(--on-dark);
-        border-radius:999px;padding:6px 14px;font-weight:700;font-size:12.5px;min-height:36px}
-      .lang-btn:hover{border-color:var(--gold-soft)}
+      /* Language control: a compact round globe button
+         opening a small menu (العربية / English, each in its own script), replacing
+         the wide language pill. The menu is position:fixed (placed by JS from the
+         button's rect, clamped to the viewport) so the band's overflow:hidden can
+         never clip it, in LTR or RTL. */
+      .lang-wrap{position:relative;flex:0 0 auto;display:flex}
+      /* The globe button, made chic per the owner (2026-12-30): a
+         finer emblem-grade globe (three meridian ellipses + curved parallels,
+         delicate even strokes) in pale gold, set in a thin gold ring with a
+         jewel-like emerald fill and a soft radial highlight; the open state
+         adds a gentle gold glow ring. Size, menu and behaviour unchanged. */
+      .lang-globe{width:38px;height:38px;min-height:38px;border-radius:50%;flex:0 0 38px;
+        border:1px solid var(--gold-soft);color:#EBDCA9;
+        background:
+          radial-gradient(circle at 34% 26%, rgba(255,250,232,.26), rgba(255,250,232,0) 48%),
+          radial-gradient(circle at 50% 44%, #12714F, #06382A 80%);
+        box-shadow:0 0 0 1px rgba(201,169,97,.22), inset 0 1px 2px rgba(255,250,232,.28),
+          inset 0 -3px 6px rgba(2,26,18,.45), 0 2px 6px rgba(2,20,14,.35);
+        display:flex;align-items:center;justify-content:center;padding:0;
+        transition:box-shadow .18s ease,border-color .18s ease}
+      .lang-globe svg{width:22px;height:22px;display:block}
+      .lang-globe:hover{border-color:#DCC07A;
+        box-shadow:0 0 0 1px rgba(201,169,97,.35), 0 0 10px rgba(201,169,97,.22),
+          inset 0 1px 2px rgba(255,250,232,.3), inset 0 -3px 6px rgba(2,26,18,.45)}
+      .lang-globe[aria-expanded="true"]{border-color:#E3C87F;
+        box-shadow:0 0 0 3px rgba(201,169,97,.30), 0 0 16px rgba(201,169,97,.40),
+          inset 0 1px 2px rgba(255,250,232,.32), inset 0 -3px 6px rgba(2,26,18,.4)}
+      .lang-menu{position:fixed;z-index:80;min-width:144px;background:var(--paper);
+        border:1px solid var(--line);border-radius:14px;padding:5px;
+        box-shadow:0 18px 40px -12px rgba(6,35,27,.38);
+        opacity:0;visibility:hidden;transform:translateY(-4px);pointer-events:none;
+        transition:opacity .16s ease,transform .16s ease,visibility .16s}
+      .lang-menu.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+      .lang-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+        background:transparent;border:none;border-radius:9px;padding:8px 11px;min-height:38px;
+        font-size:13px;font-weight:700;color:var(--charcoal);text-align:start;cursor:pointer}
+      .lang-opt[lang="ar"]{font-family:"IBM Plex Sans Arabic","Manrope",system-ui,sans-serif}
+      .lang-opt:hover{background:var(--emerald-bg)}
+      .lang-opt .tick{color:var(--emerald);font-size:12px;line-height:1;visibility:hidden}
+      .lang-opt.active .tick{visibility:visible}
+      /* Compact single-row header with NO sub-line (owner, 2026-12-30):
+         the band carries only the chip, the restaurant name, the DEMO badge and
+         the language pill on one row (owner found the v1 name + sub-line stack
+         cramped in EN). Band height = the single content row + the wave strip. */
+      .brandmark>div{min-width:0}
+      .brand-name{white-space:nowrap}
+      .top-actions{flex:0 0 auto}
 
       /* ── Intro ───────────────────────────── */
       .intro{padding:20px 0 6px}
@@ -234,12 +280,19 @@
           <div class="brand-sq">L</div>
           <div>
             <div class="brand-name" data-i18n="brandName">Layali Kitchen</div>
-            <div class="brand-sub" data-i18n="brandSub">Dubai · Middle Eastern kitchen · Talabat partner</div>
           </div>
         </div>
         <div class="top-actions">
           <span class="demo-badge" data-i18n="demoBadge">Demo</span>
-          <button class="lang-btn" id="langBtn" type="button">العربية</button>
+          <div class="lang-wrap">
+            <button class="lang-globe" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><ellipse cx="12" cy="12" rx="2.8" ry="8.6"/><ellipse cx="12" cy="12" rx="5.3" ry="8.6"/><ellipse cx="12" cy="12" rx="7.5" ry="8.6"/><path d="M3.4 12h17.2"/><path d="M4.75 7.75c4.6 1.85 9.9 1.85 14.5 0"/><path d="M4.75 16.25c4.6-1.85 9.9-1.85 14.5 0"/></svg>
+            </button>
+            <div class="lang-menu" id="langMenu" role="menu" aria-label="Language">
+              <button class="lang-opt" type="button" role="menuitem" data-setlang="ar" lang="ar">العربية<span class="tick" aria-hidden="true">✓</span></button>
+              <button class="lang-opt" type="button" role="menuitem" data-setlang="en" lang="en">English<span class="tick" aria-hidden="true">✓</span></button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -465,7 +518,7 @@
 
       var I18N = {
         en: {
-          brandName:'Layali Kitchen', brandSub:'Dubai · Middle Eastern kitchen · Talabat partner',
+          brandName:'Layali Kitchen',
           demoBadge:'Demo',
           h1:'Aggregator Payout Reconciliation',
           intro:'Every month the delivery platform sends a payout statement full of deductions, and most restaurants never check it line by line. Upload the statement here: the system checks every line against your agreed commission, lists the errors and the amounts taken in error, and prepares a ready-to-send dispute pack before the challenge window closes.',
@@ -566,7 +619,7 @@
           }
         },
         ar: {
-          brandName:'مطبخ ليالي', brandSub:'دبي · مطبخ شرقي · شريك طلبات',
+          brandName:'مطبخ ليالي',
           demoBadge:'عرض تجريبي',
           h1:'تدقيق كشوفات مدفوعات منصات التوصيل',
           intro:'كل شهر ترسل منصة التوصيل كشف مدفوعات مليئا بالخصومات، وأغلب المطاعم لا تراجعه سطرا سطرا. ارفع الكشف هنا، فيفحص النظام كل سطر مقابل العمولة المتفق عليها، ويطلع لك الأخطاء والمبالغ المأخوذة بالخطأ، ويجهز لك ملف اعتراض جاهزا للإرسال قبل إغلاق مهلة الاعتراض.',
@@ -891,7 +944,7 @@
           var key = el.getAttribute('data-i18n');
           if (typeof t[key] === 'string') el.innerHTML = t[key];
         });
-        document.getElementById('langBtn').textContent = lang === 'ar' ? 'English' : 'العربية';
+        markLangOptions();
         var btn = document.getElementById('runBtn');
         if (!runTimer) btn.textContent = ran ? t.runAgain : t.runBtn;
         renderSummary(); renderStatement();
@@ -902,9 +955,52 @@
         if (pb.className.indexOf('show') >= 0) document.getElementById('parseNote').textContent = t.parseNote;
       }
 
-      document.getElementById('langBtn').addEventListener('click', function(){
-        lang = lang === 'en' ? 'ar' : 'en';
-        applyLang();
+      /* Globe button + language menu. Selecting an option calls the
+         same applyLang() the old pill used; the menu closes on selection, on an
+         outside tap, and on Escape. */
+      var langBtn = document.getElementById('langBtn');
+      var langMenu = document.getElementById('langMenu');
+      function markLangOptions(){
+        langMenu.querySelectorAll('.lang-opt').forEach(function(o){
+          o.classList.toggle('active', o.getAttribute('data-setlang') === lang);
+        });
+      }
+      function placeMenu(){
+        var r = langBtn.getBoundingClientRect();
+        var w = langMenu.offsetWidth || 144;
+        var left = document.documentElement.dir === 'rtl' ? r.left : r.right - w;
+        left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+        langMenu.style.left = left + 'px';
+        langMenu.style.top = (r.bottom + 8) + 'px';
+      }
+      function openMenu(){
+        placeMenu();
+        langMenu.classList.add('open');
+        langBtn.setAttribute('aria-expanded', 'true');
+      }
+      function closeMenu(){
+        langMenu.classList.remove('open');
+        langBtn.setAttribute('aria-expanded', 'false');
+      }
+      langBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        if (langMenu.classList.contains('open')) closeMenu(); else openMenu();
+      });
+      langMenu.querySelectorAll('.lang-opt').forEach(function(o){
+        o.addEventListener('click', function(){
+          var nl = o.getAttribute('data-setlang');
+          closeMenu();
+          if (nl !== lang){ lang = nl; applyLang(); }
+        });
+      });
+      document.addEventListener('click', function(e){
+        if (langMenu.classList.contains('open') && !langMenu.contains(e.target)) closeMenu();
+      });
+      document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape') closeMenu();
+      });
+      window.addEventListener('resize', function(){
+        if (langMenu.classList.contains('open')) placeMenu();
       });
 
       applyLang();
