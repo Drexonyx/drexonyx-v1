@@ -169,6 +169,23 @@
       .copied-ok.show{display:block}
       .pack-note{font-size:11.5px;color:var(--muted);margin-top:8px}
 
+      /* ── Platform switch + send block ────── */
+      .plat-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+      .plat-label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+      .plat-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:3px;gap:3px}
+      .plat-btn{border:none;background:transparent;color:var(--charcoal-2);border-radius:999px;
+        padding:7px 16px;font-weight:800;font-size:12.5px;min-height:34px}
+      .plat-btn.active{background:var(--charcoal);color:var(--ivory)}
+      .send-block{margin-top:14px;border-top:1px solid var(--line-soft);padding-top:13px}
+      .send-title{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--charcoal);margin-bottom:9px}
+      .send-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+      .send-btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#fff;text-decoration:none;
+        border-radius:10px;padding:10px 18px;font-weight:800;font-size:12.5px;min-height:42px}
+      .send-btn:hover{opacity:.92}
+      .send-link{display:inline-flex;align-items:center;color:var(--gold);font-weight:700;font-size:12.5px;
+        text-decoration:underline;text-underline-offset:3px;min-height:42px;padding:10px 4px}
+      .send-note{font-size:11.5px;color:var(--muted);margin-top:9px;line-height:1.55}
+
       /* ── Footer ──────────────────────────── */
       footer{margin-top:26px;background:var(--ivory)}
       .foot-rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
@@ -309,7 +326,7 @@
             <div class="sub" data-i18n="rCorrectSub">What should have been paid</div>
           </div>
         </div>
-        <div class="window-note" data-i18n="windowNote">Statement received 4 December 2026 · Talabat allows 14 working days to challenge a statement — this dispute is still inside the window.</div>
+        <div class="window-note" id="windowNote">Statement received 4 December 2026 · Talabat allows 14 working days to challenge a statement — this dispute is still inside the window.</div>
 
         <div class="sec-title">
           <h2 data-i18n="findTitle">Discrepancies</h2>
@@ -319,13 +336,21 @@
 
         <div class="sec-title">
           <h2 data-i18n="packTitle">Dispute pack</h2>
-          <span class="note" data-i18n="packNote">Ready to send to Talabat partner support</span>
+          <span class="note" id="packNote">Ready to send to Talabat partner support</span>
         </div>
         <div class="pack">
+          <div class="plat-row">
+            <span class="plat-label" data-i18n="platLabel">Delivery platform</span>
+            <span class="plat-switch" role="group">
+              <button class="plat-btn active" id="platTalabat" type="button">Talabat</button>
+              <button class="plat-btn" id="platDeliveroo" type="button">Deliveroo</button>
+            </span>
+          </div>
           <div class="letter" id="letterBox"></div>
           <button class="copy-btn" id="copyBtn" type="button" data-i18n="copyBtn">Copy the dispute letter</button>
-          <div class="copied-ok" id="copiedOk" data-i18n="copiedOk">Copied — ready to paste into your email to Talabat.</div>
-          <div class="pack-note" data-i18n="packExplain">The letter lists every disputed line with its amount and refers to the 14-working-day challenge window for the November statement.</div>
+          <div class="copied-ok" id="copiedOk">Copied — ready to paste into your email to Talabat.</div>
+          <div class="pack-note" id="packExplain">The letter lists every disputed line with its amount and refers to the 14-working-day challenge window for the November statement.</div>
+          <div class="send-block" id="sendBlock"></div>
         </div>
       </div>
     </div>
@@ -408,6 +433,7 @@
       }
 
       var lang = 'en';
+      var platform = 'talabat';
       var ran = false;
       var findings = [];
       var totals = statementTotals(ROWS);
@@ -439,11 +465,19 @@
           rDisc:'Discrepancies found', rDiscSub:'Lines that need a dispute',
           rOver:'Total overcharged', rOverSub:'Taken in error this month',
           rCorrect:'Correct payout', rCorrectSub:'What should have been paid',
-          windowNote:'Statement received 4 December 2026 · Talabat allows 14 working days to challenge a statement — this dispute is still inside the window.',
+          windowNote:{ talabat:'Statement received 4 December 2026 · Talabat allows 14 working days to challenge a statement — this dispute is still inside the window.', deliveroo:'Statement received 4 December 2026 · Deliveroo disputes are raised by email or through the Partner Hub — see the dispute pack below.' },
           findTitle:'Discrepancies', findNote:'Each line, with the reason in plain language',
-          packTitle:'Dispute pack', packNote:'Ready to send to Talabat partner support',
-          copyBtn:'Copy the dispute letter', copiedOk:'Copied — ready to paste into your email to Talabat.',
-          packExplain:'The letter lists every disputed line with its amount and refers to the 14-working-day challenge window for the November statement.',
+          packTitle:'Dispute pack', packNote:{ talabat:'Ready to send to Talabat partner support', deliveroo:'Ready to send to Deliveroo partner support' },
+          copyBtn:'Copy the dispute letter', copiedOk:{ talabat:'Copied — ready to paste into your email to Talabat.', deliveroo:'Copied — ready to paste into your email to Deliveroo.' },
+          packExplain:{ talabat:'The letter lists every disputed line with its amount and refers to the 14-working-day challenge window for the November statement.', deliveroo:'The letter lists every disputed line with its amount, ready to email to Deliveroo or to raise in the Partner Hub.' },
+          platLabel:'Delivery platform', platTalabat:'Talabat', platDeliveroo:'Deliveroo',
+          sendTitle:'Take it to the platform',
+          talabatPortalBtn:'Open Talabat Partner Portal',
+          talabatNote:'Raise the dispute in the portal Help Center (Finance), or send the letter to your account manager — Talabat does not publish a direct finance email.',
+          deliverooMailBtn:'Email Deliveroo — restaurants@deliveroo.ae',
+          deliverooHubLink:'Deliveroo Partner Hub — contact page',
+          deliverooNote:'This opens your email app with the dispute letter already filled in — just press send.',
+          mailSubject:'Payout statement dispute — November 2026',
           footDesc:'Aggregator Payout Reconciliation — built for Layali Kitchen',
           months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
           detail:{
@@ -459,7 +493,8 @@
             refund:function(f){ return 'A refund of AED ' + fmt2(f.amount) + ' was deducted from the restaurant for an order the customer cancelled before preparation began. No food was prepared and no cost was incurred, so this deduction should not fall on the restaurant.'; },
             duplicate:function(f){ return 'This fee of AED ' + fmt2(f.amount) + ' appears twice on the same day — it duplicates line ' + f.firstRef + '. One of the two charges is a duplicate.'; }
           },
-          letterHead:[
+          letterHead:{
+            talabat:[
             'To: Talabat UAE — Partner Support (Finance)',
             'From: Layali Kitchen, Dubai · Partner ID DXB-4471',
             'Subject: Dispute of November 2026 payout statement — AED {total}',
@@ -468,15 +503,36 @@
             '',
             'We have reconciled our November 2026 statement line by line against our agreed commission of 25%. We dispute the following {count} items, totalling AED {total}:',
             ''
-          ],
-          letterTail:[
+            ],
+            deliveroo:[
+            'To: Deliveroo UAE — Partner Support (restaurants@deliveroo.ae)',
+            'From: Layali Kitchen, Dubai · Partner ID DXB-4471',
+            'Subject: Dispute of November 2026 payout statement — AED {total}',
+            '',
+            'Dear Deliveroo Partner Team,',
+            '',
+            'We have reconciled our November 2026 statement line by line against our agreed commission of 25%. We dispute the following {count} items, totalling AED {total}:',
+            ''
+            ]
+          },
+          letterTail:{
+            talabat:[
             '',
             'We submit this dispute within the 14-working-day challenge window for the November 2026 statement, and we request a credit of AED {total} in the next payout cycle together with a corrected statement.',
             '',
             'Kind regards,',
             'Layali Kitchen — Accounts',
             'Dubai, 8 December 2026'
-          ],
+            ],
+            deliveroo:[
+            '',
+            'We submit this dispute promptly after receiving the November 2026 statement, and we request a credit of AED {total} in the next payout cycle together with a corrected statement.',
+            '',
+            'Kind regards,',
+            'Layali Kitchen — Accounts',
+            'Dubai, 8 December 2026'
+            ]
+          },
           letterItem:{
             base:function(i, f){ return i + '. ' + f.ref + ' (' + fmtDate(f.date) + ') — Commission on the pre-discount total. Charged AED ' + fmt2(f.charged) + ' on AED ' + fmt2(f.gross) + '; the correct commission is 25% of the post-discount AED ' + fmt2(f.net) + ' = AED ' + fmt2(f.expected) + '. Difference: AED ' + fmt2(f.amount) + '.'; },
             rate:function(i, f){ return i + '. ' + f.ref + ' (' + fmtDate(f.date) + ') — Commission charged at ' + f.effRate + '% instead of the agreed 25%. Charged AED ' + fmt2(f.charged) + '; correct: AED ' + fmt2(f.expected) + '. Difference: AED ' + fmt2(f.amount) + '.'; },
@@ -510,11 +566,19 @@
           rDisc:'فروقات مكتشفة', rDiscSub:'سطور تحتاج اعتراضا',
           rOver:'إجمالي المبالغ الزائدة', rOverSub:'أُخذت بالخطأ هذا الشهر',
           rCorrect:'المدفوع الصحيح', rCorrectSub:'ما كان يجب أن يُدفع',
-          windowNote:'استُلم الكشف في 4 ديسمبر 2026 · تتيح طلبات 14 يوم عمل للاعتراض على الكشف — هذا الاعتراض ما زال داخل المهلة.',
+          windowNote:{ talabat:'استُلم الكشف في 4 ديسمبر 2026 · تتيح طلبات 14 يوم عمل للاعتراض على الكشف — هذا الاعتراض ما زال داخل المهلة.', deliveroo:'استُلم الكشف في 4 ديسمبر 2026 · اعتراضات ديليفرو تُقدَّم بالبريد أو عبر مركز الشركاء — انظر ملف الاعتراض أدناه.' },
           findTitle:'الفروقات', findNote:'كل سطر مع السبب بلغة بسيطة',
-          packTitle:'ملف الاعتراض', packNote:'جاهز للإرسال إلى دعم شركاء طلبات',
-          copyBtn:'انسخ رسالة الاعتراض', copiedOk:'تم النسخ — جاهزة للصق في بريدك إلى طلبات.',
-          packExplain:'تسرد الرسالة كل سطر معترض عليه مع مبلغه، وتشير إلى مهلة الاعتراض البالغة 14 يوم عمل لكشف نوفمبر.',
+          packTitle:'ملف الاعتراض', packNote:{ talabat:'جاهز للإرسال إلى دعم شركاء طلبات', deliveroo:'جاهز للإرسال إلى دعم شركاء ديليفرو' },
+          copyBtn:'انسخ رسالة الاعتراض', copiedOk:{ talabat:'تم النسخ — جاهزة للصق في بريدك إلى طلبات.', deliveroo:'تم النسخ — جاهزة للصق في بريدك إلى ديليفرو.' },
+          packExplain:{ talabat:'تسرد الرسالة كل سطر معترض عليه مع مبلغه، وتشير إلى مهلة الاعتراض البالغة 14 يوم عمل لكشف نوفمبر.', deliveroo:'تسرد الرسالة كل سطر معترض عليه مع مبلغه، جاهزة للإرسال إلى ديليفرو بالبريد أو عبر مركز الشركاء.' },
+          platLabel:'منصة التوصيل', platTalabat:'طلبات', platDeliveroo:'ديليفرو',
+          sendTitle:'قدّم الاعتراض إلى المنصة',
+          talabatPortalBtn:'افتح بوابة شركاء طلبات',
+          talabatNote:'قدّم الاعتراض من مركز المساعدة في البوابة (قسم المالية)، أو أرسل الرسالة إلى مدير حسابك — طلبات لا تنشر بريدا ماليا مباشرا.',
+          deliverooMailBtn:'راسل ديليفرو — restaurants@deliveroo.ae',
+          deliverooHubLink:'مركز شركاء ديليفرو — صفحة التواصل',
+          deliverooNote:'يفتح هذا الزر تطبيق بريدك ورسالة الاعتراض جاهزة فيه — اضغط إرسال فقط.',
+          mailSubject:'Payout statement dispute — November 2026',
           footDesc:'نظام تدقيق كشوفات مدفوعات منصات التوصيل — بُني لمطبخ ليالي',
           months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
           detail:{
@@ -530,7 +594,8 @@
             refund:function(f){ return 'خُصم استرداد قدره ' + fmt2(f.amount) + ' درهم من المطعم عن طلب ألغاه الزبون قبل أن يبدأ التحضير. لم يُحضَّر أي طعام ولم تتحمل أي تكلفة، فلا يصح أن يقع هذا الخصم على المطعم.'; },
             duplicate:function(f){ return 'ظهرت هذه الرسوم وقدرها ' + fmt2(f.amount) + ' درهم مرتين في اليوم نفسه — فهي تكرار للسطر ' + f.firstRef + '. إحدى الرسومين مكررة.'; }
           },
-          letterHead:[
+          letterHead:{
+            talabat:[
             'إلى: طلبات الإمارات — دعم الشركاء (المالية)',
             'من: مطبخ ليالي، دبي · رقم الشريك DXB-4471',
             'الموضوع: اعتراض على كشف مدفوعات نوفمبر 2026 — {total} درهم',
@@ -539,15 +604,36 @@
             '',
             'راجعنا كشف نوفمبر 2026 سطرا سطرا مقابل عمولتنا المتفق عليها وهي 25%. ونعترض على البنود التالية وعددها {count}، ومجموعها {total} درهم:',
             ''
-          ],
-          letterTail:[
+            ],
+            deliveroo:[
+            'إلى: ديليفرو الإمارات — دعم الشركاء (restaurants@deliveroo.ae)',
+            'من: مطبخ ليالي، دبي · رقم الشريك DXB-4471',
+            'الموضوع: اعتراض على كشف مدفوعات نوفمبر 2026 — {total} درهم',
+            '',
+            'فريق ديليفرو المحترم،',
+            '',
+            'راجعنا كشف نوفمبر 2026 سطرا سطرا مقابل عمولتنا المتفق عليها وهي 25%. ونعترض على البنود التالية وعددها {count}، ومجموعها {total} درهم:',
+            ''
+            ]
+          },
+          letterTail:{
+            talabat:[
             '',
             'نقدم هذا الاعتراض ضمن مهلة الاعتراض البالغة 14 يوم عمل لكشف نوفمبر 2026، ونطلب إضافة مبلغ {total} درهم إلى دورة الدفع التالية مع كشف مصحح.',
             '',
             'مع الشكر،',
             'مطبخ ليالي — الحسابات',
             'دبي، 8 ديسمبر 2026'
-          ],
+            ],
+            deliveroo:[
+            '',
+            'نقدم هذا الاعتراض فور استلام كشف نوفمبر 2026، ونطلب إضافة مبلغ {total} درهم إلى دورة الدفع التالية مع كشف مصحح.',
+            '',
+            'مع الشكر،',
+            'مطبخ ليالي — الحسابات',
+            'دبي، 8 ديسمبر 2026'
+            ]
+          },
           letterItem:{
             base:function(i, f){ return i + '. ' + f.ref + ' (' + fmtDate(f.date) + ') — عمولة على الإجمالي قبل الخصم. حُسب ' + fmt2(f.charged) + ' درهم على ' + fmt2(f.gross) + ' درهم؛ والعمولة الصحيحة هي 25% من القيمة بعد الخصم ' + fmt2(f.net) + ' درهم = ' + fmt2(f.expected) + ' درهم. الفرق: ' + fmt2(f.amount) + ' درهم.'; },
             rate:function(i, f){ return i + '. ' + f.ref + ' (' + fmtDate(f.date) + ') — عمولة بنسبة ' + f.effRate + '% بدل 25% المتفق عليها. حُسب ' + fmt2(f.charged) + ' درهم؛ والصحيح ' + fmt2(f.expected) + ' درهم. الفرق: ' + fmt2(f.amount) + ' درهم.'; },
@@ -608,9 +694,9 @@
       function buildLetter(){
         var t = I18N[lang];
         var total = round2(findings.reduce(function(s,f){ return s + f.amount; }, 0));
-        var lines = t.letterHead.map(function(l){ return l.replace('{total}', fmt2(total)).replace('{count}', findings.length); });
+        var lines = t.letterHead[platform].map(function(l){ return l.replace('{total}', fmt2(total)).replace('{count}', findings.length); });
         findings.forEach(function(f, i){ lines.push(t.letterItem[f.kind](i + 1, f)); });
-        t.letterTail.forEach(function(l){ lines.push(l.replace('{total}', fmt2(total))); });
+        t.letterTail[platform].forEach(function(l){ lines.push(l.replace('{total}', fmt2(total))); });
         return lines.join('\n');
       }
 
@@ -637,6 +723,7 @@
           list.appendChild(div);
         });
         document.getElementById('letterBox').textContent = buildLetter();
+        renderSendBlock();
       }
 
       var runTimer = null;
@@ -721,6 +808,49 @@
         reader.readAsText(file);
       });
 
+      function renderPlatformTexts(){
+        var t = I18N[lang];
+        document.getElementById('packNote').textContent = t.packNote[platform];
+        document.getElementById('windowNote').textContent = t.windowNote[platform];
+        document.getElementById('copiedOk').textContent = t.copiedOk[platform];
+        document.getElementById('packExplain').textContent = t.packExplain[platform];
+        var bt = document.getElementById('platTalabat'), bd = document.getElementById('platDeliveroo');
+        bt.textContent = t.platTalabat; bd.textContent = t.platDeliveroo;
+        bt.className = 'plat-btn' + (platform === 'talabat' ? ' active' : '');
+        bd.className = 'plat-btn' + (platform === 'deliveroo' ? ' active' : '');
+      }
+
+      function renderSendBlock(){
+        var t = I18N[lang];
+        var box = document.getElementById('sendBlock');
+        var html = '<div class="send-title">' + esc(t.sendTitle) + '</div><div class="send-actions">';
+        if (platform === 'talabat'){
+          html += '<a class="send-btn" href="https://partner-app.talabat.com" target="_blank" rel="noopener">' + esc(t.talabatPortalBtn) + '</a></div>';
+          html += '<div class="send-note">' + esc(t.talabatNote) + '</div>';
+        } else {
+          var letter = document.getElementById('letterBox').textContent;
+          var href = 'mailto:restaurants@deliveroo.ae?subject=' + encodeURIComponent(t.mailSubject) + '&body=' + encodeURIComponent(letter);
+          html += '<a class="send-btn" href="' + href + '">' + esc(t.deliverooMailBtn) + '</a>';
+          html += '<a class="send-link" href="https://merchants.deliveroo.com/en-AE/contact" target="_blank" rel="noopener">' + esc(t.deliverooHubLink) + '</a></div>';
+          html += '<div class="send-note">' + esc(t.deliverooNote) + '</div>';
+        }
+        box.innerHTML = html;
+      }
+
+      function setPlatform(p){
+        if (platform === p){ renderPlatformTexts(); return; }
+        platform = p;
+        document.getElementById('copiedOk').className = 'copied-ok';
+        renderPlatformTexts();
+        if (ran){
+          document.getElementById('letterBox').textContent = buildLetter();
+          renderSendBlock();
+        }
+      }
+
+      document.getElementById('platTalabat').addEventListener('click', function(){ setPlatform('talabat'); });
+      document.getElementById('platDeliveroo').addEventListener('click', function(){ setPlatform('deliveroo'); });
+
       function applyLang(){
         var t = I18N[lang];
         document.documentElement.lang = lang;
@@ -741,6 +871,8 @@
         if (!runTimer) btn.textContent = ran ? t.runAgain : t.runBtn;
         renderSummary(); renderStatement();
         if (ran) renderResults();
+        renderPlatformTexts();
+        if (ran) renderSendBlock();
         var pb = document.getElementById('parseBox');
         if (pb.className.indexOf('show') >= 0) document.getElementById('parseNote').textContent = t.parseNote;
       }
