@@ -54,8 +54,13 @@
         padding-right:max(18px,env(safe-area-inset-right,0px))}
 
       /* ── Top bar ─────────────────────────── */
-      .topbar{background:linear-gradient(155deg,var(--midnight-2),var(--midnight) 72%);overflow:hidden}
-      .topbar-in{display:flex;align-items:center;gap:10px;padding:12px 2px;flex-wrap:wrap}
+      .topbar{position:relative;background:linear-gradient(155deg,var(--midnight-2),var(--midnight) 72%);overflow:hidden;
+        border-bottom:1px solid rgba(201,169,97,.55)}
+      /* Subtle flowing wave lines along the band's lower edge (owner's reference, 2026-12-30):
+         decorative only, behind the band content, pointer-events off. */
+      .topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52px;pointer-events:none;
+        background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M-20 62 C300 44 560 66 860 54 S1240 38 1460 60' fill='none' stroke='%232FA873' stroke-opacity='.18' stroke-width='1.6'/%3E%3Cpath d='M-20 46 C200 22 380 58 640 40 S1080 14 1460 38' fill='none' stroke='%238FE3C0' stroke-opacity='.16' stroke-width='1.4'/%3E%3Cpath d='M-20 56 C260 34 460 64 760 48 S1200 26 1460 52' fill='none' stroke='%2334C98E' stroke-opacity='.12' stroke-width='1.2'/%3E%3Cpath d='M-20 34 C180 12 420 44 700 28 S1150 6 1460 26' fill='none' stroke='%23D9F5E7' stroke-opacity='.09' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat bottom center/100% 100%}
+      .topbar-in{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:10px 2px;flex-wrap:wrap}
       .brandmark{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto;
         padding-inline-start:2px}
       .brand-sq{width:36px;height:36px;flex:0 0 36px;background:linear-gradient(150deg,#12805A,var(--emerald-deep));color:var(--ivory);
