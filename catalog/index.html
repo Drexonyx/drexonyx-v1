@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DREXONYX — Catalog | Systems, Services &amp; Prices</title>
+<meta name="description" content="The DREXONYX catalog: six live business systems and two statement reconciliation services, with prices and live demos." />
+<meta name="theme-color" content="#010b26" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@600;700&family=Marcellus&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ivory:#f7f2e7; --ivory2:#efe7d6; --card:#fffdf8;
+  --navy:#010b26; --navy2:#0a2148; --ink:#1c2733;
+  --gold:#c6a15b; --gold-dark:#7f4c04; --line:rgba(198,161,91,.45);
+  --emerald:#0B7A4E; --amber:#9A6B12;
+  --muted:#5c6570;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;line-height:1.6}
+html[lang="ar"] body{font-family:"Cairo",system-ui,sans-serif}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+a{color:inherit}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(1,11,38,.97);color:#f7edd9;border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:40px;height:40px;display:block}
+.brand .word{font-family:"Marcellus",serif;font-size:24px;letter-spacing:.22em;color:#f7edd9}
+.brand .word b{color:var(--gold);font-weight:400}
+.lang-btn{background:transparent;border:1px solid var(--line);color:#f7edd9;border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px}
+.lang-btn:hover{border-color:var(--gold)}
+/* hero */
+.hero{background:radial-gradient(900px 520px at 85% 0%,rgba(220,185,111,.28),transparent 60%),linear-gradient(140deg,#0a2148 0%,#020f30 55%,#00061a 100%);color:#f7edd9;padding:56px 0 64px;text-align:center}
+.hero .eyebrow{color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+html[lang="ar"] .hero .eyebrow{letter-spacing:0}
+.hero h1{font-family:"El Messiri","Marcellus",serif;font-size:clamp(34px,6vw,54px);line-height:1.2;margin:14px auto 12px;max-width:820px}
+.hero p{max-width:680px;margin:0 auto;color:rgba(247,237,217,.85);font-size:17px}
+.film{max-width:880px;margin:34px auto 0;border-radius:10px;overflow:hidden;outline:1px solid rgba(198,161,91,.5);outline-offset:5px;box-shadow:0 30px 70px rgba(0,0,0,.45);background:#000}
+.film video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+/* sections */
+section.block{padding:64px 0 8px}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 36px}
+.sec-head h2{font-family:"El Messiri",serif;font-size:clamp(28px,4.4vw,40px);color:var(--navy2);line-height:1.25}
+.sec-head p{color:var(--muted);margin-top:10px;font-size:16.5px}
+.rule{width:120px;height:2px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 14px 34px rgba(10,26,52,.08)}
+.card .no{font-family:"Marcellus",serif;color:var(--gold-dark);font-size:14px;letter-spacing:.18em}
+.card h3{font-family:"El Messiri",serif;font-size:22px;color:var(--navy2);line-height:1.35}
+.card p.outcome{color:#3d4753;font-size:15.5px;flex:0 0 auto}
+.card .price{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-weight:800;color:var(--navy2);font-size:16.5px}
+.card .price small{display:block;font-weight:600;color:var(--muted);font-size:12.5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:11px 14px;border-radius:4px;border:1px solid var(--gold-dark);color:var(--gold-dark);background:transparent;transition:.25s;white-space:nowrap}
+.btn:hover{background:var(--navy);border-color:var(--navy);color:#f7edd9}
+.btn.wa{background:var(--navy);border-color:var(--navy);color:#f7edd9}
+.btn.wa:hover{background:#0a2148}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.svc-card{border-radius:8px;padding:28px 26px 24px;color:#f3efe4;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 44px rgba(10,26,52,.18)}
+.svc-card.emerald{background:linear-gradient(150deg,#06231a 0%,#04301f 55%,#02170f 100%);border:1px solid rgba(11,122,78,.65)}
+.svc-card.amber{background:linear-gradient(150deg,#2a1e05 0%,#3a2a08 55%,#1c1403 100%);border:1px solid rgba(154,107,18,.7)}
+.svc-card .no{font-family:"Marcellus",serif;font-size:14px;letter-spacing:.18em}
+.svc-card.emerald .no{color:#4cc38a}.svc-card.amber .no{color:#e3b959}
+.svc-card h3{font-family:"El Messiri",serif;font-size:23px;line-height:1.35;color:#fff}
+.svc-card p.outcome{color:rgba(243,239,228,.85);font-size:15.5px}
+.svc-card .price{margin-top:auto;padding-top:12px;border-top:1px dashed rgba(255,255,255,.25);font-weight:800;font-size:16.5px;color:#fff}
+.svc-card .btn{border-color:rgba(255,255,255,.55);color:#fff}
+.svc-card .btn:hover{background:#f7edd9;color:var(--navy);border-color:#f7edd9}
+.svc-card .btn.wa{background:#f7edd9;border-color:#f7edd9;color:var(--navy)}
+.svc-card .btn.wa:hover{background:#fff}
+/* founder */
+.founder{padding:72px 0 30px;text-align:center}
+.founder img{width:min(340px,80vw);height:auto;border-radius:6px;box-shadow:0 24px 60px rgba(10,26,52,.25);outline:1px solid var(--line);outline-offset:5px}
+.founder blockquote{max-width:640px;margin:26px auto 0;font-family:"El Messiri",serif;font-size:20px;line-height:1.7;color:var(--navy2)}
+.founder .sign{margin-top:12px;color:var(--gold-dark);font-weight:800}
+footer{margin-top:56px;background:var(--navy);color:rgba(247,237,217,.85);padding:28px 0;text-align:center;font-size:14.5px}
+footer .brandline{font-family:"Marcellus",serif;letter-spacing:.22em;color:#f7edd9;font-size:17px}
+footer a{color:var(--gold);text-decoration:none}
+@media (max-width:560px){.actions{flex-direction:column}.btn{width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="https://drexonyx.com/">
+      <img src="/assets/drexonyx-dx-badge.svg" alt="DREXONYX" width="40" height="40" />
+      <span class="word">DREX<b>ONYX</b></span>
+    </a>
+    <button type="button" class="lang-btn" id="langBtn" aria-label="Language">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z" stroke="currentColor" stroke-width="1.7"/></svg>
+      <span id="langLabel">العربية</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="heroEyebrow">Enterprise Systems · Company Setup &amp; Equipping · Dubai</div>
+    <h1 data-i18n="heroTitle">We build the systems companies run on.</h1>
+    <p data-i18n="heroLead">Watch the film, then browse the full catalog: six live systems and two reconciliation services — every one with a working demo and a clear price.</p>
+    <div class="film">
+      <video id="heroFilm" src="/catalog-film.mp4" poster="/assets/catalog-poster.jpg" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="block" id="systems">
+    <div class="sec-head">
+      <h2 data-i18n="sysHead">The Six Systems</h2>
+      <p data-i18n="sysLead">Live systems with full demos — open any one and try it yourself, exactly as your customer will see it. Prices are a one-time setup plus a monthly fee, in AED.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="grid" id="sysGrid"></div>
+  </section>
+
+  <section class="block" id="services">
+    <div class="sec-head">
+      <h2 data-i18n="svcHead">Statement Reconciliation Services</h2>
+      <p data-i18n="svcLead">Done-for-you audits of the statements your platforms send you. Send us the statement file — we find the money that never reached you and prepare the dispute. No portal logins, ever.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="svc" id="svcGrid"></div>
+  </section>
+
+  <section class="founder">
+    <img src="/assets/founder-poster.jpg" data-i18n-alt="founderAlt" alt="Founder of DREXONYX" width="1600" height="1600" loading="lazy" />
+    <blockquote data-i18n="founderQuote">I built DREXONYX so companies run on systems, not on chaos. Everything on this page is work I stand behind personally.</blockquote>
+    <div class="sign" data-i18n="founderSign">— Founder, DREXONYX</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brandline">DREXONYX</div>
+    <p style="margin-top:8px"><span data-i18n="footLine">Enterprise systems and company setup &amp; equipping — Dubai, United Arab Emirates.</span><br />
+    <a href="https://drexonyx.com/">drexonyx.com</a> · <a href="mailto:Info@drexonyx.com">Info@drexonyx.com</a></p>
+  </div>
+</footer>
+
+<script>
+var OFFERS = [
+  { n:1, kind:"sys", demo:"/demo/whatsapp-ordering/",
+    name:{en:"WhatsApp Ordering", ar:"نظام الطلب عبر واتساب"},
+    outcome:{en:"Your menu, cart and checkout in one link — with the QR table menu built in. Every order lands complete on your WhatsApp. No app, no commission.",
+             ar:"منيوك وسلة الطلب وإتمام الشراء في رابط واحد — ومنيو QR للطاولات مدمج فيه. كل طلب يصلك كاملًا على واتسابك. دون تطبيق ودون عمولة."},
+    price:{en:"AED 149 setup + AED 129/month", ar:"149 درهم إعداد + 129 درهم شهريًا"} },
+  { n:2, kind:"sys", demo:"/demo/barber-booking/",
+    name:{en:"Salon & Barber Booking", ar:"حجوزات صالون وحلاقة"},
+    outcome:{en:"Your client picks the service, the barber and the available time in one link — the booking arrives confirmed on WhatsApp. No calls, no double bookings.",
+             ar:"عميلك يختار الخدمة والحلاق والوقت المتاح في رابط واحد — ويصلك الحجز مؤكدًا على واتساب. دون مكالمات ودون تعارض مواعيد."},
+    price:{en:"AED 149 setup + AED 99/month", ar:"149 درهم إعداد + 99 درهم شهريًا"} },
+  { n:3, kind:"sys", demo:"/demo/business-website/",
+    name:{en:"Simple Business Website", ar:"موقع أعمال بسيط ومتكامل"},
+    outcome:{en:"Your complete company website — sections, services and a consultation booking that actually works inside it, with a landing page and bio link included.",
+             ar:"موقع شركتك كاملًا — أقسام وخدمات وحجز استشارة يعمل فعليًا داخل الموقع، مع صفحة هبوط ورابط بايو ضمن الباقة."},
+    price:{en:"AED 299 setup + AED 99/month", ar:"299 درهم إعداد + 99 درهم شهريًا"} },
+  { n:4, kind:"sys", demo:"/demo/invoice-collection/",
+    name:{en:"Invoice Follow-Up & Collection", ar:"متابعة وتحصيل الفواتير"},
+    outcome:{en:"Every outstanding invoice you issued is recorded, tracked and chased with stepped WhatsApp reminders until it is collected. It follows up invoices — it does not issue them.",
+             ar:"كل فاتورة قائمة أصدرتها تُسجَّل وتُتابَع وتُطالَب بتذكيرات واتساب متدرجة حتى تُحصَّل. النظام يتابع الفواتير — ولا يصدرها."},
+    price:{en:"No setup fee + AED 149/month", ar:"بدون رسوم إعداد + 149 درهم شهريًا"} },
+  { n:5, kind:"sys", demo:"/demo/clinic-appointments/",
+    name:{en:"Clinic Appointments & No-Show Reminders", ar:"مواعيد العيادات وتذكير عدم الحضور"},
+    outcome:{en:"Appointment booking in one link, with WhatsApp reminders 24 hours and 2 hours before each visit and one-tap confirm or reschedule.",
+             ar:"حجز مواعيد عيادتك في رابط واحد، مع تذكيرات واتساب قبل الموعد بـ24 ساعة وساعتين، وتأكيد أو إعادة جدولة بضغطة واحدة."},
+    price:{en:"AED 499 setup + AED 199/month", ar:"499 درهم إعداد + 199 درهم شهريًا"} },
+  { n:6, kind:"sys", demo:"/demo/bedspace/",
+    name:{en:"Shared Housing & Staff Accommodation Management", ar:"إدارة السكن المشترك وسكن الموظفين"},
+    outcome:{en:"A resident, room and bed register, rent tracking, numbered payment invoices, WhatsApp due reminders and an expenses dashboard — your whole accommodation in one phone system.",
+             ar:"سجل سكان وغرف وأسرّة، ومتابعة إيجارات، وفواتير دفع مرقمة، وتذكيرات استحقاق على واتساب، ولوحة مصروفات — كل سكنك في نظام واحد على الجوال."},
+    price:{en:"AED 120 setup + AED 50/month", ar:"120 درهم إعداد + 50 درهم شهريًا"} },
+  { n:7, kind:"svc emerald", demo:"/demo/aggregator-reconciliation/",
+    name:{en:"Aggregator Payout Reconciliation", ar:"مطابقة كشوفات طلبات وديليفرو"},
+    outcome:{en:"We audit your Talabat and Deliveroo payout statements line by line, flag every missing amount, and prepare the dispute pack for you.",
+             ar:"ندقق كشوفات مدفوعات طلبات وديليفرو سطرًا بسطر، نرصد كل مبلغ ناقص، ونجهز لك ملف الاعتراض كاملًا."},
+    price:{en:"First check free — then AED 99 per check + 10% of amounts recovered",
+           ar:"أول فحص مجانًا — ثم 99 درهمًا لكل فحص + 10% من المبالغ المستردة"} },
+  { n:8, kind:"svc amber", demo:"/demo/marketplace-reconciliation/",
+    name:{en:"Marketplace Seller Reconciliation", ar:"مطابقة كشوفات نون وأمازون"},
+    outcome:{en:"We audit your noon and Amazon.ae seller statements and recover the reimbursements and fees that were wrongly kept from you.",
+             ar:"ندقق كشوفات بيع نون وأمازون ونسترجع لك التعويضات والرسوم التي احتُجزت منك بغير حق."},
+    price:{en:"First check free — then AED 99 per check + 15% of amounts recovered",
+           ar:"أول فحص مجانًا — ثم 99 درهمًا لكل فحص + 15% من المبالغ المستردة"} }
+];
+var STR = {
+  en:{ heroEyebrow:"Enterprise Systems · Company Setup & Equipping · Dubai",
+       heroTitle:"We build the systems companies run on.",
+       heroLead:"Watch the film, then browse the full catalog: six live systems and two reconciliation services — every one with a working demo and a clear price.",
+       sysHead:"The Six Systems",
+       sysLead:"Live systems with full demos — open any one and try it yourself, exactly as your customer will see it. Prices are a one-time setup plus a monthly fee, in AED.",
+       svcHead:"Statement Reconciliation Services",
+       svcLead:"Done-for-you audits of the statements your platforms send you. Send us the statement file — we find the money that never reached you and prepare the dispute. No portal logins, ever.",
+       demoBtn:"Open the live demo", waBtn:"Order on WhatsApp",
+       waPre:"Hello DREXONYX, I would like to order: ",
+       founderQuote:"I built DREXONYX so companies run on systems, not on chaos. Everything on this page is work I stand behind personally.",
+       founderSign:"— Founder, DREXONYX", founderAlt:"Founder of DREXONYX",
+       footLine:"Enterprise systems and company setup & equipping — Dubai, United Arab Emirates.",
+       docTitle:"DREXONYX — Catalog | Systems, Services & Prices", langLabel:"العربية" },
+  ar:{ heroEyebrow:"أنظمة مؤسسات · تجهيز شركات · دبي",
+       heroTitle:"نبني الأنظمة التي تُدار بها الشركات.",
+       heroLead:"شاهد الفيلم، ثم تصفح الكتالوج الكامل: ستة أنظمة حية وخدمتا مطابقة كشوفات — لكل منها ديمو يعمل وسعر واضح.",
+       sysHead:"الأنظمة الستة",
+       sysLead:"أنظمة حية بديمو كامل — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك. الأسعار رسوم إعداد لمرة واحدة ورسوم شهرية، بالدرهم.",
+       svcHead:"خدمات مطابقة الكشوفات",
+       svcLead:"تدقيق جاهز لكشوفات المنصات التي تصلك. أرسل لنا ملف الكشف — نجد المال الذي لم يصلك ونجهز الاعتراض. دون دخول إلى أي بوابة، أبدًا.",
+       demoBtn:"افتح الديمو الحي", waBtn:"اطلب على واتساب",
+       waPre:"مرحبًا DREXONYX، أريد طلب: ",
+       founderQuote:"بنيت DREXONYX لتعمل الشركات بأنظمة، لا بفوضى. كل ما في هذه الصفحة عمل أقف خلفه شخصيًا.",
+       founderSign:"— مؤسس DREXONYX", founderAlt:"مؤسس DREXONYX",
+       footLine:"أنظمة مؤسسات وتأسيس وتجهيز شركات — دبي، الإمارات العربية المتحدة.",
+       docTitle:"DREXONYX — الكتالوج | الأنظمة والخدمات والأسعار", langLabel:"English" }
+};
+var lang = "en";
+function waLink(o, l){ return "https://wa.me/971521770988?text=" + encodeURIComponent(STR[l].waPre + o.name[l] + "."); }
+function render(){
+  var s = STR[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === "ar" ? "rtl" : "ltr");
+  document.title = s.docTitle;
+  document.getElementById("langLabel").textContent = s.langLabel;
+  var els = document.querySelectorAll("[data-i18n]");
+  for (var i = 0; i < els.length; i++){ var k = els[i].getAttribute("data-i18n"); if (s[k]) els[i].textContent = s[k]; }
+  var alts = document.querySelectorAll("[data-i18n-alt]");
+  for (var j = 0; j < alts.length; j++){ var ak = alts[j].getAttribute("data-i18n-alt"); if (s[ak]) alts[j].setAttribute("alt", s[ak]); }
+  var sys = "", svc = "";
+  OFFERS.forEach(function(o){
+    var card = '<article class="' + (o.kind === "sys" ? "card" : "svc-card " + o.kind.split(" ")[1]) + '">' +
+      '<span class="no">' + (lang === "ar" ? "عرض " : "OFFER ") + o.n + '</span>' +
+      '<h3>' + o.name[lang] + '</h3>' +
+      '<p class="outcome">' + o.outcome[lang] + '</p>' +
+      '<div class="price">' + o.price[lang] + '</div>' +
+      '<div class="actions">' +
+        '<a class="btn" href="' + o.demo + '">' + s.demoBtn + '</a>' +
+        '<a class="btn wa" href="' + waLink(o, lang) + '">' + s.waBtn + '</a>' +
+      '</div></article>';
+    if (o.kind === "sys") sys += card; else svc += card;
+  });
+  document.getElementById("sysGrid").innerHTML = sys;
+  document.getElementById("svcGrid").innerHTML = svc;
+}
+document.getElementById("langBtn").addEventListener("click", function(){
+  lang = (lang === "en" ? "ar" : "en");
+  try{ localStorage.setItem("drexonyx-lang-v2", lang); }catch(e){}
+  render();
+});
+try{
+  var q = new URLSearchParams(location.search).get("lang");
+  var saved = localStorage.getItem("drexonyx-lang-v2");
+  if (q === "ar" || q === "en") lang = q;
+  else if (saved === "ar" || saved === "en") lang = saved;
+}catch(e){}
+render();
+</script>
+</body>
+</html>

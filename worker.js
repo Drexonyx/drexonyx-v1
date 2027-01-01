@@ -4,7 +4,9 @@ const DEMOS = {
   '/demo/barber-booking/': 'demo/barber-booking/index.html',
   '/demo/business-website/': 'demo/business-website/index.html',
   '/demo/invoice-collection/': 'demo/invoice-collection/index.html',
-  '/demo/clinic-appointments/': 'demo/clinic-appointments/index.html'
+  '/demo/clinic-appointments/': 'demo/clinic-appointments/index.html',
+  '/demo/aggregator-reconciliation/': 'demo/aggregator-reconciliation/index.html',
+  '/demo/marketplace-reconciliation/': 'demo/marketplace-reconciliation/index.html'
 };
 
 // Client demos. Lymme and Savoury are unlisted — never linked from
@@ -152,7 +154,7 @@ async function homeHtml() {
   //       & no-show reminders (13). Display numbers run 1-5.
   //     - Removed products' demo routes are DELETED from DEMOS and
   //       demoUrl (owner 2026-12-25: he never sent the links to
-  //       anyone; delete them outright). No prices anywhere.
+  //       anyone; delete them outright). Prices stayed unpublished until the owner's 2027-01-01 decision (see the prices block at the end of homeHtml).
   html = html.replace('pfLead:"ثلاثة أنظمة حيّة بديمو كامل: منيو QR للطاولات، والطلب عبر واتساب، وحجوزات الصالون والحلاقة — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."',
     'pfLead:"خمسة أنظمة حيّة بديمو كامل: الطلب عبر واتساب — ومنيو QR للطاولات مدمج فيه — وحجوزات الصالون والحلاقة، وموقع أعمال بسيط، ومتابعة الفواتير وتحصيلها، ومواعيد العيادات وتذكير عدم الحضور — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."');
   html = html.replace('pfLead:"Three live systems with full demos: the QR table menu, WhatsApp ordering, and salon & barber booking — open any system and try it yourself, exactly as your customer will see it."',
@@ -184,6 +186,7 @@ async function homeHtml() {
             <h3 data-i18n="prHsT">نظام إدارة السكن المشترك وسكن الموظفين</h3>
             <p data-i18n="prHsD">نظام إدارة سكن متكامل لمشغّلي السكن المرخّص والشركات التي تسكّن موظفيها: سجلّ سكان وغرف وأسرّة، ومتابعة إيجارات، وفواتير دفع مرقّمة، وتذكيرات استحقاق على واتساب، ولوحة مصروفات وصافي دخل — كل سكنك في نظام واحد يعمل على الجوال.</p>
             <ul><li data-i18n="prHsF1">سجلّ سكان وغرف وأسرّة مع حالة كل سرير</li><li data-i18n="prHsF2">فواتير دفع مرقّمة وتذكيرات واتساب عند الاستحقاق</li><li data-i18n="prHsF3">لوحة مصروفات وصافي دخل لكل غرفة وسكن</li></ul>
+            <p class="pf-price" data-i18n="prHsPrice">120 درهم إعداد + 50 درهم شهريًا</p>
             <span class="pf-actions">
               <button type="button" class="open" data-demo-open="drexonyx-shared-housing-staff-accommodation-demo" data-demo-title="Shared Housing &amp; Staff Accommodation Management" data-demo-title-ar="نظام إدارة السكن المشترك وسكن الموظفين" data-demo-title-en="Shared Housing &amp; Staff Accommodation Management"><span data-i18n="demoTry">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B3%D9%83%D9%86%20%D8%A7%D9%84%D9%85%D8%B4%D8%AA%D8%B1%D9%83%20%D9%88%D8%B3%D9%83%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A."><span data-i18n="pfAskCtaH">اطلب نظام إدارة السكن على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -238,6 +241,7 @@ async function homeHtml() {
             <h3 data-i18n="prWebT">موقع أعمال بسيط ومتكامل</h3>
             <p data-i18n="prWebD">موقع شركتك كاملًا كما سيراه عميلك: أقسام وخدمات وحجز استشارة يعمل فعليًا داخل الموقع — وتأتي معه صفحة هبوط ورابط بايو ضمن الباقة دون تكلفة إضافية.</p>
             <ul><li data-i18n="prWebF1">حجز استشارة يعمل داخل الموقع نفسه</li><li data-i18n="prWebF2">صفحة هبوط ورابط بايو مدمجة في الباقة</li><li data-i18n="prWebF3">عربي / إنجليزي كاملان بخط عربي فاخر</li></ul>
+            <p class="pf-price" data-i18n="prWebPrice">299 درهم إعداد + 99 درهم شهريًا</p>
             <span class="pf-actions">
               <button type="button" class="open" data-demo-open="drexonyx-simple-business-website-demo" data-demo-title="Simple Business Website" data-demo-title-ar="موقع أعمال بسيط ومتكامل" data-demo-title-en="Simple Business Website"><span data-i18n="demoTry">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A8%D8%B3%D9%8A%D8%B7%D9%8B%D8%A7%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A."><span data-i18n="pfAskCtaW">اطلب موقع عملك على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -254,6 +258,7 @@ async function homeHtml() {
             <h3 data-i18n="prInvT">نظام متابعة وتحصيل الفواتير</h3>
             <p data-i18n="prInvD">نظام يتابع فواتيرك التي أصدرتها بنفسك ويرتّب تحصيلها: يسجّل كل فاتورة قائمة، ويوضح مين دفع ومين تأخّر، ويرسل تذكيرات واتساب متدرّجة مع روابط دفع حتى تُحصَّل — يسجّل الفواتير ويتابعها، ولا يصدرها.</p>
             <ul><li data-i18n="prInvF1">تذكيرات واتساب متدرجة: لطيفة ثم حازمة ثم أخيرة</li><li data-i18n="prInvF2">لوحة أعمار ديون ومتابعة لكل فاتورة</li><li data-i18n="prInvF3">تسجيل فواتيرك القائمة ومتابعتها حتى التحصيل الكامل</li></ul>
+            <p class="pf-price" data-i18n="prInvPrice">بدون رسوم إعداد + 149 درهم شهريًا</p>
             <span class="pf-actions">
               <button type="button" class="open" data-demo-open="drexonyx-invoice-collection-e-invoicing-readiness-demo" data-demo-title="Invoice Follow-Up &amp; Collection System" data-demo-title-ar="نظام متابعة وتحصيل الفواتير" data-demo-title-en="Invoice Follow-Up &amp; Collection System"><span data-i18n="demoTry">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9%20%D9%88%D8%AA%D8%AD%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A."><span data-i18n="pfAskCtaI">اطلب نظام الفواتير على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -270,6 +275,7 @@ async function homeHtml() {
             <h3 data-i18n="prCliT">مواعيد العيادات وتذكير عدم الحضور</h3>
             <p data-i18n="prCliD">حجز مواعيد عيادتك في رابط واحد، مع تذكيرات واتساب قبل الموعد بأربع وعشرين ساعة وساعتين، وتأكيد أو إعادة جدولة بضغطة واحدة — مواعيد وتذكيرات فقط، وليس نظام ملفات طبية.</p>
             <ul><li data-i18n="prCliF1">تذكير واتساب قبل الموعد بـ ٢٤ ساعة وساعتين</li><li data-i18n="prCliF2">تأكيد أو إعادة جدولة من داخل الرسالة</li><li data-i18n="prCliF3">سجل مواعيد يومي لكل طبيب في العيادة</li></ul>
+            <p class="pf-price" data-i18n="prCliPrice">499 درهم إعداد + 199 درهم شهريًا</p>
             <span class="pf-actions">
               <button type="button" class="open" data-demo-open="drexonyx-clinic-appointments-no-show-reminders-demo" data-demo-title="Clinic Appointments &amp; No-Show Reminders" data-demo-title-ar="مواعيد العيادات وتذكير عدم الحضور" data-demo-title-en="Clinic Appointments &amp; No-Show Reminders"><span data-i18n="demoTry">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D9%88%D8%AA%D8%B0%D9%83%D9%8A%D8%B1%D8%A7%D8%AA%20%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%8A."><span data-i18n="pfAskCtaC">اطلب نظام مواعيد عيادتك على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -282,7 +288,7 @@ async function homeHtml() {
   //     & staff-accommodation management system joins the public
   //     portfolio as card 6, reframed for licensed accommodation
   //     operators and companies housing staff — never a bed-rental
-  //     micro tool, and no prices anywhere. Counts move five -> six.
+  //     micro tool. Counts move five -> six.
   html = html.replace('pfLead:"Five live systems with full demos: WhatsApp ordering — with the QR table menu built in — salon and barber booking, a simple business website, invoice follow-up and collection, and clinic appointments with no-show reminders — open any system and try it yourself, exactly as your customer will see it."',
     'pfLead:"Six live systems with full demos: WhatsApp ordering — with the QR table menu built in — salon and barber booking, a simple business website, invoice follow-up and collection, clinic appointments with no-show reminders, and shared housing & staff accommodation management — open any system and try it yourself, exactly as your customer will see it."');
   html = html.replace('pfLead:"خمسة أنظمة حيّة بديمو كامل: الطلب عبر واتساب — ومنيو QR للطاولات مدمج فيه — وحجوزات الصالون والحلاقة، وموقع أعمال بسيط، ومتابعة الفواتير وتحصيلها، ومواعيد العيادات وتذكير عدم الحضور — افتح أي نظام وجرّبه بنفسك كما سيراه عميلك."',
@@ -412,6 +418,70 @@ async function homeHtml() {
   var n=0;var t=setInterval(function(){n++;if(!v.paused||n>15){clearInterval(t);return;}mutedPlay();},1000);})();</script>`;
   html = html.replace('</body>', nudge + '</body>');
 
+  // 7) PRICES + RECONCILIATION SERVICES (owner decision 2027-01-01):
+  //    the eight approved offers are published with prices. Six systems
+  //    carry setup + monthly on their portfolio cards; the two statement
+  //    reconciliation services get their own section after the portfolio
+  //    (aggregator = Emerald, marketplace = Amber Sand, matching their
+  //    demos), priced in their own format: first check free, then
+  //    AED 99 per check + a percentage of amounts recovered.
+  html = html.replace('pfHsAlt:"مبنى سكني حديث بشرفات زجاجية"',
+    'pr2Price:"149 درهم إعداد + 129 درهم شهريًا",pr3Price:"149 درهم إعداد + 99 درهم شهريًا",prWebPrice:"299 درهم إعداد + 99 درهم شهريًا",prInvPrice:"بدون رسوم إعداد + 149 درهم شهريًا",prCliPrice:"499 درهم إعداد + 199 درهم شهريًا",prHsPrice:"120 درهم إعداد + 50 درهم شهريًا",svcHead:"خدمات مطابقة الكشوفات",svcLead:"تدقيق جاهز لكشوفات المنصات التي تصلك: أرسل لنا ملف الكشف — نجد المال الذي لم يصلك ونجهز الاعتراض. دون دخول إلى أي بوابة، أبدًا.",svcAggT:"مطابقة كشوفات طلبات وديليفرو",svcAggD:"ندقق كشوفات مدفوعات طلبات وديليفرو سطرًا بسطر، نرصد كل مبلغ ناقص، ونجهز لك ملف الاعتراض كاملًا.",svcAggPrice:"أول فحص مجانًا — ثم 99 درهمًا لكل فحص + 10% من المبالغ المستردة",svcMktT:"مطابقة كشوفات نون وأمازون",svcMktD:"ندقق كشوفات بيع نون وأمازون ونسترجع لك التعويضات والرسوم التي احتُجزت منك بغير حق.",svcMktPrice:"أول فحص مجانًا — ثم 99 درهمًا لكل فحص + 15% من المبالغ المستردة",svcDemo:"افتح الديمو الحي",svcAggWa:"اطلب فحص الكشف على واتساب",svcMktWa:"اطلب فحص الكشف على واتساب",pfHsAlt:"مبنى سكني حديث بشرفات زجاجية"');
+  html = html.replace('pfHsAlt:"A modern residential building with glass balconies"',
+    'pr2Price:"AED 149 setup + AED 129/month",pr3Price:"AED 149 setup + AED 99/month",prWebPrice:"AED 299 setup + AED 99/month",prInvPrice:"No setup fee + AED 149/month",prCliPrice:"AED 499 setup + AED 199/month",prHsPrice:"AED 120 setup + AED 50/month",svcHead:"Statement Reconciliation Services",svcLead:"Done-for-you audits of the statements your platforms send you: send us the statement file — we find the money that never reached you and prepare the dispute. No portal logins, ever.",svcAggT:"Aggregator Payout Reconciliation — Talabat & Deliveroo",svcAggD:"We audit your Talabat and Deliveroo payout statements line by line, flag every missing amount, and prepare the complete dispute pack for you.",svcAggPrice:"First check free — then AED 99 per check + 10% of amounts recovered",svcMktT:"Marketplace Seller Reconciliation — noon & Amazon.ae",svcMktD:"We audit your noon and Amazon.ae seller statements and recover the reimbursements and fees that were wrongly kept from you.",svcMktPrice:"First check free — then AED 99 per check + 15% of amounts recovered",svcDemo:"Open the live demo",svcAggWa:"Order the statement check on WhatsApp",svcMktWa:"Order the statement check on WhatsApp",pfHsAlt:"A modern residential building with glass balconies"');
+
+  // Price lines on the two portfolio cards that live in parts (the
+  // other four cards carry theirs in their templates above).
+  html = html.replace('<li data-i18n="pr2F4">يُخصَّص باسم محلك وقائمتك</li></ul>',
+    '<li data-i18n="pr2F4">يُخصَّص باسم محلك وقائمتك</li></ul>\n            <p class="pf-price" data-i18n="pr2Price">149 درهم إعداد + 129 درهم شهريًا</p>');
+  html = html.replace('<li data-i18n="pr3F4">لوحة مالك خاصة لمتابعة كل الحجوزات</li></ul>',
+    '<li data-i18n="pr3F4">لوحة مالك خاصة لمتابعة كل الحجوزات</li></ul>\n            <p class="pf-price" data-i18n="pr3Price">149 درهم إعداد + 99 درهم شهريًا</p>');
+
+  const svcSection = `<section class="chapter svc-sec" id="reconciliation">
+    <div class="wrap">
+      <div class="gallery-head">
+        <h2 class="serif reveal" data-i18n="svcHead">خدمات مطابقة الكشوفات</h2>
+        <p class="ch-lead reveal" data-i18n="svcLead">تدقيق جاهز لكشوفات المنصات التي تصلك: أرسل لنا ملف الكشف — نجد المال الذي لم يصلك ونجهز الاعتراض. دون دخول إلى أي بوابة، أبدًا.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc-card emerald reveal">
+          <h3 data-i18n="svcAggT">مطابقة كشوفات طلبات وديليفرو</h3>
+          <p data-i18n="svcAggD">ندقق كشوفات مدفوعات طلبات وديليفرو سطرًا بسطر، نرصد كل مبلغ ناقص، ونجهز لك ملف الاعتراض كاملًا.</p>
+          <p class="svc-price" data-i18n="svcAggPrice">أول فحص مجانًا — ثم 99 درهمًا لكل فحص + 10% من المبالغ المستردة</p>
+          <span class="pf-actions">
+            <a class="open" href="/demo/aggregator-reconciliation/"><span data-i18n="svcDemo">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%81%D8%AD%D8%B5%20%D9%83%D8%B4%D9%81%20%D9%85%D8%AF%D9%81%D9%88%D8%B9%D8%A7%D8%AA%20%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D9%88%D8%AF%D9%8A%D9%84%D9%8A%D9%81%D8%B1%D9%88%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A."><span data-i18n="svcAggWa">اطلب فحص الكشف على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </span>
+        </article>
+        <article class="svc-card amber reveal">
+          <h3 data-i18n="svcMktT">مطابقة كشوفات نون وأمازون</h3>
+          <p data-i18n="svcMktD">ندقق كشوفات بيع نون وأمازون ونسترجع لك التعويضات والرسوم التي احتُجزت منك بغير حق.</p>
+          <p class="svc-price" data-i18n="svcMktPrice">أول فحص مجانًا — ثم 99 درهمًا لكل فحص + 15% من المبالغ المستردة</p>
+          <span class="pf-actions">
+            <a class="open" href="/demo/marketplace-reconciliation/"><span data-i18n="svcDemo">افتح الديمو الحي</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="open open-alt" href="https://wa.me/971521770988?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20DREXONYX%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%81%D8%AD%D8%B5%20%D9%83%D8%B4%D9%81%20%D8%A8%D8%A7%D8%A6%D8%B9%20%D9%86%D9%88%D9%86%20%D9%88%D8%A3%D9%85%D8%A7%D8%B2%D9%88%D9%86%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%D9%8A."><span data-i18n="svcMktWa">اطلب فحص الكشف على واتساب</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </span>
+        </article>
+      </div>
+    </div>
+  </section>`;
+  html = html.replace('<!-- ============ SUPPORTING SERVICES', svcSection + '\n\n  <!-- ============ SUPPORTING SERVICES');
+
+  const priceCss = `<style id="prices-2027">
+.pf-price{font-weight:800;color:var(--gold-dark);font-size:16.5px;margin:4px 0 2px}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:38px}
+.svc-card{border-radius:8px;padding:28px 26px 24px;color:#f3efe4;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 44px rgba(10,26,52,.16)}
+.svc-card.emerald{background:linear-gradient(150deg,#06231a 0%,#04301f 55%,#02170f 100%);border:1px solid rgba(11,122,78,.65)}
+.svc-card.amber{background:linear-gradient(150deg,#2a1e05 0%,#3a2a08 55%,#1c1403 100%);border:1px solid rgba(154,107,18,.7)}
+.svc-card h3{font-size:23px;line-height:1.4;color:#fff}
+.svc-card p{color:rgba(243,239,228,.87);font-size:15.5px;line-height:1.75}
+.svc-card .svc-price{margin-top:auto;padding-top:12px;border-top:1px dashed rgba(255,255,255,.28);font-weight:800;color:#fff;font-size:16.5px}
+.svc-card .pf-actions{margin-top:6px}
+.svc-card .open{color:#fff;border-color:rgba(255,255,255,.55)}
+.svc-card .open:hover{background:#f7edd9;border-color:#f7edd9;color:var(--navy)}
+</style>`;
+  html = html.replace('</head>', priceCss + '</head>');
+
   return html;
 }
 
@@ -514,6 +584,73 @@ async function clinicImageResponse() {
   return res;
 }
 
+// Catalog film (owner-approved "While You Sleep" Owner's Cut, EN v7,
+// web-sized encode): same chunked-b64 serving pattern as the intro film,
+// from catalog-video-parts/ in the repo.
+async function catalogFilmResponse(req) {
+  const cache = caches.default;
+  const cacheKey = new Request('https://drexonyx.com/catalog-film.mp4');
+  let full = await cache.match(cacheKey);
+  if (!full) {
+    const parts = await Promise.all(
+      Array.from({ length: 7 }, (_, i) => fetchText('catalog-video-parts/' + String(i).padStart(2, '0') + '.b64'))
+    );
+    const bin = atob(parts.join('').replace(/\s/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    full = new Response(bytes, {
+      headers: {
+        'content-type': 'video/mp4',
+        'accept-ranges': 'bytes',
+        'cache-control': 'public, max-age=31536000, immutable'
+      }
+    });
+    await cache.put(cacheKey, full.clone());
+  }
+  const range = req.headers.get('range');
+  if (!range) return full;
+  const buf = new Uint8Array(await full.clone().arrayBuffer());
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (!m) return full;
+  let start = m[1] === '' ? Math.max(0, buf.length - Number(m[2] || 0)) : Number(m[1]);
+  let end = m[1] === '' || m[2] === '' ? buf.length - 1 : Math.min(Number(m[2]), buf.length - 1);
+  if (start > end || start >= buf.length) {
+    return new Response(null, { status: 416, headers: { 'content-range': 'bytes */' + buf.length } });
+  }
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'content-type': 'video/mp4',
+      'accept-ranges': 'bytes',
+      'content-range': 'bytes ' + start + '-' + end + '/' + buf.length,
+      'content-length': String(end - start + 1),
+      'cache-control': 'public, max-age=31536000, immutable'
+    }
+  });
+}
+
+// Generic base64-encoded binary asset from the repo's assets/ folder
+// (same storage pattern as the delivery/clinic images above).
+async function b64AssetResponse(repoPath, mime, cacheUrl) {
+  const cache = caches.default;
+  const cacheKey = new Request(cacheUrl);
+  let res = await cache.match(cacheKey);
+  if (!res) {
+    const b64 = await fetchText(repoPath);
+    const bin = atob(b64.replace(/\s/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    res = new Response(bytes, {
+      headers: {
+        'content-type': mime,
+        'cache-control': 'public, max-age=31536000, immutable'
+      }
+    });
+    await cache.put(cacheKey, res.clone());
+  }
+  return res;
+}
+
 export default {
   async fetch(req) {
     const u = new URL(req.url);
@@ -528,6 +665,20 @@ export default {
         });
       }
       if (u.pathname === '/intro-film.mp4') return filmResponse(req);
+      if (u.pathname === '/catalog') return Response.redirect(u.origin + '/catalog/' + u.search, 301);
+      if (u.pathname === '/catalog/') {
+        return new Response(await fetchText('catalog/index.html'), {
+          headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' }
+        });
+      }
+      if (u.pathname === '/catalog-film.mp4') return catalogFilmResponse(req);
+      if (u.pathname === '/assets/founder-poster.jpg') return b64AssetResponse('assets/founder-poster.jpg.b64', 'image/jpeg', 'https://drexonyx.com/assets/founder-poster.jpg');
+      if (u.pathname === '/assets/catalog-poster.jpg') return b64AssetResponse('assets/catalog-poster.jpg.b64', 'image/jpeg', 'https://drexonyx.com/assets/catalog-poster.jpg');
+      if (u.pathname === '/assets/drexonyx-dx-badge.svg') {
+        return new Response(await fetchText('public/brand/drexonyx-dx-badge.svg'), {
+          headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' }
+        });
+      }
       if (u.pathname === '/assets/drexonyx-delivery-dubai.jpg') return deliveryImageResponse();
       if (u.pathname === '/assets/drexonyx-clinic-receptionist.jpg') return clinicImageResponse();
       const demoPath = DEMOS[u.pathname] || DEMOS[u.pathname + '/'];
