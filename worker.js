@@ -584,16 +584,19 @@ async function clinicImageResponse() {
   return res;
 }
 
-// Catalog film (owner-approved "While You Sleep" Owner's Cut, EN v7,
-// web-sized encode): same chunked-b64 serving pattern as the intro film,
-// from catalog-video-parts/ in the repo.
-async function catalogFilmResponse(req) {
+// Catalog films (owner-approved "While You Sleep" Owner's Cut, web-sized
+// encodes): same chunked-b64 serving pattern as the intro film. The catalog
+// hero follows the page language — EN v7 from catalog-video-parts/,
+// Arabic Fusha v6 from catalog-video-ar-parts/.
+async function catalogFilmResponse(req, lang) {
   const cache = caches.default;
-  const cacheKey = new Request('https://drexonyx.com/catalog-film.mp4');
+  const isAr = lang === 'ar';
+  const cacheKey = new Request(isAr ? 'https://drexonyx.com/catalog-film-ar.mp4' : 'https://drexonyx.com/catalog-film.mp4');
   let full = await cache.match(cacheKey);
   if (!full) {
+    const dir = isAr ? 'catalog-video-ar-parts/' : 'catalog-video-parts/';
     const parts = await Promise.all(
-      Array.from({ length: 7 }, (_, i) => fetchText('catalog-video-parts/' + String(i).padStart(2, '0') + '.b64'))
+      Array.from({ length: 7 }, (_, i) => fetchText(dir + String(i).padStart(2, '0') + '.b64'))
     );
     const bin = atob(parts.join('').replace(/\s/g, ''));
     const bytes = new Uint8Array(bin.length);
@@ -671,9 +674,11 @@ export default {
           headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' }
         });
       }
-      if (u.pathname === '/catalog-film.mp4') return catalogFilmResponse(req);
+      if (u.pathname === '/catalog-film.mp4') return catalogFilmResponse(req, 'en');
+      if (u.pathname === '/catalog-film-ar.mp4') return catalogFilmResponse(req, 'ar');
       if (u.pathname === '/assets/founder-poster.jpg') return b64AssetResponse('assets/founder-poster.jpg.b64', 'image/jpeg', 'https://drexonyx.com/assets/founder-poster.jpg');
       if (u.pathname === '/assets/catalog-poster.jpg') return b64AssetResponse('assets/catalog-poster.jpg.b64', 'image/jpeg', 'https://drexonyx.com/assets/catalog-poster.jpg');
+      if (u.pathname === '/assets/catalog-poster-ar.jpg') return b64AssetResponse('assets/catalog-poster-ar.jpg.b64', 'image/jpeg', 'https://drexonyx.com/assets/catalog-poster-ar.jpg');
       if (u.pathname === '/assets/drexonyx-dx-badge.svg') {
         return new Response(await fetchText('public/brand/drexonyx-dx-badge.svg'), {
           headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' }

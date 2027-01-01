@@ -224,6 +224,14 @@ function render(){
   document.documentElement.dir = (lang === "ar" ? "rtl" : "ltr");
   document.title = s.docTitle;
   document.getElementById("langLabel").textContent = s.langLabel;
+  var film = document.getElementById("heroFilm");
+  var filmSrc = (lang === "ar" ? "/catalog-film-ar.mp4" : "/catalog-film.mp4");
+  var filmPoster = (lang === "ar" ? "/assets/catalog-poster-ar.jpg" : "/assets/catalog-poster.jpg");
+  if (film.getAttribute("src") !== filmSrc) {
+    film.setAttribute("poster", filmPoster);
+    film.setAttribute("src", filmSrc);
+    film.load();
+  }
   var els = document.querySelectorAll("[data-i18n]");
   for (var i = 0; i < els.length; i++){ var k = els[i].getAttribute("data-i18n"); if (s[k]) els[i].textContent = s[k]; }
   var alts = document.querySelectorAll("[data-i18n-alt]");
