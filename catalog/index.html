@@ -172,23 +172,23 @@ var OFFERS = [
     outcome:{en:"Appointment booking in one link, with WhatsApp reminders 24 hours and 2 hours before each visit and one-tap confirm or reschedule.",
              ar:"حجز مواعيد عيادتك في رابط واحد، مع تذكيرات واتساب قبل الموعد بـ24 ساعة وساعتين، وتأكيد أو إعادة جدولة بضغطة واحدة."},
     price:{en:"AED 499 setup + AED 199/month", ar:"499 درهم إعداد + 199 درهم شهريًا"} },
-  { n:6, kind:"sys", demo:"/demo/bedspace/",
-    name:{en:"Shared Housing & Staff Accommodation Management", ar:"إدارة السكن المشترك وسكن الموظفين"},
-    outcome:{en:"A resident, room and bed register, rent tracking, numbered payment invoices, WhatsApp due reminders and an expenses dashboard — your whole accommodation in one phone system.",
-             ar:"سجل سكان وغرف وأسرّة، ومتابعة إيجارات، وفواتير دفع مرقمة، وتذكيرات استحقاق على واتساب، ولوحة مصروفات — كل سكنك في نظام واحد على الجوال."},
-    price:{en:"AED 120 setup + AED 50/month", ar:"120 درهم إعداد + 50 درهم شهريًا"} },
-  { n:7, kind:"svc emerald", demo:"/demo/aggregator-reconciliation/",
+  { n:6, kind:"svc emerald", demo:"/demo/aggregator-reconciliation/",
     name:{en:"Aggregator Payout Reconciliation", ar:"مطابقة كشوفات طلبات وديليفرو"},
     outcome:{en:"We audit your Talabat and Deliveroo payout statements line by line, flag every missing amount, and prepare the dispute pack for you.",
              ar:"ندقق كشوفات مدفوعات طلبات وديليفرو سطرًا بسطر، نرصد كل مبلغ ناقص، ونجهز لك ملف الاعتراض كاملًا."},
     price:{en:"First check free — then AED 99 per check + 10% of amounts recovered",
            ar:"أول فحص مجانًا — ثم 99 درهمًا لكل فحص + 10% من المبالغ المستردة"} },
-  { n:8, kind:"svc amber", demo:"/demo/marketplace-reconciliation/",
+  { n:7, kind:"svc amber", demo:"/demo/marketplace-reconciliation/",
     name:{en:"Marketplace Seller Reconciliation", ar:"مطابقة كشوفات نون وأمازون"},
     outcome:{en:"We audit your noon and Amazon.ae seller statements and recover the reimbursements and fees that were wrongly kept from you.",
              ar:"ندقق كشوفات بيع نون وأمازون ونسترجع لك التعويضات والرسوم التي احتُجزت منك بغير حق."},
     price:{en:"First check free — then AED 99 per check + 15% of amounts recovered",
-           ar:"أول فحص مجانًا — ثم 99 درهمًا لكل فحص + 15% من المبالغ المستردة"} }
+           ar:"أول فحص مجانًا — ثم 99 درهمًا لكل فحص + 15% من المبالغ المستردة"} },
+  { n:8, kind:"sys", zone:"svc", demo:"/demo/bedspace/",
+    name:{en:"Shared Housing & Staff Accommodation Management", ar:"إدارة السكن المشترك وسكن الموظفين"},
+    outcome:{en:"A resident, room and bed register, rent tracking, numbered payment invoices, WhatsApp due reminders and an expenses dashboard — your whole accommodation in one phone system.",
+             ar:"سجل سكان وغرف وأسرّة، ومتابعة إيجارات، وفواتير دفع مرقمة، وتذكيرات استحقاق على واتساب، ولوحة مصروفات — كل سكنك في نظام واحد على الجوال."},
+    price:{en:"AED 120 setup + AED 50/month", ar:"120 درهم إعداد + 50 درهم شهريًا"} }
 ];
 var STR = {
   en:{ heroEyebrow:"Enterprise Systems · Company Setup & Equipping · Dubai",
@@ -250,7 +250,7 @@ function render(){
         '<a class="btn" href="' + o.demo + '">' + s.demoBtn + '</a>' +
         '<a class="btn wa" href="' + waLink(o, lang) + '">' + s.waBtn + '</a>' +
       '</div></article>';
-    if (o.kind === "sys") sys += card; else svc += card;
+    if (o.kind === "sys" && o.zone !== "svc") sys += card; else svc += card;
   });
   document.getElementById("sysGrid").innerHTML = sys;
   document.getElementById("svcGrid").innerHTML = svc;
