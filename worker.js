@@ -632,6 +632,53 @@ async function catalogFilmResponse(req, lang) {
   });
 }
 
+// Ordering product film (owner-approved FINAL v3, DX-ADS-004, 2027-01-02):
+// sits inside Offer 1 (WhatsApp Ordering) on the catalog page, beside its
+// demo button — the owner's per-product film plan. English-only by design:
+// the same file serves both language modes. Same chunked-b64 pattern as
+// the catalog hero films, from ordering-video-parts/ (6 parts).
+async function orderingFilmResponse(req) {
+  const cache = caches.default;
+  const cacheKey = new Request('https://drexonyx.com/ordering-film.mp4');
+  let full = await cache.match(cacheKey);
+  if (!full) {
+    const parts = await Promise.all(
+      Array.from({ length: 6 }, (_, i) => fetchText('ordering-video-parts/' + String(i).padStart(2, '0') + '.b64'))
+    );
+    const bin = atob(parts.join('').replace(/\s/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    full = new Response(bytes, {
+      headers: {
+        'content-type': 'video/mp4',
+        'accept-ranges': 'bytes',
+        'cache-control': 'public, max-age=31536000, immutable'
+      }
+    });
+    await cache.put(cacheKey, full.clone());
+  }
+  const range = req.headers.get('range');
+  if (!range) return full;
+  const buf = new Uint8Array(await full.clone().arrayBuffer());
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (!m) return full;
+  let start = m[1] === '' ? Math.max(0, buf.length - Number(m[2] || 0)) : Number(m[1]);
+  let end = m[1] === '' || m[2] === '' ? buf.length - 1 : Math.min(Number(m[2]), buf.length - 1);
+  if (start > end || start >= buf.length) {
+    return new Response(null, { status: 416, headers: { 'content-range': 'bytes */' + buf.length } });
+  }
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'content-type': 'video/mp4',
+      'accept-ranges': 'bytes',
+      'content-range': 'bytes ' + start + '-' + end + '/' + buf.length,
+      'content-length': String(end - start + 1),
+      'cache-control': 'public, max-age=31536000, immutable'
+    }
+  });
+}
+
 // Generic base64-encoded binary asset from the repo's assets/ folder
 // (same storage pattern as the delivery/clinic images above).
 async function b64AssetResponse(repoPath, mime, cacheUrl) {
@@ -676,6 +723,7 @@ export default {
       }
       if (u.pathname === '/catalog-film.mp4') return catalogFilmResponse(req, 'en');
       if (u.pathname === '/catalog-film-ar.mp4') return catalogFilmResponse(req, 'ar');
+      if (u.pathname === '/ordering-film.mp4') return orderingFilmResponse(req);
       if (u.pathname === '/assets/founder-poster.jpg') return b64AssetResponse('assets/founder-poster.jpg.b64', 'image/jpeg', 'https://drexonyx.com/assets/founder-poster.jpg');
       if (u.pathname === '/assets/catalog-poster.jpg') return b64AssetResponse('assets/catalog-poster.jpg.b64', 'image/jpeg', 'https://drexonyx.com/assets/catalog-poster.jpg');
       if (u.pathname === '/assets/catalog-poster-ar.jpg') return b64AssetResponse('assets/catalog-poster-ar.jpg.b64', 'image/jpeg', 'https://drexonyx.com/assets/catalog-poster-ar.jpg');

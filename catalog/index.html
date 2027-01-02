@@ -54,6 +54,8 @@ section.block{padding:64px 0 8px}
 .card p.outcome{color:#3d4753;font-size:15.5px;flex:0 0 auto}
 .card .price{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-weight:800;color:var(--navy2);font-size:16.5px}
 .card .price small{display:block;font-weight:600;color:var(--muted);font-size:12.5px}
+.cardfilm{border-radius:6px;overflow:hidden;background:#000;outline:1px solid rgba(198,161,91,.35);margin-top:4px}
+.cardfilm video{width:100%;display:block;aspect-ratio:9/16;background:#000}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .btn{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:11px 14px;border-radius:4px;border:1px solid var(--gold-dark);color:var(--gold-dark);background:transparent;transition:.25s;white-space:nowrap}
 .btn:hover{background:var(--navy);border-color:var(--navy);color:#f7edd9}
@@ -145,7 +147,7 @@ footer a{color:var(--gold);text-decoration:none}
 
 <script>
 var OFFERS = [
-  { n:1, kind:"sys", demo:"/demo/whatsapp-ordering/",
+  { n:1, kind:"sys", demo:"/demo/whatsapp-ordering/", film:"/ordering-film.mp4",
     name:{en:"WhatsApp Ordering", ar:"نظام الطلب عبر واتساب"},
     outcome:{en:"Your menu, cart and checkout in one link — with the QR table menu built in. Every order lands complete on your WhatsApp. No app, no commission.",
              ar:"منيوك وسلة الطلب وإتمام الشراء في رابط واحد — ومنيو QR للطاولات مدمج فيه. كل طلب يصلك كاملًا على واتسابك. دون تطبيق ودون عمولة."},
@@ -243,6 +245,7 @@ function render(){
       '<h3>' + o.name[lang] + '</h3>' +
       '<p class="outcome">' + o.outcome[lang] + '</p>' +
       '<div class="price">' + o.price[lang] + '</div>' +
+      (o.film ? '<div class="cardfilm"><video src="' + o.film + '" autoplay muted loop playsinline preload="metadata" aria-label="WhatsApp Ordering — product film"></video></div>' : '') +
       '<div class="actions">' +
         '<a class="btn" href="' + o.demo + '">' + s.demoBtn + '</a>' +
         '<a class="btn wa" href="' + waLink(o, lang) + '">' + s.waBtn + '</a>' +
