@@ -875,11 +875,7 @@ export default {
       if (u.pathname === '/assets/founder-poster.jpg') return b64AssetResponse('assets/founder-poster.jpg.b64', 'image/jpeg', 'https://drexonyx.com/assets/founder-poster.jpg');
       if (u.pathname === '/assets/catalog-poster.jpg') return b64AssetResponse('assets/catalog-poster.jpg.b64', 'image/jpeg', 'https://drexonyx.com/assets/catalog-poster.jpg');
       if (u.pathname === '/assets/catalog-poster-ar.jpg') return b64AssetResponse('assets/catalog-poster-ar.jpg.b64', 'image/jpeg', 'https://drexonyx.com/assets/catalog-poster-ar.jpg');
-      if (u.pathname === '/assets/drexonyx-dx-badge.svg') {
-        return new Response(await fetchText('public/brand/drexonyx-dx-badge.svg'), {
-          headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' }
-        });
-      }
+      if (u.pathname === '/assets/drexonyx-mark.webp') return b64AssetResponse('assets/drexonyx-mark.webp.b64', 'image/webp', 'https://drexonyx.com/assets/drexonyx-mark.webp');
       if (u.pathname === '/assets/drexonyx-delivery-dubai.jpg') return deliveryImageResponse();
       if (u.pathname === '/assets/drexonyx-clinic-receptionist.jpg') return clinicImageResponse();
       const demoPath = DEMOS[u.pathname] || DEMOS[u.pathname + '/'];
