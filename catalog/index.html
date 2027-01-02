@@ -115,7 +115,7 @@ footer a{color:var(--gold);text-decoration:none}
     <h1 data-i18n="heroTitle">We build the systems companies run on.</h1>
     <p data-i18n="heroLead">Watch the film, then browse the full catalog: five live systems and three additional services — every one with a working demo and a clear price.</p>
     <div class="film">
-      <video id="heroFilm" src="/catalog-film.mp4" poster="/assets/catalog-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <video id="heroFilm" src="/catalog-film.mp4" poster="/assets/catalog-poster-v2.jpg" autoplay muted loop playsinline preload="metadata"></video>
       <button type="button" class="sound-btn" id="soundBtn" aria-label="Turn sound on" aria-pressed="false">
         <svg class="ic-off" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <svg class="ic-on" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="M15.5 9.2a4.2 4.2 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -241,7 +241,7 @@ function render(){
   document.getElementById("langLabel").textContent = s.langLabel;
   var film = document.getElementById("heroFilm");
   var filmSrc = (lang === "ar" ? "/catalog-film-ar.mp4" : "/catalog-film.mp4");
-  var filmPoster = (lang === "ar" ? "/assets/catalog-poster-ar.jpg" : "/assets/catalog-poster.jpg");
+  var filmPoster = (lang === "ar" ? "/assets/catalog-poster-ar.jpg" : "/assets/catalog-poster-v2.jpg");
   if (film.getAttribute("src") !== filmSrc) {
     film.setAttribute("poster", filmPoster);
     film.setAttribute("src", filmSrc);
