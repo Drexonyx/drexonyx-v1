@@ -39,8 +39,16 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(1,11,38,.97);color:#
 html[lang="ar"] .hero .eyebrow{letter-spacing:0}
 .hero h1{font-family:"El Messiri","Marcellus",serif;font-size:clamp(34px,6vw,54px);line-height:1.2;margin:14px auto 12px;max-width:820px}
 .hero p{max-width:680px;margin:0 auto;color:rgba(247,237,217,.85);font-size:17px}
-.film{max-width:880px;margin:34px auto 0;border-radius:10px;overflow:hidden;outline:1px solid rgba(198,161,91,.5);outline-offset:5px;box-shadow:0 30px 70px rgba(0,0,0,.45);background:#000}
-.film video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+.film{position:relative;max-width:880px;margin:34px auto 0;border-radius:10px;overflow:hidden;outline:1px solid rgba(198,161,91,.5);outline-offset:5px;box-shadow:0 30px 70px rgba(0,0,0,.45);background:#000}
+.film video{width:100%;display:block;aspect-ratio:16/9;background:#000;cursor:pointer}
+.sound-btn{position:absolute;bottom:14px;inset-inline-end:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(198,161,91,.85);background:rgba(1,11,38,.55);color:#e9cf8f;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:background .25s,border-color .25s;animation:soundHint 2.2s ease-in-out 3}
+.sound-btn:hover{background:rgba(1,11,38,.8);border-color:var(--gold)}
+.sound-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sound-btn svg{width:22px;height:22px;display:block}
+.sound-btn .ic-on{display:none}
+.sound-btn.on .ic-on{display:block}
+.sound-btn.on .ic-off{display:none}
+@keyframes soundHint{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.35)}50%{box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 7px rgba(198,161,91,.22)}}
 /* sections */
 section.block{padding:64px 0 8px}
 .sec-head{text-align:center;max-width:720px;margin:0 auto 36px}
@@ -107,6 +115,10 @@ footer a{color:var(--gold);text-decoration:none}
     <p data-i18n="heroLead">Watch the film, then browse the full catalog: five live systems and three additional services — every one with a working demo and a clear price.</p>
     <div class="film">
       <video id="heroFilm" src="/catalog-film.mp4" poster="/assets/catalog-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <button type="button" class="sound-btn" id="soundBtn" aria-label="Turn sound on" aria-pressed="false">
+        <svg class="ic-off" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="ic-on" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="M15.5 9.2a4.2 4.2 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </div>
 </section>
@@ -234,6 +246,7 @@ function render(){
     film.setAttribute("src", filmSrc);
     film.load();
   }
+  syncSoundBtn();
   var els = document.querySelectorAll("[data-i18n]");
   for (var i = 0; i < els.length; i++){ var k = els[i].getAttribute("data-i18n"); if (s[k]) els[i].textContent = s[k]; }
   var alts = document.querySelectorAll("[data-i18n-alt]");
@@ -266,7 +279,24 @@ try{
   if (q === "ar" || q === "en") lang = q;
   else if (saved === "ar" || saved === "en") lang = saved;
 }catch(e){}
+var heroFilmEl = document.getElementById("heroFilm");
+var soundBtn = document.getElementById("soundBtn");
+function syncSoundBtn(){
+  if (!heroFilmEl || !soundBtn) return;
+  var on = !heroFilmEl.muted;
+  soundBtn.classList.toggle("on", on);
+  soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  soundBtn.setAttribute("aria-label", on ? (lang === "ar" ? "كتم الصوت" : "Turn sound off") : (lang === "ar" ? "تشغيل الصوت" : "Turn sound on"));
+}
+function toggleHeroSound(){
+  heroFilmEl.muted = !heroFilmEl.muted;
+  if (!heroFilmEl.muted) { var p = heroFilmEl.play(); if (p && p.catch) p.catch(function(){}); }
+  syncSoundBtn();
+}
+soundBtn.addEventListener("click", function(e){ e.stopPropagation(); toggleHeroSound(); });
+heroFilmEl.addEventListener("click", toggleHeroSound);
 render();
+syncSoundBtn();
 </script>
 </body>
 </html>
