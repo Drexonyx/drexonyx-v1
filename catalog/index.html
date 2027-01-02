@@ -41,14 +41,15 @@ html[lang="ar"] .hero .eyebrow{letter-spacing:0}
 .hero p{max-width:680px;margin:0 auto;color:rgba(247,237,217,.85);font-size:17px}
 .film{position:relative;max-width:880px;margin:34px auto 0;border-radius:10px;overflow:hidden;outline:1px solid rgba(198,161,91,.5);outline-offset:5px;box-shadow:0 30px 70px rgba(0,0,0,.45);background:#000}
 .film video{width:100%;display:block;aspect-ratio:16/9;background:#000;cursor:pointer}
-.sound-btn{position:absolute;bottom:14px;inset-inline-end:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(198,161,91,.85);background:rgba(1,11,38,.55);color:#e9cf8f;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:background .25s,border-color .25s;animation:soundHint 2.2s ease-in-out 3}
-.sound-btn:hover{background:rgba(1,11,38,.8);border-color:var(--gold)}
+.sound-btn{position:absolute;bottom:10px;inset-inline-end:10px;z-index:3;width:31px;height:31px;border-radius:50%;border:1px solid rgba(198,161,91,.7);background:rgba(1,11,38,.5);color:#e9cf8f;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 4px 12px rgba(0,0,0,.3);transition:background .25s,border-color .25s}
+.film .sound-btn{animation:soundHint 2.2s ease-in-out 3}
+.sound-btn:hover{background:rgba(1,11,38,.75);border-color:var(--gold)}
 .sound-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.sound-btn svg{width:22px;height:22px;display:block}
+.sound-btn svg{width:16px;height:16px;display:block}
 .sound-btn .ic-on{display:none}
 .sound-btn.on .ic-on{display:block}
 .sound-btn.on .ic-off{display:none}
-@keyframes soundHint{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.35)}50%{box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 7px rgba(198,161,91,.22)}}
+@keyframes soundHint{0%,100%{box-shadow:0 4px 12px rgba(0,0,0,.3)}50%{box-shadow:0 4px 12px rgba(0,0,0,.3),0 0 0 5px rgba(198,161,91,.16)}}
 /* sections */
 section.block{padding:64px 0 8px}
 .sec-head{text-align:center;max-width:720px;margin:0 auto 36px}
@@ -62,8 +63,8 @@ section.block{padding:64px 0 8px}
 .card p.outcome{color:#3d4753;font-size:15.5px;flex:0 0 auto}
 .card .price{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-weight:800;color:var(--navy2);font-size:16.5px}
 .card .price small{display:block;font-weight:600;color:var(--muted);font-size:12.5px}
-.cardfilm{border-radius:6px;overflow:hidden;background:#000;outline:1px solid rgba(198,161,91,.35);margin-top:4px}
-.cardfilm video{width:100%;display:block;aspect-ratio:9/16;background:#000}
+.cardfilm{position:relative;border-radius:6px;overflow:hidden;background:#000;outline:1px solid rgba(198,161,91,.35);margin-top:4px}
+.cardfilm video{width:100%;display:block;aspect-ratio:9/16;background:#000;cursor:pointer}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .btn{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:11px 14px;border-radius:4px;border:1px solid var(--gold-dark);color:var(--gold-dark);background:transparent;transition:.25s;white-space:nowrap}
 .btn:hover{background:var(--navy);border-color:var(--navy);color:#f7edd9}
@@ -258,7 +259,7 @@ function render(){
       '<h3>' + o.name[lang] + '</h3>' +
       '<p class="outcome">' + o.outcome[lang] + '</p>' +
       '<div class="price">' + o.price[lang] + '</div>' +
-      (o.film ? '<div class="cardfilm"><video src="' + o.film + '" autoplay muted loop playsinline preload="metadata" aria-label="WhatsApp Ordering — product film"></video></div>' : '') +
+      (o.film ? '<div class="cardfilm"><video src="' + o.film + '" autoplay muted loop playsinline preload="metadata" aria-label="WhatsApp Ordering — product film"></video><button type="button" class="sound-btn card-sound-btn" aria-label="Turn sound on" aria-pressed="false">' + IC_OFF + IC_ON + '</button></div>' : '') +
       '<div class="actions">' +
         '<a class="btn" href="' + o.demo + '">' + s.demoBtn + '</a>' +
         '<a class="btn wa" href="' + waLink(o, lang) + '">' + s.waBtn + '</a>' +
@@ -267,6 +268,7 @@ function render(){
   });
   document.getElementById("sysGrid").innerHTML = sys;
   document.getElementById("svcGrid").innerHTML = svc;
+  wireCardFilms();
 }
 document.getElementById("langBtn").addEventListener("click", function(){
   lang = (lang === "en" ? "ar" : "en");
@@ -279,19 +281,50 @@ try{
   if (q === "ar" || q === "en") lang = q;
   else if (saved === "ar" || saved === "en") lang = saved;
 }catch(e){}
+var IC_OFF = '<svg class="ic-off" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+var IC_ON = '<svg class="ic-on" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="M15.5 9.2a4.2 4.2 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 var heroFilmEl = document.getElementById("heroFilm");
 var soundBtn = document.getElementById("soundBtn");
-function syncSoundBtn(){
-  if (!heroFilmEl || !soundBtn) return;
-  var on = !heroFilmEl.muted;
-  soundBtn.classList.toggle("on", on);
-  soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
-  soundBtn.setAttribute("aria-label", on ? (lang === "ar" ? "كتم الصوت" : "Turn sound off") : (lang === "ar" ? "تشغيل الصوت" : "Turn sound on"));
+function syncBtn(btn, on){
+  if (!btn) return;
+  btn.classList.toggle("on", on);
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  btn.setAttribute("aria-label", on ? (lang === "ar" ? "كتم الصوت" : "Turn sound off") : (lang === "ar" ? "تشغيل الصوت" : "Turn sound on"));
 }
-function toggleHeroSound(){
-  heroFilmEl.muted = !heroFilmEl.muted;
-  if (!heroFilmEl.muted) { var p = heroFilmEl.play(); if (p && p.catch) p.catch(function(){}); }
+function syncCardBtns(){
+  var btns = document.querySelectorAll(".card-sound-btn");
+  for (var i = 0; i < btns.length; i++){
+    var v = btns[i].parentNode.querySelector("video");
+    syncBtn(btns[i], !!(v && !v.muted));
+  }
+}
+function syncSoundBtn(){
+  syncBtn(soundBtn, !!(heroFilmEl && !heroFilmEl.muted));
+  syncCardBtns();
+}
+function muteOthers(except){
+  var vids = document.querySelectorAll("#heroFilm, .cardfilm video");
+  for (var i = 0; i < vids.length; i++){ if (vids[i] !== except) vids[i].muted = true; }
+}
+function toggleFilmSound(video){
+  if (!video) return;
+  video.muted = !video.muted;
+  if (!video.muted) { muteOthers(video); var p = video.play(); if (p && p.catch) p.catch(function(){}); }
   syncSoundBtn();
+}
+function toggleHeroSound(){ toggleFilmSound(heroFilmEl); }
+function wireCardFilms(){
+  var wraps = document.querySelectorAll(".cardfilm");
+  for (var i = 0; i < wraps.length; i++){
+    (function(wrap){
+      var v = wrap.querySelector("video");
+      var b = wrap.querySelector(".card-sound-btn");
+      if (!v) return;
+      v.addEventListener("click", function(){ toggleFilmSound(v); });
+      if (b) b.addEventListener("click", function(e){ e.stopPropagation(); toggleFilmSound(v); });
+    })(wraps[i]);
+  }
+  syncCardBtns();
 }
 soundBtn.addEventListener("click", function(e){ e.stopPropagation(); toggleHeroSound(); });
 heroFilmEl.addEventListener("click", toggleHeroSound);
