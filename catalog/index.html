@@ -49,6 +49,11 @@ html[lang="ar"] .hero .eyebrow{letter-spacing:0}
 .sound-btn .ic-on{display:none}
 .sound-btn.on .ic-on{display:block}
 .sound-btn.on .ic-off{display:none}
+.play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;width:74px;height:74px;border-radius:50%;border:1px solid rgba(198,161,91,.7);background:rgba(1,11,38,.5);color:#e9cf8f;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:opacity .25s,visibility .25s,background .25s,border-color .25s}
+.play-btn:hover{background:rgba(1,11,38,.75);border-color:var(--gold)}
+.play-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.play-btn svg{width:30px;height:30px;display:block;margin-inline-start:3px}
+.play-btn.hide{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes soundHint{0%,100%{box-shadow:0 4px 12px rgba(0,0,0,.3)}50%{box-shadow:0 4px 12px rgba(0,0,0,.3),0 0 0 5px rgba(198,161,91,.16)}}
 /* sections */
 section.block{padding:64px 0 8px}
@@ -115,7 +120,10 @@ footer a{color:var(--gold);text-decoration:none}
     <h1 data-i18n="heroTitle">We build the systems companies run on.</h1>
     <p data-i18n="heroLead">Watch the film, then browse the full catalog: five live systems and three additional services — every one with a working demo and a clear price.</p>
     <div class="film">
-      <video id="heroFilm" src="/catalog-film.mp4" poster="/assets/catalog-poster-v3.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <video id="heroFilm" src="/catalog-film.mp4" poster="/assets/catalog-poster-v3.jpg" muted loop playsinline preload="metadata"></video>
+      <button type="button" class="play-btn" id="heroPlayBtn" aria-label="Play the film">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none"/></svg>
+      </button>
       <button type="button" class="sound-btn" id="soundBtn" aria-label="Turn sound on" aria-pressed="false">
         <svg class="ic-off" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <svg class="ic-on" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="M15.5 9.2a4.2 4.2 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -247,6 +255,8 @@ function render(){
     film.setAttribute("src", filmSrc);
     film.load();
   }
+  var pb = document.getElementById("heroPlayBtn");
+  if (pb) { pb.classList.remove("hide"); pb.setAttribute("aria-label", lang === "ar" ? "تشغيل الفيلم" : "Play the film"); }
   syncSoundBtn();
   var els = document.querySelectorAll("[data-i18n]");
   for (var i = 0; i < els.length; i++){ var k = els[i].getAttribute("data-i18n"); if (s[k]) els[i].textContent = s[k]; }
@@ -327,9 +337,27 @@ function wireCardFilms(){
   syncCardBtns();
 }
 soundBtn.addEventListener("click", function(e){ e.stopPropagation(); toggleHeroSound(); });
-heroFilmEl.addEventListener("click", toggleHeroSound);
+var heroPlayBtn = document.getElementById("heroPlayBtn");
+function syncHeroPlayBtn(){
+  if (heroPlayBtn) heroPlayBtn.classList.toggle("hide", !(heroFilmEl.paused || heroFilmEl.ended));
+}
+function playHero(){
+  heroFilmEl.muted = false;
+  muteOthers(heroFilmEl);
+  var p = heroFilmEl.play(); if (p && p.catch) p.catch(function(){});
+  syncSoundBtn();
+  syncHeroPlayBtn();
+}
+if (heroPlayBtn) heroPlayBtn.addEventListener("click", function(e){ e.stopPropagation(); playHero(); });
+heroFilmEl.addEventListener("click", function(){
+  if (heroFilmEl.paused) playHero();
+  else heroFilmEl.pause();
+});
+heroFilmEl.addEventListener("play", syncHeroPlayBtn);
+heroFilmEl.addEventListener("pause", syncHeroPlayBtn);
 render();
 syncSoundBtn();
+syncHeroPlayBtn();
 </script>
 </body>
 </html>
